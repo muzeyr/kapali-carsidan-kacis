@@ -1,0 +1,30 @@
+{
+  "ad": "Mürdüm tişörtlü",
+  "tur": "zombi",
+  "govde": "murdum",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": 1,
+    "seed": 5,
+    "hair": "long",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#5c4030",
+      "skin": "#b9ab90",
+      "shirt": "#6b4655",
+      "pants": "#4c5560"
+    },
+    "vneck": 1,
+    "sleeve": 0.13,
+    "jaw": 0.9,
+    "open": 0.9
+  }
+}

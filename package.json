@@ -1,0 +1,27 @@
+{
+  "name": "bursa-3d-game",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "shot": "node tools/shot.mjs",
+    "model:test": "blender -b --factory-startup -P models/test_model.py",
+    "claude": "CLAUDE_KOPRU=1 vite --open",
+    "kontrol": "node tools/kontrol.mjs",
+    "deneme": "node tools/arac.mjs",
+    "denge": "node tools/denge.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

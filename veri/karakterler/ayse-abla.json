@@ -1,0 +1,38 @@
+{
+  "tur": "sivil",
+  "ton": "#ffffff",
+  "boy": 0.95,
+  "en": 1,
+  "hiz": [
+    3,
+    6
+  ],
+  "can": 1,
+  "oran": 0,
+  "ad": "Ayşe Abla",
+  "govde": "ayse-abla",
+  "yapim": {
+    "woman": true,
+    "seed": 92,
+    "hair": "long",
+    "jaw": 0.9,
+    "skirt": 1,
+    "hemline": 0.42,
+    "buttons": 1,
+    "jacket": 1,
+    "sleeve": 0.3,
+    "c": {
+      "skin": "#cf9f7b",
+      "hair": "#5a3320",
+      "shirt": "#e8e0cc",
+      "pants": "#2f3f55",
+      "shoe": "#33261d",
+      "strap": "#5a3520",
+      "buckle": "#c79a42",
+      "scarf": "#b3302a",
+      "sole": "#221a15",
+      "lace": "#a08a62",
+      "jacket": "#8c2f3a"
+    }
+  }
+}

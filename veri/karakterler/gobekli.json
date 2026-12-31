@@ -1,0 +1,32 @@
+{
+  "ad": "Göbekli kel",
+  "tur": "zombi",
+  "govde": "gobekli",
+  "ton": "#ffffff",
+  "boy": 1.02,
+  "en": 1.14,
+  "hiz": [
+    1.8,
+    3.2
+  ],
+  "can": 2,
+  "oran": 1.5,
+  "yapim": {
+    "woman": false,
+    "seed": 72,
+    "hair": "bald",
+    "jaw": 1.2,
+    "gaunt": 0.5,
+    "open": 0.9,
+    "gobek": 1.12,
+    "solelyok": 1,
+    "sleeve": 0.1,
+    "c": {
+      "skin": "#a39a7c",
+      "hair": "#4a3524",
+      "shirt": "#c9c3ad",
+      "pants": "#4d5563",
+      "shoe": "#3a3029"
+    }
+  }
+}

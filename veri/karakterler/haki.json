@@ -1,0 +1,29 @@
+{
+  "ad": "Haki ceketli",
+  "tur": "zombi",
+  "govde": "haki",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": false,
+    "seed": 3,
+    "hair": "messy",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#5a4028",
+      "skin": "#b3a684",
+      "shirt": "#c9bd9d",
+      "jacket": "#6f6440",
+      "pants": "#4a4c50"
+    },
+    "jacket": 1,
+    "open": 1.1
+  }
+}

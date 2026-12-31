@@ -1,0 +1,29 @@
+{
+  "ad": "Beyaz gömlekli",
+  "tur": "zombi",
+  "govde": "gomlek",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": false,
+    "seed": 4,
+    "hair": "short",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#54391f",
+      "skin": "#b0a58c",
+      "shirt": "#d8d0ba",
+      "pants": "#43444a"
+    },
+    "buttons": 1,
+    "sleeve": 0.24,
+    "open": 1.2
+  }
+}

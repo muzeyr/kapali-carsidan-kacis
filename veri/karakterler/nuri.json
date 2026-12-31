@@ -1,0 +1,37 @@
+{
+  "tur": "sivil",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    3,
+    6
+  ],
+  "can": 1,
+  "oran": 0,
+  "ad": "Taksici Nuri",
+  "yapim": {
+    "woman": false,
+    "seed": 94,
+    "hair": "short",
+    "jaw": 1.05,
+    "beard": 1,
+    "jacket": 1,
+    "jsleeve": 0.46,
+    "sleeve": 0.4,
+    "c": {
+      "skin": "#cf9f7b",
+      "hair": "#2b1c15",
+      "shirt": "#2d3438",
+      "pants": "#3a4152",
+      "shoe": "#33261d",
+      "strap": "#5a3520",
+      "buckle": "#c79a42",
+      "scarf": "#b3302a",
+      "sole": "#221a15",
+      "lace": "#a08a62",
+      "jacket": "#c08a24"
+    }
+  },
+  "govde": "nuri"
+}

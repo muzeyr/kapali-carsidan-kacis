@@ -1,0 +1,33 @@
+{
+  "ad": "Kasketli usta",
+  "tur": "zombi",
+  "govde": "usta",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": false,
+    "seed": 10,
+    "hair": "short",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#6b6258",
+      "skin": "#aca084",
+      "shirt": "#8a9288",
+      "pants": "#4d463c",
+      "apron": "#a8946c",
+      "cap": "#55524a"
+    },
+    "apron": 1,
+    "cap": 1,
+    "sleeve": 0.3,
+    "buttons": 1,
+    "open": 0.9
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ad": "Güreşçi",
+  "tur": "oyuncu",
+  "ozet": "Yağlı güreş pehlivanı. Silahsız, tutup fırlatacak.",
+  "silah": "bicak",
+  "govde": "oyuncu",
+  "ton": "#ffffff",
+  "boy": 1.05,
+  "en": 1.2,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 0,
+  "yakinda": true
+}

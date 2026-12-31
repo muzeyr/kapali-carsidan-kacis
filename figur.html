@@ -1,0 +1,8 @@
+<body style="margin:0;background:#8a8578"><script type="module">
+import * as THREE from 'three'; import {Crowd,Rig,loadFigures} from '/src/karakter.ts';
+const q=new URLSearchParams(location.search),W=innerWidth,H=innerHeight,r=new THREE.WebGLRenderer({antialias:true});r.setSize(W,H);document.body.append(r.domElement);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.2;
+const s=new THREE.Scene();s.background=new THREE.Color('#8a8578');s.add(new THREE.HemisphereLight('#fff','#776',1.6));const l=new THREE.DirectionalLight('#fff3dd',2);l.position.set(-2,4,3);s.add(l);
+const F=await loadFigures(),K=q.get('k')?.split(',')??[...F.keys()],pose=q.get('p')??'bind',rigs=K.map((k,i)=>{const g=new Rig();g.root.position.x=(i-(K.length-1)/2)*(pose==='bind'?1.1:.95);g.root.rotation.y=Math.PI+Number(q.get('y')??0);if(pose!=='bind'){g.phase=i*1.3;g.stride(.3,.3,.1);const side=i%2?1:-1;g.j.armL.rotation.set(side>0?1.2:.5,0,-.1);g.j.armR.rotation.set(side>0?.5:1.2,0,.1);g.j.foreL.rotation.x=.25;g.j.foreR.rotation.x=.45;g.j.head.rotation.set(.3,0,.15*side)}return g});
+const c=new THREE.PerspectiveCamera(Number(q.get('f')??35),W/H,.05,50);c.position.set(Number(q.get('x')??0),Number(q.get('h')??1),Number(q.get('d')??4));c.lookAt(Number(q.get('x')??0),Number(q.get('h')??.95),0);
+const cr=new Crowd(s,rigs,K.map(kind=>({kind,tint:'#fff'})),F);c.updateMatrixWorld();cr.update(c);r.render(s,c);window.ok=1;
+</script>

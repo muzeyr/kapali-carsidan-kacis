@@ -1,0 +1,31 @@
+{
+  "ad": "Örnek mahalle",
+  "metin": "Yeni bölüm yapmak için bunu kopyala. Fırına sığın, sonra parkın arkasından çık.",
+  "boyut": {"c": 18, "r": 16},
+  "baslangic": {"c": 8, "r": 13},
+  "cikislar": [
+    {"c": 1, "r": 3, "ad": "SAHİL YOLU"}
+  ],
+  "yollar": [
+    {"ad": "Çınar Sokak", "tur": "sokak", "c0": 8, "r0": 3, "c1": 9, "r1": 14},
+    {"ad": "Sahil Sokağı", "tur": "sokak", "c0": 1, "r0": 3, "c1": 16, "r1": 3},
+    {"ad": "Mahalle Parkı", "tur": "meydan", "c0": 10, "r0": 6, "c1": 14, "r1": 9}
+  ],
+  "enkaz": [
+    [9, 7]
+  ],
+  "yapilar": [],
+  "siginaklar": [
+    {"tur": "dukkan", "ad": "FIRIN", "c": 7, "r": 9, "yon": 1, "grup": {"c": 8.5, "r": 6, "rx": 5, "rz": 8, "sayi": 14}}
+  ],
+  "nesneler": [
+    {"tur": "agac", "c": 12, "r": 7.5},
+    {"tur": "bank", "c": 11, "r": 8.6},
+    {"tur": "araba", "c": 5, "r": 3.25, "yon": 1}
+  ],
+  "gruplar": [
+    {"c": 4, "r": 3, "rx": 6, "rz": 2, "sayi": 8}
+  ],
+  "gezen": 10,
+  "notlar": []
+}

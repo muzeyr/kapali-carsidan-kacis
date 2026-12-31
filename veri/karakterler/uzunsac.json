@@ -1,0 +1,31 @@
+{
+  "ad": "Uzun saçlı",
+  "tur": "zombi",
+  "govde": "uzunsac",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": false,
+    "seed": 13,
+    "hair": "long",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#3a2c22",
+      "skin": "#ab9f86",
+      "shirt": "#6d4038",
+      "jacket": "#7d7560",
+      "pants": "#4a5a6b"
+    },
+    "jacket": 1,
+    "open": 1.0,
+    "jaw": 1.05,
+    "jsleeve": 0.42
+  }
+}

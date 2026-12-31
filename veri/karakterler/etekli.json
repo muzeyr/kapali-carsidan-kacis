@@ -1,0 +1,31 @@
+{
+  "ad": "Etekli",
+  "tur": "zombi",
+  "govde": "etekli",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": 1,
+    "seed": 8,
+    "hair": "long",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#2f241f",
+      "skin": "#aea38c",
+      "shirt": "#94726a",
+      "pants": "#5d6452"
+    },
+    "skirt": 1,
+    "bare": 1,
+    "sleeve": 0.2,
+    "jaw": 0.88,
+    "gaunt": 1.2
+  }
+}

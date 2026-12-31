@@ -1,0 +1,41 @@
+{
+  "ad": "Bıçak ustası",
+  "tur": "oyuncu",
+  "govde": "oyuncu",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "ozet": "Hızlı ve yakından. Bıçağı kırılmaz.",
+  "silah": "bicak",
+  "yapim": {
+    "woman": false,
+    "seed": 21,
+    "hair": "short",
+    "jaw": 1.1,
+    "beard": 1,
+    "band": 1,
+    "smith": 1,
+    "apron": 1,
+    "buttons": 1,
+    "sleeve": 0.25,
+    "c": {
+      "skin": "#cf9a72",
+      "hair": "#2b1c15",
+      "shirt": "#ddd3bd",
+      "pants": "#3a4152",
+      "shoe": "#4b3021",
+      "apron": "#80502f",
+      "strap": "#4a2c1b",
+      "buckle": "#c79a42",
+      "scarf": "#b3302a",
+      "sole": "#221a15",
+      "lace": "#a08a62"
+    }
+  }
+}

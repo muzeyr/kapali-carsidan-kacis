@@ -1,0 +1,31 @@
+{
+  "ad": "Kot ceketli",
+  "tur": "zombi",
+  "govde": "kot",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": false,
+    "seed": 9,
+    "hair": "messy",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#3b2a1e",
+      "skin": "#aba082",
+      "shirt": "#7c3a30",
+      "jacket": "#456170",
+      "pants": "#3f5068"
+    },
+    "jacket": 1,
+    "bare": 1,
+    "open": 1.0,
+    "jsleeve": 0.4
+  }
+}

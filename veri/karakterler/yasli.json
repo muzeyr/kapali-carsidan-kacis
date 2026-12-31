@@ -1,0 +1,32 @@
+{
+  "ad": "Yaşlı",
+  "tur": "zombi",
+  "govde": "yasli",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": false,
+    "seed": 7,
+    "hair": "thin",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#a39c8c",
+      "skin": "#ae9f82",
+      "shirt": "#cfc7b2",
+      "jacket": "#5f4132",
+      "pants": "#4b5668"
+    },
+    "jacket": 1,
+    "gaunt": 1.35,
+    "jaw": 1.05,
+    "open": 0.6,
+    "jsleeve": 0.5
+  }
+}

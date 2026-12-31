@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/hook-kontrol.mjs"
+            ]
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/tools/hook-guncelleme.mjs"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm run kontrol)",
+      "Bash(npm run build)",
+      "Bash(npm run deneme)",
+      "Bash(npm run denge *)",
+      "Bash(node tools/bot.mjs *)",
+      "Bash(node tools/yan.mjs)",
+      "Bash(node tools/sehir.mjs *)"
+    ]
+  }
+}

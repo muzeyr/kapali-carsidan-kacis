@@ -1,0 +1,39 @@
+{
+  "tur": "sivil",
+  "ton": "#ffffff",
+  "boy": 0.96,
+  "en": 1,
+  "hiz": [
+    3,
+    6
+  ],
+  "can": 1,
+  "oran": 0,
+  "ad": "Fuat Dede",
+  "govde": "fuat-dede",
+  "yapim": {
+    "woman": false,
+    "seed": 91,
+    "hair": "thin",
+    "jaw": 0.95,
+    "beard": 1,
+    "cap": 1,
+    "buttons": 1,
+    "jacket": 1,
+    "sleeve": 0.4,
+    "c": {
+      "skin": "#cf9f7b",
+      "hair": "#d8d4cc",
+      "shirt": "#c8d2d6",
+      "pants": "#4a4a52",
+      "shoe": "#33261d",
+      "strap": "#5a3520",
+      "buckle": "#c79a42",
+      "scarf": "#b3302a",
+      "sole": "#221a15",
+      "lace": "#a08a62",
+      "jacket": "#6a5a48",
+      "cap": "#4c4640"
+    }
+  }
+}

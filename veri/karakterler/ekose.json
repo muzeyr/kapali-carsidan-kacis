@@ -1,0 +1,32 @@
+{
+  "ad": "Ekose gömlekli",
+  "tur": "zombi",
+  "govde": "ekose",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": false,
+    "seed": 12,
+    "hair": "thin",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#6b5a44",
+      "skin": "#a89d84",
+      "shirt": "#4f4438",
+      "jacket": "#8a4438",
+      "pants": "#8a7551"
+    },
+    "jacket": 1,
+    "plaid": 1,
+    "gaunt": 1.4,
+    "open": 0.7,
+    "jsleeve": 0.5
+  }
+}

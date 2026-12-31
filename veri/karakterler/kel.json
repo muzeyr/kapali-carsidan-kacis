@@ -1,0 +1,30 @@
+{
+  "ad": "Kel",
+  "tur": "zombi",
+  "govde": "kel",
+  "ton": "#ffffff",
+  "boy": 1,
+  "en": 1,
+  "hiz": [
+    2.9,
+    4.8
+  ],
+  "can": 1,
+  "oran": 1,
+  "yapim": {
+    "woman": false,
+    "seed": 6,
+    "hair": "bald",
+    "c": {
+      "shoe": "#3a3029",
+      "hair": "#4a3524",
+      "skin": "#a59b80",
+      "shirt": "#7d8a92",
+      "jacket": "#714d3c",
+      "pants": "#5a5a44"
+    },
+    "jacket": 1,
+    "gaunt": 1.25,
+    "open": 0.8
+  }
+}
