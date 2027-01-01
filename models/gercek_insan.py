@@ -62,7 +62,7 @@ def ac(f):
 
 def temizle(): bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.render.fps = 30
 
-def insan(ad, tohum, on=None):
+def insan(ad, tohum, on=None, parmak=False):
     """FBX'i açar, ölçeği metreye çevirir, yüz kemiklerini başa bağlar (çene kalır)."""
     d = glob.glob(f'{ROK}/Assets/Avatars/*/{ad}')[0]; temizle(); ac(f'{d}/Export/{ad}.fbx')
     arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); mesh = next(o for o in bpy.data.objects if o.type == 'MESH')
@@ -70,7 +70,7 @@ def insan(ad, tohum, on=None):
         if o not in (arm, mesh): bpy.data.objects.remove(o)
     arm.animation_data_clear(); bpy.ops.object.select_all(action='DESELECT'); arm.select_set(True); mesh.select_set(True); bpy.context.view_layer.objects.active = arm
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    tut = lambda n: not re.search(r'Eye|Lip|Mouth|Masseter|Caninus|Cheek|Nose|brow|Tongue|Finger\d\d', n)
+    tut = lambda n: not re.search(r'Eye|Lip|Mouth|Masseter|Caninus|Cheek|Nose|brow|Tongue' + ('' if parmak else r'|Finger\d\d'), n)
     vg = mesh.vertex_groups
     def hedef(n):
         b = arm.data.bones[n].parent
@@ -146,10 +146,10 @@ def itfaiye(a):
 if __name__ == '__main__':
     istenen = sys.argv[3:]; iste = lambda a: not istenen or a in istenen
     if iste('hareket'): hareketler()
-    if iste('kahraman'): insan(KAHRAMAN, None); yaz('kahraman', False)
+    if iste('kahraman'): insan(KAHRAMAN, None, parmak=True); yaz('kahraman', False)
     for ad, z in ROL.items():
-        if iste(ad): insan(z, None, itfaiye if ad == 'itfaiyeci' else None); yaz(ad, False)
+        if iste(ad): insan(z, None, itfaiye if ad == 'itfaiyeci' else None, True); yaz(ad, False)
     for i, z in enumerate(ZOMBI):
         if iste(f'zombi{i + 1}'): insan(z, i + 1); yaz(f'zombi{i + 1}', False)
     for i, z in enumerate(TARAFTAR):
-        if iste(f'taraftar{i + 1}'): insan(z, 20 + i, lambda a, n=('16', '9')[i]: forma(a, n)); yaz(f'taraftar{i + 1}', False)
+        if iste(f'taraftar{i + 1}'): insan(z, 20 + i, lambda a, n=('16', '9')[i]: forma(a, n), True); yaz(f'taraftar{i + 1}', False)

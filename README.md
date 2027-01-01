@@ -85,7 +85,7 @@ Roller: Bıçakçı (hızlı vurur), İtfaiyeci (beş can), Doktor (canı dolar)
 
 Tuşlar: W A S D yürür, Shift koşar, tık veya J vurur, boşluk zıplar (bank ve saksının üstünden geçilir), C sıyrılır, Q veya 1-4 silah değiştirir, M sesi kapatır.
 
-Kontrol: `npm run gercek:deneme`. Görüntü: `node tools/gercek.mjs` ve `node tools/gercek-ozellik.mjs`. Oyunda F kare hızını, G köşe gölgesini açıp kapatır.
+Kontrol: `npm run gercek:deneme` ve `node tools/gercek-mantik.mjs` (silah elde mi, eşyaya ulaşılıyor mu, tramvay gelmeden bitiyor mu). Görüntü: `node tools/gercek.mjs` ve `node tools/gercek-ozellik.mjs`. Oyunda F kare hızını, G köşe gölgesini açıp kapatır.
 
 ## Yayın
 Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dalına her merge, `.github/workflows/yayin.yml` ile siteyi derler ve FTP ile yükler. Gereken GitHub Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. FTP hesabının dizini `bursa.uzeyrozcan.online` klasörü olmalı.

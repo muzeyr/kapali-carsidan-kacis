@@ -10,18 +10,22 @@ const HIZ: Record<string, number> = { yuru: 1.4, kos: 3.08, z_sarhos: .82, z_ezi
 const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), a = new THREE.Vector3(), b = new THREE.Vector3();
 
 export class Insan {
-  kok: THREE.Object3D; mik: THREE.AnimationMixer; private ey = new Map<string, THREE.AnimationAction>(); private su = ''; kemik = new Map<string, THREE.Object3D>();
-  constructor(model: THREE.Object3D, klip: THREE.AnimationClip[], faz: number) { this.kok = SU.clone(model); this.mik = new THREE.AnimationMixer(this.kok); for (const c of klip) { const e = this.mik.clipAction(c); e.time = faz * c.duration; this.ey.set(c.name, e); } this.kok.traverse(o => { if ((o as THREE.Bone).isBone) this.kemik.set(o.name, o); }); }
+  kok: THREE.Object3D; mik: THREE.AnimationMixer; private ey = new Map<string, THREE.AnimationAction>(); private su = ''; kemik = new Map<string, THREE.Object3D>(); /** Hareketsiz kemik dönüşleri. */ bag = new Map<string, THREE.Quaternion>();
+  constructor(model: THREE.Object3D, klip: THREE.AnimationClip[], faz: number) { this.kok = SU.clone(model); this.mik = new THREE.AnimationMixer(this.kok); for (const c of klip) { const e = this.mik.clipAction(c); e.time = faz * c.duration; this.ey.set(c.name, e); } this.kok.traverse(o => { if ((o as THREE.Bone).isBone) { this.kemik.set(o.name, o); this.bag.set(o.name, o.quaternion.clone()); } }); }
   oyna(ad: string, hiz: number, gecis = .25) { const e = this.ey.get(ad)!; e.timeScale = HIZ[ad] ? hiz / HIZ[ad] : 1; if (ad === this.su) return; const o = this.ey.get(this.su); e.enabled = true; e.play(); e.setEffectiveWeight(1); if (o) { e.crossFadeFrom(o, gecis, false); } this.su = ad; }
+  private ilk = new Map<THREE.Object3D, THREE.Quaternion>();
+  /** Elle çevrilecek kemiğin animasyondaki hâlini saklar, yoksa dönüşler her karede üst üste biner. */
+  sakla(o: THREE.Object3D) { if (!this.ilk.has(o)) this.ilk.set(o, o.quaternion.clone()); }
+  guncelle(dt: number) { for (const [o, q] of this.ilk) o.quaternion.copy(q); this.ilk.clear(); this.mik.update(dt); }
   /** Kemiği dünya yönüne çevirir: zombi kolları öne uzanır. */
-  cevir(ad: string, uc: string, yon: THREE.Vector3, k: number) { const o = this.kemik.get(ad), u = this.kemik.get(uc); if (!o || !u) return; o.updateWorldMatrix(true, false); u.updateWorldMatrix(true, false); a.setFromMatrixPosition(o.matrixWorld); b.setFromMatrixPosition(u.matrixWorld).sub(a).normalize(); q1.setFromUnitVectors(b, yon); q1.slerp(q2.identity(), 1 - k); const p = o.parent!.getWorldQuaternion(new THREE.Quaternion()), w = o.getWorldQuaternion(new THREE.Quaternion()); o.quaternion.copy(p.invert().multiply(q1.multiply(w))); }
+  cevir(ad: string, uc: string, yon: THREE.Vector3, k: number) { const o = this.kemik.get(ad), u = this.kemik.get(uc); if (!o || !u) return; this.sakla(o); o.updateWorldMatrix(true, false); u.updateWorldMatrix(true, false); a.setFromMatrixPosition(o.matrixWorld); b.setFromMatrixPosition(u.matrixWorld).sub(a).normalize(); q1.setFromUnitVectors(b, yon); q1.slerp(q2.identity(), 1 - k); const p = o.parent!.getWorldQuaternion(new THREE.Quaternion()), w = o.getWorldQuaternion(new THREE.Quaternion()); o.quaternion.copy(p.invert().multiply(q1.multiply(w))); }
 }
 
-export type Zombi = { i: Insan; x: number; z: number; yon: number; hedef: number; hizi: number; kovala: number; yuru: string; r: () => number; bekle: number; sal: number; taraftar?: boolean; uyku: boolean; olu: number; dx: number; dz: number; vurus: number; model?: THREE.Object3D };
+export type Zombi = { i: Insan; x: number; z: number; yon: number; hedef: number; hizi: number; kovala: number; yuru: string; r: () => number; bekle: number; sal: number; taraftar?: boolean; /** Oyuncunun kokusunu aldı, uzaktan da gelir. */ koku?: boolean; uyku: boolean; olu: number; dx: number; dz: number; vurus: number; model?: THREE.Object3D };
 const KOL = (ad: string) => ['Bip01_' + ad + '_UpperArm', 'Bip01_' + ad + '_Forearm', 'Bip01_' + ad + '_Hand'] as const, yon = new THREE.Vector3();
 
 export async function insanlar(scene: THREE.Scene, lm: THREE.LoadingManager, adet: number, taraftar: number) {
-  const L = new GLTFLoader(lm), al = (ad: string) => L.loadAsync(`./gercek/insan/${ad}.glb`), [h, bicakci, itfaiyeci, doktor, ...z] = await Promise.all([al('hareket'), al('kahraman'), al('itfaiyeci'), al('doktor'), ...Array.from({ length: 9 }, (_, i) => al('zombi' + (i + 1))), al('taraftar1'), al('taraftar2')]);
+  const L = new GLTFLoader(lm), al = (ad: string) => L.loadAsync(`./gercek/insan/${ad}.glb?v=2`), [h, bicakci, itfaiyeci, doktor, ...z] = await Promise.all([al('hareket'), al('kahraman'), al('itfaiyeci'), al('doktor'), ...Array.from({ length: 9 }, (_, i) => al('zombi' + (i + 1))), al('taraftar1'), al('taraftar2')]);
   const klip = h.animations.map(c => { c.tracks = c.tracks.filter(t => t.name.endsWith('.quaternion') || /Pelvis\.position/.test(t.name)); return c; });
   for (const g of [bicakci, itfaiyeci, doktor, ...z]) g.scene.traverse(o => { if (o instanceof THREE.Mesh) { o.castShadow = o.receiveShadow = true; const m = o.material as THREE.MeshStandardMaterial; if (m.transparent || /opacity/.test(m.name)) { m.transparent = false; m.alphaTest = .45; m.side = THREE.DoubleSide; m.depthWrite = true; } m.envMapIntensity = .9; } });
   const roller = { bicakci, itfaiyeci, doktor }, oyuncular = Object.fromEntries(Object.entries(roller).map(([ad, g]) => { const i = new Insan(g.scene, klip, 0); i.oyna('dur', 1); i.kok.visible = false; scene.add(i.kok); return [ad, i]; })) as Record<keyof typeof roller, Insan>; const r = zar(4242);
@@ -30,19 +34,19 @@ export async function insanlar(scene: THREE.Scene, lm: THREE.LoadingManager, ade
   return { oyuncular, Z, T, diz: () => { Z.forEach((q, i) => diril(q, KUZEY + 1.6 + q.r() * 12, -(38 + (i + q.r() * .7) * (232 / adet)))); T.forEach(q => { q.uyku = true; q.olu = 0; q.i.kok.visible = false; }); } };
 }
 /** Zombiyi ayağa kaldırıp verilen yere koyar. */
-export function diril(q: Zombi, x: number, z: number) { q.x = x; q.z = z; q.yon = q.hedef = q.r() * 6.28; q.kovala = 0; q.bekle = q.r() * 4; q.olu = 0; q.uyku = false; q.vurus = 0; q.i.kok.visible = true; q.i.kok.quaternion.identity(); q.i.kok.position.set(x, 0, z); }
+export function diril(q: Zombi, x: number, z: number) { q.x = x; q.z = z; q.yon = q.hedef = q.r() * 6.28; q.kovala = 0; q.bekle = q.r() * 4; q.olu = 0; q.uyku = false; q.koku = false; q.vurus = 0; q.i.kok.visible = true; q.i.kok.quaternion.identity(); q.i.kok.position.set(x, 0, z); }
 /** Tek vuruş: dx, dz yönünde geriye düşer. */
 export function oldur(q: Zombi, dx: number, dz: number) { q.olu = .001; q.dx = dx; q.dz = dz; q.kovala = 0; }
 const YUK = new THREE.Vector3(0, 1, 0), eks = new THREE.Vector3();
-function dusme(q: Zombi, dt: number) { q.olu += dt; const t = Math.min(1, q.olu / .62), k = t * t * (2.2 - 1.2 * t), sek = t >= 1 ? Math.max(0, .09 * Math.sin(Math.min(Math.PI, (q.olu - .62) * 14))) : 0; if (q.olu < .5) { q.x += q.dx * dt * 1.5; q.z += q.dz * dt * 1.5; } eks.set(q.dz, 0, -q.dx).normalize(); q1.setFromAxisAngle(eks, k * 1.5 - sek); q2.setFromAxisAngle(YUK, q.yon); q.i.kok.quaternion.copy(q1).multiply(q2); q.i.kok.position.set(q.x, .1 * k - Math.max(0, q.olu - 16) * .12, q.z); if (q.olu > 20) { q.uyku = true; q.i.kok.visible = false; } }
+function dusme(q: Zombi, dt: number) { q.olu += dt; const t = Math.min(1, q.olu / .62), k = t * t * (2.2 - 1.2 * t), sek = t >= 1 ? Math.max(0, .09 * Math.sin(Math.min(Math.PI, (q.olu - .62) * 14))) : 0; if (q.olu < .5) { q.x += q.dx * dt * 1.5; q.z += q.dz * dt * 1.5; q.x = Math.max(KUZEY + .6, Math.min(GUNEY - .6, q.x)); } eks.set(q.dz, 0, -q.dx).normalize(); q1.setFromAxisAngle(eks, k * 1.5 - sek); q2.setFromAxisAngle(YUK, q.yon); q.i.kok.quaternion.copy(q1).multiply(q2); q.i.kok.position.set(q.x, .1 * k - Math.max(0, q.olu - 16) * .12, q.z); if (q.olu > 20) { q.uyku = true; q.i.kok.visible = false; } }
 
 /** Bir zombiyi dt kadar ilerletir. Oyuncuya değerse true döner. */
 export function zombiAdim(q: Zombi, hepsi: Zombi[], engel: Engel[], px: number, pz: number, ses: number, dt: number) {
   if (q.uyku) return false; if (q.olu) { dusme(q, dt); return false; } q.vurus = Math.max(0, q.vurus - dt);
-  const dx = px - q.x, dz = pz - q.z, d = Math.hypot(dx, dz), gor = d < 7 + ses * 9 || (!!q.taraftar && d < 60); q.kovala = gor ? 5 : Math.max(0, q.kovala - dt); q.sal += dt; const kos = q.kovala > 0;
+  const dx = px - q.x, dz = pz - q.z, d = Math.hypot(dx, dz), gor = d < 7 + ses * 9 || ((!!q.taraftar || !!q.koku) && d < 90); q.kovala = gor ? 5 : Math.max(0, q.kovala - dt); q.sal += dt; const kos = q.kovala > 0;
   if (kos) q.hedef = Math.atan2(dx, dz); else if ((q.bekle -= dt) < 0) { q.bekle = 3 + q.r() * 5; q.hedef = q.r() * 6.28; }
   let f = q.hedef - q.yon; f = Math.atan2(Math.sin(f), Math.cos(f)); q.yon += Math.max(-dt * 2.2, Math.min(dt * 2.2, f)); const hiz = q.vurus > .7 ? .1 : kos ? (q.yuru === 'z_kos' ? 2.3 : q.yuru === 'z_yarali' ? 2 : 1.45) : .55; q.hizi += (hiz - q.hizi) * Math.min(1, dt * 2);
-  let x = q.x + Math.sin(q.yon) * q.hizi * dt, z = q.z + Math.cos(q.yon) * q.hizi * dt; for (const o of hepsi) if (o !== q && !o.olu && !o.uyku) { const ex = x - o.x, ez = z - o.z, e = Math.hypot(ex, ez); if (e < .75 && e > .001) { x += ex / e * (.75 - e) * .5; z += ez / e * (.75 - e) * .5; } } [x, z] = itme(x, z, .3, engel); q.x = x; q.z = z;
+  let x = q.x + Math.sin(q.yon) * q.hizi * dt, z = q.z + Math.cos(q.yon) * q.hizi * dt; for (const o of hepsi) if (o !== q && !o.olu && !o.uyku) { const ex = x - o.x, ez = z - o.z, e = Math.hypot(ex, ez); if (e < .75 && e > .001) { x += ex / e * (.75 - e) * .5; z += ez / e * (.75 - e) * .5; } } { const ex = x - px, ez = z - pz, e = Math.hypot(ex, ez); if (e < .58 && e > .001) { x = px + ex / e * .58; z = pz + ez / e * .58; } } [x, z] = itme(x, z, .3, engel); q.x = x; q.z = z;
   q.i.kok.position.set(x, 0, z); q.i.kok.quaternion.setFromAxisAngle(YUK, q.yon); q.i.oyna(q.yuru, q.hizi); return d < .7 && !q.vurus;
 }
 /** Kol, çene ve baş: canlandırmanın üstüne eklenen zombi duruşu. */

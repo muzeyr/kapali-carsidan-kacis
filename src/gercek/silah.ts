@@ -9,35 +9,63 @@ type Bilgi = { ad: string; dosya: string; boy: number; menzil: number; yay: numb
 export const SILAHLAR: Record<Silah, Bilgi> = {
   bicak: { ad: 'Bursa bıçağı', dosya: 'machete', boy: .62, menzil: 1.8, yay: 1.05, sure: .36, en: 1 },
   sopa: { ad: 'Beyzbol sopası', dosya: 'baseball_bat', boy: .86, menzil: 2.1, yay: 1.35, sure: .5, en: 3 },
-  balta: { ad: 'Balta', dosya: 'hatchet', boy: .62, menzil: 1.9, yay: 1.15, sure: .52, en: 2 },
-  tabanca: { ad: 'Tabanca', dosya: 'service_pistol', boy: .24, menzil: 28, yay: .3, sure: .3, en: 1, mermi: 10 },
+  balta: { ad: 'Balta', dosya: 'hatchet', boy: .5, menzil: 1.9, yay: 1.15, sure: .52, en: 2 },
+  tabanca: { ad: 'Tabanca', dosya: 'tabanca', boy: .222, menzil: 28, yay: .3, sure: .3, en: 1, mermi: 10 },
 };
-const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).normalize();
-/** Duruşlar: x sağ, y yukarı, z ileri. Üst kol, ön kol, silahın ucu. */
-type Duruş = [THREE.Vector3, THREE.Vector3, THREE.Vector3];
-const DUR: Duruş = [V(.42, -1, -.12), V(.5, -.12, .8), V(.42, .9, .3)], KALDIR: Duruş = [V(.75, .5, -.1), V(.25, .9, -.35), V(.2, .35, -1)], VUR: Duruş = [V(.1, -.1, 1), V(-.45, -.25, .9), V(-.75, -.22, .7)], SAVUR: Duruş = [V(-.2, -.6, .8), V(-.9, -.35, .35), V(-.9, -.4, -.2)];
-const NISAN: Duruş = [V(.12, -.55, .8), V(-.12, -.05, 1), V(-.03, -.12, 1)], ATES: Duruş = [V(.08, -.12, 1), V(-.1, .1, 1), V(-.02, .22, 1)], ATEŞ0: Duruş = [V(.08, -.16, 1), V(-.1, .03, 1), V(-.02, .02, 1)];
-const kar = (a: Duruş, b: Duruş, t: number): Duruş => { const k = t * t * (3 - 2 * t); return [0, 1, 2].map(i => a[i].clone().lerp(b[i], k).normalize()) as Duruş; };
-const poz = (s: Silah, t: number): Duruş => s === 'tabanca' ? (t < .18 ? kar(ATEŞ0, ATES, t / .18) : t < 1 ? kar(ATES, NISAN, (t - .18) / .82) : NISAN) : t < .26 ? kar(DUR, KALDIR, t / .26) : t < .5 ? kar(KALDIR, VUR, (t - .26) / .24) : t < .68 ? kar(VUR, SAVUR, (t - .5) / .18) : t < 1 ? kar(SAVUR, DUR, (t - .68) / .32) : DUR;
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).normalize(), N = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+/** Duruş: bileğin omuz ortasına göre yeri (x sağ, y yukarı, z ileri, metre), silahın ucu ya da namlusu, gövdenin sağa (eksi) sola (artı) dönüşü. */
+type Duruş = [THREE.Vector3, THREE.Vector3, number];
+const TEK: Duruş[] = [[N(.27, -.4, .2), V(-.1, .8, .6), 0], [N(.3, .12, .02), V(.15, .6, -.8), -.55], [N(.06, -.1, .47), V(-.35, .3, .9), .2], [N(-.2, -.36, .32), V(-.85, -.3, .45), .6]];
+const CIFT: Duruş[] = [[N(.13, -.36, .27), V(.3, .9, -.15), -.12], [N(.24, -.04, .1), V(.45, .65, -.6), -.7], [N(.02, -.2, .44), V(-.1, .25, .96), .2], [N(-.24, -.12, .24), V(-.75, .5, -.4), .8]];
+const NISAN: Duruş = [N(.05, -.1, .43), V(0, 0, 1), 0], ATES: Duruş = [N(.05, -.05, .38), V(0, .3, .95), -.05];
+const kar = (a: Duruş, b: Duruş, t: number): Duruş => { const k = t * t * (3 - 2 * t); return [a[0].clone().lerp(b[0], k), a[1].clone().lerp(b[1], k).normalize(), a[2] + (b[2] - a[2]) * k]; };
+const poz = (s: Silah, t: number, tek: boolean): Duruş => { if (s === 'tabanca') return t < .18 ? kar(NISAN, ATES, t / .18) : t < 1 ? kar(ATES, NISAN, (t - .18) / .82) : NISAN; const [D, K, W, S] = s === 'sopa' && !tek ? CIFT : TEK; return t < .26 ? kar(D, K, t / .26) : t < .5 ? kar(K, W, (t - .26) / .24) : t < .68 ? kar(W, S, (t - .5) / .18) : t < 1 ? kar(S, D, (t - .68) / .32) : D; };
 
-/** Sapı orijinde, ucu +y yönünde duran silah modelleri. */
+/** Tutulan yeri orijinde olan silahlar. +y sap boyunca başparmak tarafı, +z keskin yüz ya da namlu. */
 export async function silahYukle(lm: THREE.LoadingManager) {
-  const L = new GLTFLoader(lm), out = {} as Record<Silah, THREE.Group>;
+  const L = new GLTFLoader(lm), out = {} as Record<Silah, THREE.Group>, TUT: Record<Silah, number> = { bicak: .1, sopa: .19, balta: .15, tabanca: .34 };
   await Promise.all((Object.keys(SILAHLAR) as Silah[]).map(async ad => {
-    const b = SILAHLAR[ad], g = (await L.loadAsync(`./gercek/esya/${b.dosya}.glb`)).scene, ic = new THREE.Group(), k = new THREE.Box3(); g.updateMatrixWorld(true); k.setFromObject(g); const s = k.getSize(new THREE.Vector3()), c = k.getCenter(new THREE.Vector3());
-    if (ad === 'tabanca') { const o = b.boy / s.x; ic.rotation.z = Math.PI / 2; ic.scale.setScalar(o); g.position.set(-(k.min.x + s.x * .22), -(k.min.y + s.y * .42), -c.z); } else { const o = b.boy / s.y; ic.scale.setScalar(o); g.position.set(-c.x, -(k.min.y + s.y * .13), -c.z); }
-    ic.add(g); g.traverse(q => { if (q instanceof THREE.Mesh) q.castShadow = true; }); const d = new THREE.Group(); d.add(ic); out[ad] = d;
+    const b = SILAHLAR[ad], g = (await L.loadAsync(`./gercek/esya/${b.dosya}.glb`)).scene, ic = new THREE.Group(), k = new THREE.Box3(); g.updateMatrixWorld(true); k.setFromObject(g); const s = k.getSize(new THREE.Vector3()), tab = ad === 'tabanca', N3: THREE.Vector3[] = [];
+    g.traverse(q => { if (q instanceof THREE.Mesh) { q.castShadow = true; const p = q.geometry.attributes.position; for (let i = 0; i < p.count; i++) N3.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(q.matrixWorld)); } });
+    const y0 = k.min.y + s.y * TUT[ad], orta = (f: (v: THREE.Vector3) => boolean) => { const q = new THREE.Box3().setFromPoints(N3.filter(f)); return q.getCenter(new THREE.Vector3()); }, sap = orta(v => Math.abs(v.y - y0) < s.y * (tab ? .12 : .05)), uc = orta(v => v.y > k.min.y + s.y * .72), o = b.boy / (tab ? s.x : s.y);
+    g.position.set(-sap.x, -y0, -sap.z); ic.add(g); ic.scale.setScalar(o); ic.rotation.y = tab ? -Math.PI / 2 : s.x > s.z ? (uc.x >= sap.x ? -1 : 1) * Math.PI / 2 : uc.z >= sap.z ? 0 : Math.PI; const d = new THREE.Group(); d.add(ic); out[ad] = d;
   }));
   return out;
 }
 
-const el = new THREE.Vector3(), on = new THREE.Vector3(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), B = new THREE.Matrix4();
-/** Kolu duruşa getirir, silahı ele yerleştirir. t: vuruşun 0-1 ilerlemesi, 1 ve üstü bekleme. */
-export function silahPoz(i: Insan, s: Silah, model: THREE.Object3D, yaw: number, t: number, sol = false) {
-  const f = Math.sin(yaw), c = Math.cos(yaw), y = sol ? -1 : 1, don = (v: THREE.Vector3) => new THREE.Vector3(-c * v.x * y + f * v.z, v.y, f * v.x * y + c * v.z), [u, o, w] = poz(s, t).map(don), T = sol ? 'L' : 'R';
-  i.cevir(`Bip01_${T}_UpperArm`, `Bip01_${T}_Forearm`, u, 1); i.cevir(`Bip01_${T}_Forearm`, `Bip01_${T}_Hand`, o, 1);
-  const h = i.kemik.get(`Bip01_${T}_Hand`)!; h.updateWorldMatrix(true, false); el.setFromMatrixPosition(h.matrixWorld).addScaledVector(o, .085); Y.copy(w); on.set(0, 1, 0); if (Math.abs(Y.y) > .9) on.set(f, 0, c); X.crossVectors(Y, on).normalize(); Z.crossVectors(X, Y); if (s === 'tabanca') B.makeBasis(Z.clone().negate(), Y, X); else B.makeBasis(X, Y, Z); model.quaternion.setFromRotationMatrix(B); model.position.copy(el);
+const yuk = new THREE.Vector3(0, 1, 0), AV = new THREE.Vector3(.088, .027, 0), dq = () => new THREE.Quaternion(), dv = () => new THREE.Vector3();
+/** Kemiğin dünya dönüşünü verir. */
+const dunyaDon = (i: Insan, o: THREE.Object3D, q: THREE.Quaternion) => { i.sakla(o); o.parent!.updateWorldMatrix(true, false); o.quaternion.copy(o.parent!.getWorldQuaternion(dq()).invert().multiply(q)); o.updateWorldMatrix(false, true); };
+const yer = (o: THREE.Object3D) => { o.updateWorldMatrix(true, false); return dv().setFromMatrixPosition(o.matrixWorld); };
+/** Kol iki parçalı: bilek hedefe gider, dirsek aşağı ve dışa bakar. Önkol yönünü döndürür. */
+function uzan(i: Insan, T: 'L' | 'R', hedef: THREE.Vector3, dirsek: THREE.Vector3) {
+  const [u, f, h] = ['UpperArm', 'Forearm', 'Hand'].map(a => i.kemik.get(`Bip01_${T}_${a}`)!), S = yer(u), a = S.distanceTo(yer(f)), b = yer(f).distanceTo(yer(h)), y = hedef.clone().sub(S), d = Math.min(y.length(), (a + b) * .985); y.normalize(); const c = (a * a + d * d - b * b) / (2 * a * d), x = dirsek.clone().addScaledVector(y, -dirsek.dot(y)).normalize(), E = S.clone().addScaledVector(y, a * c).addScaledVector(x, a * Math.sqrt(Math.max(0, 1 - c * c))), W = S.clone().addScaledVector(y, d);
+  i.cevir(`Bip01_${T}_UpperArm`, `Bip01_${T}_Forearm`, E.clone().sub(S).normalize(), 1); const o = W.sub(E).normalize(); i.cevir(`Bip01_${T}_Forearm`, `Bip01_${T}_Hand`, o, 1); return o;
 }
+/** Parmaklar sapı sarar. Hazır kemikte x parmak boyu, y avuç içi, z yan. */
+function kavra(i: Insan, T: 'L' | 'R', tetik: boolean) {
+  const B = i.bag; const don = (ad: string, x: number, y: number, z: number) => { const o = i.kemik.get(`Bip01_${T}_Finger${ad}`), r = B.get(`Bip01_${T}_Finger${ad}`); if (o) i.sakla(o); if (o && r) o.quaternion.copy(r).multiply(dq().setFromEuler(new THREE.Euler(x, y, z))); };
+  for (const n of [1, 2, 3, 4]) { const t = tetik && n === 1; don(String(n), 0, 0, t ? .25 : .72 + n * .04); don(n + '1', 0, 0, t ? .5 : 1.42); don(n + '2', 0, 0, t ? .35 : .85); } const m = T === 'R' ? 1 : -1; don('0', .35 * m, .15 * m, .1); don('01', 0, 0, .35); don('02', 0, 0, .65);
+}
+/** Eli verilen sap yönüne (A) ve parmak yönüne (F) çevirir, bükülmenin yarısını önkola verir. */
+function el(i: Insan, T: 'L' | 'R', A: THREE.Vector3, F: THREE.Vector3, o: THREE.Vector3) {
+  const h = i.kemik.get(`Bip01_${T}_Hand`)!, f = i.kemik.get(`Bip01_${T}_Forearm`)!, yan = T === 'R' ? 1 : -1, Z = A.clone().multiplyScalar(yan), Y = dv().crossVectors(Z, F), Q = dq().setFromRotationMatrix(new THREE.Matrix4().makeBasis(F, Y, Z)), rest = i.bag.get(h.name)!, fq = f.getWorldQuaternion(dq()), duz = fq.clone().multiply(rest), D = Q.clone().multiply(duz.invert()); let a = 2 * Math.atan2(D.x * o.x + D.y * o.y + D.z * o.z, D.w); a = Math.atan2(Math.sin(a), Math.cos(a));
+  dunyaDon(i, f, dq().setFromAxisAngle(o, a * .6).multiply(fq)); dunyaDon(i, h, Q); return AV.clone().applyQuaternion(Q).multiplyScalar(h.getWorldScale(dv()).x).add(yer(h));
+}
+const dik = (v: THREE.Vector3, A: THREE.Vector3, yedek: THREE.Vector3): THREE.Vector3 => { const r = v.clone().addScaledVector(A, -v.dot(A)); return r.lengthSq() < .02 ? dik(yedek, A, yuk) : r.normalize(); };
+/** Silahı ele oturtur. t: vuruşun 0-1 ilerlemesi, 1 ve üstü bekleme. tek: sopayı tek elle tutar. */
+export function silahPoz(i: Insan, s: Silah, model: THREE.Object3D, yaw: number, t: number, sol = false, tek = false) {
+  const m = sol ? -1 : 1, f = Math.sin(yaw), c = Math.cos(yaw), don = (v: THREE.Vector3, y = m) => new THREE.Vector3(-c * v.x * y + f * v.z, v.y, f * v.x * y + c * v.z), [p, w, burul] = poz(s, t, tek), T = sol ? 'L' : 'R', O = sol ? 'R' : 'L', tab = s === 'tabanca';
+  const g = i.kemik.get('Bip01_Spine1')!; if (burul) { const bas = i.kemik.get('Bip01_Head')!, q = g.getWorldQuaternion(dq()), b = bas.getWorldQuaternion(dq()); dunyaDon(i, g, dq().setFromAxisAngle(yuk, burul * m).multiply(q)); dunyaDon(i, bas, b); }
+  const M = yer(i.kemik.get('Bip01_L_UpperArm')!).add(yer(i.kemik.get('Bip01_R_UpperArm')!)).multiplyScalar(.5), W = don(w), bilek = don(p).multiplyScalar(i.kok.scale.x).add(M), o = uzan(i, T, bilek, don(N(.55, -1, -.25))), ileri = don(N(0, 0, 1));
+  const A = tab ? dik(yuk, W, ileri) : W, F = tab ? W : dik(o, W, ileri), G = el(i, T, A, F, o); kavra(i, T, tab); model.position.copy(G); model.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(dv().crossVectors(A, F), A, F));
+  if (tek || (s !== 'sopa' && !tab)) return; // öbür el: sopada sapın altı, tabancada tutan elin üstü
+  const H = tab ? G.clone().addScaledVector(don(N(-.022, -.03, -.012)), 1) : G.clone().addScaledVector(A, -.088), ds = don(N(-.6, -1, -.1)); let F2 = tab ? W.clone().lerp(don(N(1, 0, 0)), .45).normalize() : dik(H.clone().sub(yer(i.kemik.get(`Bip01_${O}_UpperArm`)!)), A, ileri), o2 = F2;
+  for (let n = 0; n < 2; n++) { const A2 = dik(A, F2, yuk), yan = O === 'R' ? 1 : -1, Q = dq().setFromRotationMatrix(new THREE.Matrix4().makeBasis(F2, dv().crossVectors(A2.clone().multiplyScalar(yan), F2), A2.clone().multiplyScalar(yan))); o2 = uzan(i, O, H.clone().sub(AV.clone().applyQuaternion(Q)), ds); if (!tab) F2 = dik(o2, A, ileri); }
+  el(i, O, dik(A, F2, yuk), F2, o2); kavra(i, O, false);
+}
+/** Namlunun ucu. */
+export const namlu = (m: THREE.Object3D) => new THREE.Vector3(0, .05, .2).applyQuaternion(m.quaternion).add(m.position);
 
 const sira3 = (x: number, y: number, z: number) => V(x, y, z), BACAK = { on: [sira3(.08, -.5, .85), sira3(.02, -1, -.3)], arka: [sira3(.1, -1, -.2), sira3(.04, -.5, -1)] };
 /** Havada bacakları toplar, sol kolu dengeler. k: 0 yerde, 1 havada. */
@@ -67,7 +95,7 @@ export class Efekt {
 export class Yerde {
   kok = new THREE.Group(); alindi = false; private t = 0;
   constructor(public tur: Silah | 'figur' | 'seker' | 'parca', public x: number, public z: number, model: THREE.Object3D, scene: THREE.Scene) {
-    const m = model.clone(); if (tur in SILAHLAR) { m.rotation.z = tur === 'tabanca' ? -Math.PI / 2 : -.9; m.scale.setScalar(tur === 'tabanca' ? 1.9 : 1.25); } m.position.y = .95; this.kok.add(m); m.name = 'don';
+    const m = model.clone(); if (tur in SILAHLAR) { m.rotation.z = tur === 'tabanca' ? 0 : -.9; m.scale.setScalar(tur === 'tabanca' ? 1.9 : 1.25); } m.position.y = .95; this.kok.add(m); m.name = 'don';
     const h = new THREE.Mesh(new THREE.RingGeometry(.42, .5, 6).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: tur === 'parca' ? '#ffffff' : tur === 'seker' ? '#ffc24a' : '#dc1818', transparent: true, opacity: .95, side: THREE.DoubleSide })); h.position.y = .03; h.name = 'halka'; this.kok.add(h); this.kok.position.set(x, 0, z); scene.add(this.kok);
   }
   adim(dt: number, px: number, pz: number) { if (this.alindi) return false; this.t += dt; const m = this.kok.getObjectByName('don')!; m.position.y = .95 + Math.sin(this.t * 2.2) * .07; this.kok.children[0].rotation.y = this.t * 1.5; this.kok.getObjectByName('halka')!.scale.setScalar(1 + .12 * Math.sin(this.t * 4)); if (Math.hypot(px - this.x, pz - this.z) < 1.05) { this.alindi = true; this.kok.visible = false; return true; } return false; }
