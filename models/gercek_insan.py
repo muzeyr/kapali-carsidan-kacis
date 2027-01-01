@@ -4,11 +4,13 @@ Kullanım: python gercek_insan.py <rocketbox klasörü> <çıktı klasörü>"""
 import sys, glob, os, re
 import bpy, numpy as np
 from mathutils import Matrix, Quaternion, Vector
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROK, CIK = sys.argv[1], sys.argv[2]
 KAHRAMAN = 'Male_Adult_06'
 ZOMBI = ['Male_Adult_02', 'Male_Adult_03', 'Male_Adult_08', 'Male_Adult_13', 'Male_Adult_20', 'Business_Male_02', 'Female_Adult_05', 'Female_Adult_09', 'Female_Adult_15']
 HAREKET = {'yuru': 'xy/m_walk_neutral', 'kos': 'xy/m_run_neutral', 'dur': 'static/m_idle_neutral_01', 'z_sarhos': 'xy/m_walk_drunk', 'z_ezik': 'xy/m_walk_bruised', 'z_yarali': 'xy/f_walk_injured', 'z_kos': 'xy/m_run_injured', 'z_dur': 'static/m_idle_drunk_01'}
+ROL = {'itfaiyeci': 'Fire_Male_06', 'doktor': 'Medical_Female_02'}
+TARAFTAR = ['Sports_Male_02', 'Sports_Male_03']
 AZAMI = 240  # uzun bekleme hareketlerinin kırpıldığı kare
 N = 1024
 
@@ -44,12 +46,23 @@ def boya(a, tur, r):
         for _ in range(8): kan += sicrat(leke(yy, xx, r.random(), r.random(), .05, .06) * .75, g3)
     k = np.clip(kan, 0, .93)[..., None]; return np.clip(a * (1 - k) + np.array([.2, .022, .016]) * (.6 + .6 * g1[..., None]) * k, 0, 1)
 
+def yazi(im, t, x, y, boy, renk, don=180):
+    """Dokunun x, y noktasına (0-1) ortalı yazı basar; sırt ve göğüs UV'de baş aşağı durduğu için döndürülür."""
+    f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(boy * N)); g = Image.new('RGBA', (N, N)); d = ImageDraw.Draw(g); d.text((N / 2, N / 2), t, font=f, fill=renk, anchor='mm'); g = g.rotate(don); im.paste(g, (int((x - .5) * N), int((y - .5) * N)), g)
+
+def forma(a, no):
+    """Arması ve reklamı olmayan yeşil beyaz çubuklu forma. Kumaş kıvrımı normal haritasından gelir."""
+    yy, xx = np.mgrid[0:N, 0:N] / N; Y, B = np.array([.03, .33, .13]), np.array([.9, .9, .87]); govde = (((xx > .345) & (xx < .665) & (yy > .06) & (yy < .93)) | ((xx > .255) & (xx < .745) & (yy > .29) & (yy < .62)))
+    cub = (np.floor((xx - .5) / .042 + .5) % 2 == 0)[..., None]; a = np.where(govde[..., None], np.where(cub, Y, B), a); yaka = np.hypot(xx - .5, (yy - .478) * 1.1); a = np.where((yaka < .062)[..., None], Y, a); a = np.where((yaka < .036)[..., None], .03, a)
+    yan = (xx < .3) | (xx > .7); sort = yan & (yy < .212); a = np.where(sort[..., None], Y * .95, a); corap = ((xx < .262) | (xx > .738)) & (yy > .305) & (yy < .575); a = np.where(corap[..., None], np.where(((yy > .36) & (yy < .44))[..., None], B, Y), a)
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype('uint8')); d = ImageDraw.Draw(im); d.rounded_rectangle([.405 * N, .17 * N, .595 * N, .345 * N], 18, fill=(8, 74, 32)); yazi(im, no, .5, .262, .15, (240, 240, 235)); return np.asarray(im) / 255
+
 def ac(f):
     bpy.ops.import_scene.fbx(filepath=f); return [o for o in bpy.context.selected_objects]
 
 def temizle(): bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.render.fps = 30
 
-def insan(ad, tohum):
+def insan(ad, tohum, on=None):
     """FBX'i açar, ölçeği metreye çevirir, yüz kemiklerini başa bağlar (çene kalır)."""
     d = glob.glob(f'{ROK}/Assets/Avatars/*/{ad}')[0]; temizle(); ac(f'{d}/Export/{ad}.fbx')
     arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); mesh = next(o for o in bpy.data.objects if o.type == 'MESH')
@@ -75,9 +88,10 @@ def insan(ad, tohum):
     arm.name = 'insan'; mesh.name = 'govde'
     if tohum is not None or True:
         for m in mesh.data.materials:
-            tur = next(t for t in ('body', 'head', 'opacity') if t in m.name); f = glob.glob(f'{d}/Textures/*{tur}_color.tga')[0]; r = np.random.default_rng((tohum or 0) * 7 + len(tur))
+            tur = next((t for t in ('body', 'head', 'helmet', 'stetoskop', 'opacity') if t in m.name), 'body'); f = glob.glob(f'{d}/Textures/*{tur}_color.tga')[0]; r = np.random.default_rng((tohum or 0) * 7 + len(tur))
             im = Image.open(f); saydam = tur == 'opacity'; n = 512 if saydam else N
             a = np.asarray(im.convert('RGBA' if saydam else 'RGB').resize((n, n), Image.LANCZOS)) / 255
+            if on and tur == 'body': a = on(a)
             if tohum is not None and not saydam: a = boya(a, tur, r)
             yol = f'/tmp/{ad}_{tur}.png'; Image.fromarray((a * 255).astype('uint8')).save(yol)
             m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); b = nt.nodes.new('ShaderNodeBsdfPrincipled'); nt.links.new(b.outputs[0], o.inputs[0])
@@ -126,6 +140,16 @@ def hareketler():
         if a.name not in HAREKET: bpy.data.actions.remove(a)
     yaz('hareket', True)
 
-hareketler()
-insan(KAHRAMAN, None); yaz('kahraman', False)
-for i, z in enumerate(ZOMBI): insan(z, i + 1); yaz(f'zombi{i + 1}', False); print('tamam', z)
+def itfaiye(a):
+    im = Image.fromarray((a * 255).astype('uint8')); ImageDraw.Draw(im).rectangle([.425 * N, .225 * N, .575 * N, .29 * N], fill=(24, 24, 24)); yazi(im, 'İTFAİYE', .5, .257, .032, (245, 245, 240)); return np.asarray(im) / 255
+
+if __name__ == '__main__':
+    istenen = sys.argv[3:]; iste = lambda a: not istenen or a in istenen
+    if iste('hareket'): hareketler()
+    if iste('kahraman'): insan(KAHRAMAN, None); yaz('kahraman', False)
+    for ad, z in ROL.items():
+        if iste(ad): insan(z, None, itfaiye if ad == 'itfaiyeci' else None); yaz(ad, False)
+    for i, z in enumerate(ZOMBI):
+        if iste(f'zombi{i + 1}'): insan(z, i + 1); yaz(f'zombi{i + 1}', False)
+    for i, z in enumerate(TARAFTAR):
+        if iste(f'taraftar{i + 1}'): insan(z, 20 + i, lambda a, n=('16', '9')[i]: forma(a, n)); yaz(f'taraftar{i + 1}', False)

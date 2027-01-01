@@ -72,10 +72,16 @@ Sokak planı © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/cop
 | `src/gercek/yapi.ts` | Bina tipleri (cumbalı ev, apartman, iş hanı) ve camiler |
 | `src/gercek/malzeme.ts` | Dokular, tabelalar, çini deseni |
 | `src/gercek/insanlar.ts` | Kahraman ve zombi davranışı |
+| `src/gercek/silah.ts` | Silahlar, vuruş hareketi, yerden toplama, kan |
+| `src/gercek/gorev.ts` | Roller ve görev listesi; yeni görev buraya bir madde olarak eklenir |
 | `src/gercek/main.ts` | Işık, kamera, girdi, kurallar |
 | `models/gercek_*.py`, `gercek_kucult.sh` | 3D içerikleri indiren ve hazırlayan betikler |
 
-Kontrol: `npm run gercek:deneme`. Görüntü: `node tools/gercek.mjs`. Oyunda F kare hızını, G köşe gölgesini açıp kapatır.
+Roller: Bıçakçı (hızlı vurur), İtfaiyeci (beş can), Doktor (canı dolar). Görevler: silahlan, kestaneciyi kurtar, Karagöz figürlerini topla, formalı grubu durdur, tramvaya yetiş. Her silah tek vuruşta düşürür.
+
+Tuşlar: W A S D yürür, Shift koşar, tık veya boşluk vurur, Q veya 1-4 silah değiştirir, M sesi kapatır.
+
+Kontrol: `npm run gercek:deneme`. Görüntü: `node tools/gercek.mjs` ve `node tools/gercek-ozellik.mjs`. Oyunda F kare hızını, G köşe gölgesini açıp kapatır.
 
 ## Yayın
 Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dalına her merge, `.github/workflows/yayin.yml` ile siteyi derler ve FTP ile yükler. Gereken GitHub Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. FTP hesabının dizini `bursa.uzeyrozcan.online` klasörü olmalı.
@@ -95,8 +101,8 @@ Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dal�
 ### 3D içerik ve harita
 | Ne | Sürüm | Ne için | Lisans |
 |---|---|---|---|
-| [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) |  | 10 insan modeli, 8 hareket | MIT |
-| [Poly Haven](https://polyhaven.com) |  | 12 doku, gökyüzü, sokak ve dükkân eşyaları | CC0 |
+| [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) |  | 14 insan modeli, 8 hareket | MIT |
+| [Poly Haven](https://polyhaven.com) |  | 12 doku, gökyüzü, 4 silah, sokak ve dükkân eşyaları | CC0 |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) |  | Yan sokaklar, tramvay hattı, cami ve iş hanı yerleri | ODbL 1.0 |
 
 ### Hazırlık araçları
