@@ -18,6 +18,3 @@ def esya(a):
     return a
 with ThreadPoolExecutor(6) as p:
     print(dict(p.map(doku, DOKU))); print(len(list(p.map(esya, ESYA + SILAH + ICMEKAN))), 'eşya')
-open(CIK + '/gok.hdr', 'wb').write(al('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr'))
-j = json.loads(al('https://api.polyhaven.com/files/kloofendal_48d_partly_cloudy_puresky'))['tonemapped']['url']; Image.MAX_IMAGE_PIXELS = None
-m = Image.open(io.BytesIO(al(j))).convert('RGB').resize((4096, 2048), Image.LANCZOS); m.crop((0, 0, 4096, 1100)).save(CIK + '/gok.webp', quality=84); print('gök', m.size)
