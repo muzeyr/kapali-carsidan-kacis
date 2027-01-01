@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumhuriyet Caddesi, gerçekçi deneme</title>
+<meta name="claude:search" content="Bursa Cumhuriyet Caddesi'nde geçen, tarayıcıda çalışan gerçekçi 3D zombi oyunu denemesi. Siyah, kırmızı ve beyaz arayüz; cumbalı evler, çinili çeşme, Karagöz perdesi ve kırmızı tramvay. Oyuncu zombilere yakalanmadan Çınarönü durağına varmaya çalışır.">
+<link rel="icon" href="data:,">
+<style>
+:root{--k:#dc1818;--s:#131313;--b:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--s);color:var(--b);font:16px/1.5 Rubik,"Segoe UI",system-ui,sans-serif}
+canvas{display:block;touch-action:none;outline:0}a{color:inherit}
+.cini{height:15px;background:var(--k) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='30' viewBox='0 0 52 30'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M0 15 8.7 0h17.3L34.7 15 26 30H8.7zM34.7 15H52'/%3E%3C/g%3E%3Cpath fill='%23131313' d='m17.3 6 2.6 4.5h5.2L22.5 15l2.6 4.5h-5.2L17.3 24l-2.6-4.5H9.5l2.6-4.5-2.6-4.5h5.2z'/%3E%3C/svg%3E") 0 50%/26px 15px}
+#hud{position:fixed;left:50%;bottom:14px;width:min(520px,calc(100vw - 32px));transform:translateX(-50%);background:#131313e8;pointer-events:none}
+#hud p{display:flex;justify-content:space-between;gap:16px;margin:0;padding:7px 14px 0;font-size:15px;font-weight:600}#mesafe{font-variant-numeric:tabular-nums}
+#siluet{display:block;width:calc(100% - 28px);margin:0 14px 6px;overflow:visible}
+.cizgi{height:5px;background:#ffffff30;overflow:hidden}.cizgi i{display:block;height:100%;background:var(--b);transform-origin:left}
+#perde{position:fixed;inset:auto 0 0;background:#131313f5}
+#ic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 48px;align-items:center;max-width:1180px;margin:auto;padding:26px 28px 24px}
+h1{font-size:clamp(32px,5.2vw,58px);font-weight:800;line-height:1;margin:0 0 12px;letter-spacing:-.02em}
+#alt{margin:0;max-width:62ch;color:#e4e2df}
+.dug{display:flex;flex-direction:column;gap:10px;min-width:210px}
+button{font:inherit;font-weight:700;min-height:50px;padding:10px 26px;border:0;border-radius:6px;background:var(--k);color:#fff;cursor:pointer}
+button:hover{background:#f02a2a}button.sade{background:none;box-shadow:inset 0 0 0 2px #ffffff66}button.sade:hover{box-shadow:inset 0 0 0 2px #fff}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#yukle{min-width:210px}#yukle p{margin:0 0 8px}#yukle i{background:var(--k)}
+#kaynak{position:fixed;inset:0;overflow:auto;background:var(--s);z-index:5}#kaynak>div:last-child{max-width:1180px;margin:auto;padding:34px 28px 60px}
+#kaynak h2{font-size:32px;line-height:1.1;margin:0 0 22px}#kaynak h3{margin:0 0 6px;color:#ff5b52;font-size:18px}
+#uc{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:30px 44px}ul{list-style:none;margin:0;padding:0}li{padding:11px 0;border-bottom:1px solid #ffffff26}li a{font-weight:700}li span{display:block;color:#cfccc8;font-size:14px}
+#kapat{margin-top:30px}
+#kos{position:fixed;right:20px;bottom:150px;width:86px;height:86px;border-radius:50%;padding:0}
+#fps{position:fixed;right:20px;top:18px;padding:6px 12px;background:#131313d9;font-size:15px}
+@media(max-width:720px){#ic{grid-template-columns:minmax(0,1fr);padding:20px 18px 18px;gap:16px}#hud{bottom:auto;top:12px}#kos{bottom:40px}}
+</style>
+</head>
+<body>
+<div id="hud" hidden><p><span id="yer">Cumhuriyet Caddesi</span><span id="mesafe"></span></p><svg id="siluet" viewBox="0 0 280 26" aria-hidden="true"></svg><div class="cizgi"><i id="nefes"></i></div></div>
+<button id="kos" hidden>Koş</button><div id="fps" hidden></div>
+<div id="perde"><div class="cini"></div><div id="ic">
+  <div><h1 id="baslik">Cumhuriyet Caddesi</h1><p id="alt">Bursa'nın tramvay caddesi zombilerle dolu. Yakalanmadan Çınarönü durağına var. W A S D ile yürü, fareyle bak, Shift ile koş. Telefonda sol yarı yürütür, sağ yarı baktırır.</p></div>
+  <div id="yukle"><p>Cadde kuruluyor</p><div class="cizgi"><i id="cubuk" style="transform:scaleX(0)"></i></div></div>
+  <div class="dug" id="giris" hidden><button id="basla">Caddeye çık</button><button id="ac" class="sade">Neler kullandık</button></div>
+</div></div>
+<div id="kaynak" hidden><div class="cini"></div><div><h2>Neler kullandık</h2><div id="uc">
+<section><h3>Kütüphaneler</h3><ul><li><a href="https://threejs.org">three.js</a> 0.188.0<span>3D çizim, ışık, gölge, canlandırma · MIT</span></li><li><a href="https://github.com/N8python/n8ao">n8ao</a> 2.1.2<span>Köşe gölgesi · CC0</span></li><li><a href="https://fonts.google.com/specimen/Rubik">Rubik</a> 6.0.1<span>Yazı tipi · OFL 1.1</span></li><li><a href="https://www.typescriptlang.org">TypeScript</a> 7.1.2<span>Kod dili · Apache 2.0</span></li><li><a href="https://vite.dev">Vite</a> 8.4.6<span>Geliştirme sunucusu ve derleme · MIT</span></li><li><a href="https://playwright.dev">Playwright</a> 1.66.1<span>Otomatik deneme ve ekran görüntüsü · Apache 2.0</span></li></ul></section>
+<section><h3>3D içerik ve harita</h3><ul><li><a href="https://github.com/microsoft/Microsoft-Rocketbox">Microsoft Rocketbox</a><span>10 insan modeli, 8 hareket · MIT</span></li><li><a href="https://polyhaven.com">Poly Haven</a><span>12 doku, gökyüzü, sokak ve dükkân eşyaları · CC0</span></li><li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a><span>Yan sokaklar, tramvay hattı, cami ve iş hanı yerleri · ODbL 1.0</span></li></ul></section>
+<section><h3>Hazırlık araçları</h3><ul><li><a href="https://www.blender.org">Blender (bpy)</a> 5.3.1<span>İnsanların dönüştürülmesi, dükkân içi çekimleri · GPL</span></li><li><a href="https://gltf-transform.dev">glTF-Transform</a> 4.5.1<span>Modelleri küçültme · MIT</span></li><li><a href="https://python-pillow.org">Python: Pillow, NumPy</a><span>Zombi makyajı ve doku işleme · açık kaynak</span></li><li><a href="https://claude.ai">Claude Opus 5.6</a><span>Kodu ve betikleri yazdı</span></li></ul></section>
+</div><p>Binalar, camiler, tramvay, çeşme, çini ve Karagöz figürleri kodla çizildi. Dükkân adları uydurmadır, cepheler gerçek binaların kopyası değildir.</p><button id="kapat">Geri dön</button></div></div>
+<script type="module" src="/src/gercek/main.ts"></script>
+</body>
+</html>

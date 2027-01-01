@@ -1,0 +1,1 @@
+declare module 'n8ao' { export class N8AOPass { constructor(scene: unknown, camera: unknown, w?: number, h?: number); configuration: Record<string, unknown>; enabled: boolean; setSize(w: number, h: number): void; } }

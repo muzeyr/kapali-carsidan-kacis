@@ -62,3 +62,49 @@ Bıçak ustası, Baltacı, Mızrakçı ve Okçu başlangıç ekranında seçilir
 
 ## Kaynak
 Sokak planı © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL. Bu yazı oyunda da kalmalı. Dükkân adları uydurmadır.
+
+## Gerçekçi cadde denemesi
+`npm run gercek` Cumhuriyet Caddesi'nin gerçekçi sürümünü açar. Asıl oyundan ayrıdır: `gercek.html` ve `src/gercek/`.
+
+| Dosya | İçinde ne var |
+|---|---|
+| `src/gercek/sokak.ts` | Sokak planı, çeşme, kestane arabası, Karagöz perdesi, flamalar |
+| `src/gercek/yapi.ts` | Bina tipleri (cumbalı ev, apartman, iş hanı) ve camiler |
+| `src/gercek/malzeme.ts` | Dokular, tabelalar, çini deseni |
+| `src/gercek/insanlar.ts` | Kahraman ve zombi davranışı |
+| `src/gercek/main.ts` | Işık, kamera, girdi, kurallar |
+| `models/gercek_*.py`, `gercek_kucult.sh` | 3D içerikleri indiren ve hazırlayan betikler |
+
+Kontrol: `npm run gercek:deneme`. Görüntü: `node tools/gercek.mjs`. Oyunda F kare hızını, G köşe gölgesini açıp kapatır.
+
+## Yayın
+Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dalına her merge, `.github/workflows/yayin.yml` ile siteyi derler ve FTP ile yükler. Gereken GitHub Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. FTP hesabının dizini `bursa.uzeyrozcan.online` klasörü olmalı.
+
+## Neler kullandık
+### Kütüphaneler
+| Ne | Sürüm | Ne için | Lisans |
+|---|---|---|---|
+| [three.js](https://threejs.org) | 0.188.0 | 3D çizim, ışık, gölge, canlandırma | MIT |
+| [n8ao](https://github.com/N8python/n8ao) | 2.1.2 | Köşe gölgesi | CC0 |
+| [Rubik](https://fonts.google.com/specimen/Rubik) | 6.0.1 | Yazı tipi | OFL 1.1 |
+| [TypeScript](https://www.typescriptlang.org) | 7.1.2 | Kod dili | Apache 2.0 |
+| [Vite](https://vite.dev) | 8.4.6 | Geliştirme sunucusu ve derleme | MIT |
+| [Playwright](https://playwright.dev) | 1.66.1 | Otomatik deneme ve ekran görüntüsü | Apache 2.0 |
+| [Rapier](https://rapier.rs) | 0.21.0 | Fizik (yalnız asıl oyunda) | Apache 2.0 |
+
+### 3D içerik ve harita
+| Ne | Sürüm | Ne için | Lisans |
+|---|---|---|---|
+| [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) |  | 10 insan modeli, 8 hareket | MIT |
+| [Poly Haven](https://polyhaven.com) |  | 12 doku, gökyüzü, sokak ve dükkân eşyaları | CC0 |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) |  | Yan sokaklar, tramvay hattı, cami ve iş hanı yerleri | ODbL 1.0 |
+
+### Hazırlık araçları
+| Ne | Sürüm | Ne için | Lisans |
+|---|---|---|---|
+| [Blender (bpy)](https://www.blender.org) | 5.3.1 | İnsanların dönüştürülmesi, dükkân içi çekimleri | GPL |
+| [glTF-Transform](https://gltf-transform.dev) | 4.5.1 | Modelleri küçültme | MIT |
+| [Python: Pillow, NumPy](https://python-pillow.org) |  | Zombi makyajı ve doku işleme | açık kaynak |
+| [Claude Opus 5.6](https://claude.ai) |  | Kodu ve betikleri yazdı |  |
+
+Ayrıntılı kaynak listesi: [public/gercek/KAYNAKLAR.md](public/gercek/KAYNAKLAR.md).

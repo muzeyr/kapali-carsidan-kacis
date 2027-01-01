@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 
 // Düzenleyici, yerel sunucu açıkken JSON dosyalarını doğrudan veri/ klasörüne yazar.
 export default defineConfig({
+  base: './', build: { target: 'es2022', chunkSizeWarningLimit: 1500, rollupOptions: { input: { oyun: resolve(import.meta.dirname, 'index.html'), gercek: resolve(import.meta.dirname, 'gercek.html') } } },
   server: { watch: { ignored: ['**/veri/**', '**/istekler/**'] } },
   plugins: [{
     name: 'veri-yaz', apply: 'serve',
