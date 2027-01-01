@@ -1,0 +1,9 @@
+// Gerçekçi caddenin belli yerlerinden görüntü alır (qa/ içine). Kullanım: node tools/gercek.mjs [ad...]
+import { chromium } from 'playwright'; import { createServer } from 'vite'; import { existsSync } from 'node:fs';
+const s=await createServer({server:{port:5199,open:false},logLevel:'error'});await s.listen();
+const b=await chromium.launch({...(existsSync('/usr/bin/google-chrome')?{executablePath:'/usr/bin/google-chrome'}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:1280,height:760}});p.setDefaultTimeout(400000);p.on('pageerror',e=>console.log('HATA',e.stack));p.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.type(),m.text().slice(0,400))});
+const t0=Date.now();await p.goto('http://localhost:5199/gercek.html?test');await p.waitForFunction('window.gercek');console.log('yükleme sn',(Date.now()-t0)/1000);
+const PI=Math.PI,yer=[['menu'],['bas',-2.4,14,PI],['tram',-3.2,46,PI-.15,.1,58],['camiG',-3,12,PI-1.1],['ishani',-4.5,90,PI-.5],['camiK',2,128,PI+.45],['kavsak',-2,172,PI-.9],['zombi',.3,100,PI,.02,200],['zombi2',-1,222,PI,.05,120],['son',2,262,PI,.1,240],['geri',2.5,120,0]];
+const sec=process.argv.slice(2);for(const [n,x,z,y,e,t] of yer){if(sec.length&&!sec.includes(n))continue;const q=Date.now();const i=await p.evaluate(([n,x,z,y,e,t])=>{const g=window.gercek;if(n!=='menu'){g.basla();if(t)g.tramvay(t);g.yer(x,z,y,e??.1);for(let i=0;i<8;i++)g.adim(.05);g.yer(x,z,y,e??.1)}else g.tramvay(58);if(n.startsWith('zombi')){g.Z.slice(0,5).forEach((q,i)=>{q.x=x-1.6+i*.95;q.z=-(z+(n==='zombi'?2.1:5)+(i%2)*.8);q.yon=q.hedef=0;q.kovala=5;q.i.kok.rotation.y=0;q.i.kok.position.set(q.x,0,q.z)})}g.kare(.05);g.kare(.05);const R=g.bilgi();return [R.calls,R.triangles]},[n,x,z,y,e,t]);await p.screenshot({path:`qa/g-${n}.png`});console.log(n,i,(Date.now()-q)/1000)}
+await b.close();await s.close();

@@ -62,3 +62,8 @@ Bıçak ustası, Baltacı, Mızrakçı ve Okçu başlangıç ekranında seçilir
 
 ## Kaynak
 Sokak planı © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL. Bu yazı oyunda da kalmalı. Dükkân adları uydurmadır.
+
+## Gerçekçi cadde denemesi
+`npm run gercek` Cumhuriyet Caddesi'nin gerçekçi sürümünü açar. Asıl oyundan ayrıdır: `gercek.html` ve `src/gercek/`.
+Binalar `src/gercek/yapi.ts`, sokak planı `src/gercek/sokak.ts`, insan ve zombi davranışı `src/gercek/insanlar.ts` içindedir. Kontrol: `npm run gercek:deneme`, görüntü: `node tools/gercek.mjs`.
+Kaynaklar ve lisanslar: [public/gercek/KAYNAKLAR.md](public/gercek/KAYNAKLAR.md).

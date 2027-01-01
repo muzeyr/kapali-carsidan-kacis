@@ -12,10 +12,13 @@
     "claude": "CLAUDE_KOPRU=1 vite --open",
     "kontrol": "node tools/kontrol.mjs",
     "deneme": "node tools/arac.mjs",
-    "denge": "node tools/denge.mjs"
+    "denge": "node tools/denge.mjs",
+    "gercek": "vite --open /gercek.html",
+    "gercek:deneme": "node tools/gercek-deneme.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
+    "n8ao": "^2.1.2",
     "three": "^0.188.0"
   },
   "devDependencies": {
