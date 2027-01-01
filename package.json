@@ -13,6 +13,7 @@
     "kontrol": "node tools/kontrol.mjs",
     "deneme": "node tools/arac.mjs",
     "denge": "node tools/denge.mjs",
+    "yayin": "npm run build && node tools/yayin.mjs",
     "gercek": "vite --open /gercek.html",
     "gercek:deneme": "node tools/gercek-deneme.mjs"
   },
