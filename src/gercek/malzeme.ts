@@ -79,6 +79,17 @@ function perde() {
   x.fillStyle = x.strokeStyle = '#1b1210'; karagoz(x, 350, 560, 1.9, 1); karagoz(x, 690, 560, 1.9, -1, true); x.fillStyle = '#7a1410'; x.fillRect(0, 568, 1024, 72); for (let i = 0; i < 17; i++) { x.beginPath(); x.arc(i * 64, 0, 40, 0, Math.PI); x.fill(); } x.fillStyle = '#ffe9b8'; x.font = '800 44px Rubik, Arial'; x.textAlign = 'center'; x.fillText('KARAGÖZ İLE HACİVAT', 512, 619); return doku(c);
 }
 
+/** Akşam ışığı yanan pencereler; pencereler() ile aynı yerleşim. */
+function pencereIsigi() {
+  const [c, x] = tuval(512, 512), r = zar(19); x.fillStyle = '#000'; x.fillRect(0, 0, 512, 512);
+  for (const [i, ic, dis] of [[1, '#ffcf8a', '#a8662c'], [3, '#ffc070', '#7a4218'], [6, '#ffe2b0', '#b58246'], [10, '#ffb866', '#8a4a1a'], [12, '#cfe0ff', '#4a5c7c'], [13, '#ffd596', '#9a6430']] as const) {
+    const X = i % 4 * 128, Y = (i >> 2) * 128; x.save(); x.beginPath(); x.rect(X, Y, 128, 128); x.clip(); const g = x.createRadialGradient(X + 64, Y + 30, 4, X + 64, Y + 50, 110); g.addColorStop(0, ic); g.addColorStop(1, dis); x.fillStyle = g; x.fillRect(X, Y, 128, 128); x.fillStyle = '#1a100aee';
+    const k = i % 4; if (k === 1) { x.beginPath(); x.arc(X + 82, Y + 62, 11, 0, 7); x.fill(); x.beginPath(); x.ellipse(X + 82, Y + 112, 22, 40, 0, 0, 7); x.fill(); } else if (k === 2) { x.fillRect(X + 14, Y + 70, 44, 58); x.fillRect(X + 64, Y + 24, 3, 20); x.beginPath(); x.moveTo(X + 50, Y + 52); x.lineTo(X + 81, Y + 52); x.lineTo(X + 72, Y + 38); x.lineTo(X + 59, Y + 38); x.fill(); } else { x.fillRect(X + 20, Y + 96, 14, 32); for (let q = 0; q < 9; q++) { x.beginPath(); x.ellipse(X + 27 + (r() - .5) * 34, Y + 80 - r() * 34, 4, 15, (r() - .5) * 2, 0, 7); x.fill(); } }
+    for (let p = 0; p < 128; p += 5) { x.fillStyle = `rgba(60,30,12,${.12 + .1 * Math.sin(p)})`; x.fillRect(X + p, Y, 2, 128); } x.restore();
+  }
+  return doku(c);
+}
+
 export async function malzemeler(r: THREE.WebGLRenderer, yon: THREE.LoadingManager) {
   const L = new THREE.TextureLoader(yon), an = Math.min(8, r.capabilities.getMaxAnisotropy());
   const al = async (y: string, renk: boolean) => { const t = await L.loadAsync(KOK + y); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = an; if (renk) t.colorSpace = THREE.SRGBColorSpace; return t; };
@@ -87,8 +98,8 @@ export async function malzemeler(r: THREE.WebGLRenderer, yon: THREE.LoadingManag
   await Promise.all([pbr('doseme', 'large_grey_tiles'), pbr('parke', 'square_cobblestone'), pbr('siva', 'painted_plaster_wall'), pbr('eskisiva', 'white_plaster_02'), pbr('mermer', 'marble_01', { envMapIntensity: .8 }), pbr('btb', 'rectangular_facade_tiles'), pbr('kepenk', 'painted_metal_shutter', { metalness: .5 }), pbr('paslikepenk', 'rusted_shutter', { metalness: .6 }), pbr('kiremit', 'clay_roof_tiles_02'), pbr('tugla', 'red_brick_03'), pbr('ahsap', 'wood_shutter'), pbr('tas', 'sandstone_blocks_08')]);
   const duz = (ad: string, o: THREE.MeshStandardMaterialParameters) => { M[ad] = new THREE.MeshStandardMaterial({ vertexColors: true, ...o }); };
   duz('pvc', { roughness: .42 }); duz('beton', { roughness: .92, map: (M.eskisiva as THREE.MeshStandardMaterial).map, normalMap: (M.eskisiva as THREE.MeshStandardMaterial).normalMap }); duz('demir', { roughness: .5, metalness: .65 }); duz('celik', { roughness: .38, metalness: .85, envMapIntensity: .8 }); duz('kursun', { roughness: .62, metalness: .12, envMapIntensity: .8 });
-  duz('kumas', { roughness: .95, side: THREE.DoubleSide }); duz('tabela', { map: tabelalar(), roughness: .38 }); duz('cam', { map: pencereler(), roughness: .07, envMapIntensity: 1.5 });
-  for (const q of ['cay', 'bakkal', 'antika', 'havlu']) { const t = await al(`dukkan/${q}.webp`, true); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; duz('ic_' + q, { color: '#000', emissiveMap: t, emissive: '#fff', emissiveIntensity: .62, roughness: .05, envMapIntensity: 1.2 }); }
+  duz('kumas', { roughness: .95, side: THREE.DoubleSide }); duz('tabela', { map: tabelalar(), roughness: .38 }); duz('cam', { map: pencereler(), roughness: .07, envMapIntensity: 1.1, emissive: '#fff', emissiveMap: pencereIsigi(), emissiveIntensity: 1.1 });
+  for (const q of ['cay', 'bakkal', 'antika', 'havlu']) { const t = await al(`dukkan/${q}.webp`, true); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; duz('ic_' + q, { color: '#000', emissiveMap: t, emissive: '#fff', emissiveIntensity: 1.15, roughness: .05, envMapIntensity: .8 }); }
   duz('cini', { map: cini(), roughness: .18, envMapIntensity: 1.3 }); duz('flama', { map: flamalar(), roughness: .85, side: THREE.DoubleSide }); duz('perde', { color: '#000', emissive: '#fff', emissiveMap: perde(), emissiveIntensity: 1, roughness: .6 }); duz('leke', { map: lekeler(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: .8 }); duz('yaprak', { map: yapraklar(), alphaTest: .45, side: THREE.DoubleSide, roughness: .75 }); duz('kagit', { roughness: .9, side: THREE.DoubleSide });
   return M;
 }
