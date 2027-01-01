@@ -35,9 +35,9 @@ button:hover{background:#f02a2a}button.sade{background:none;box-shadow:inset 0 0
 body::before,body::after{content:"";position:fixed;inset:0 0 auto;height:0;background:#000;z-index:3;transition:height .5s;pointer-events:none}body::after{inset:auto 0 0}body.sahne::before,body.sahne::after{height:11vh}body.sahne :is(#hud,#ust,#mesaj,.yuvar){display:none}
 #sahneyazi{position:fixed;z-index:4;left:5vw;bottom:13vh;pointer-events:none}#sahneyazi b{display:block;font-size:clamp(38px,7vw,84px);font-weight:900;line-height:1;text-shadow:0 2px 24px #000a}#sahneyazi span{font-size:15px;text-shadow:0 1px 4px #000}
 #roller{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}#roller button{min-height:44px;padding:8px 18px;background:none;box-shadow:inset 0 0 0 2px #ffffff66}#roller [aria-pressed=true]{background:#fff;color:#131313;box-shadow:none}#rolozet{margin:0;color:#e4e2df;min-height:1.5em}
-.yuvar{position:fixed;width:82px;height:82px;border-radius:50%;padding:0;right:20px;bottom:150px;z-index:1}#vur{right:112px;bottom:112px;width:96px;height:96px}#degis{width:66px;height:66px;min-height:0;right:26px;bottom:246px;background:#131313d9;font-size:14px}
+.yuvar{position:fixed;width:82px;height:82px;border-radius:50%;padding:0;right:20px;bottom:150px;z-index:1}#vur{right:112px;bottom:112px;width:96px;height:96px}#zipla,#siyril,#degis{width:68px;height:68px;min-height:0;font-size:14px}#zipla{right:128px;bottom:222px}#siyril{right:27px;bottom:246px}#degis{right:27px;bottom:326px;background:#131313d9;font-size:14px}
 #fps{position:fixed;right:20px;top:18px;padding:6px 12px;background:#131313d9;font-size:15px}
-@media(max-width:720px){#ic{grid-template-columns:minmax(0,1fr);padding:20px 18px 18px;gap:16px}#hud{bottom:12px}#ust{left:16px;top:14px}.yuvar{bottom:190px}#vur{bottom:128px}#degis{bottom:284px}#mesaj{font-size:20px;width:max-content;max-width:90vw}h1{margin-bottom:8px}#alt{font-size:15px}}
+@media(max-width:720px){#ic{grid-template-columns:minmax(0,1fr);padding:20px 18px 18px;gap:16px}#hud{bottom:12px}#ust{left:16px;top:14px}.yuvar{bottom:190px}#vur{bottom:128px}#zipla{bottom:238px}#siyril{bottom:286px}#degis{bottom:366px}#mesaj{font-size:20px;width:max-content;max-width:90vw}h1{margin-bottom:8px}#alt{font-size:15px}}
 </style>
 </head>
 <body>
@@ -46,9 +46,9 @@ body::before,body::after{content:"";position:fixed;inset:0 0 auto;height:0;backg
 <div id="mesaj" role="status" hidden></div>
 <div id="sahneyazi" hidden><b>Taraftar geliyor</b><span>Geçmek için boşluk</span></div>
 <div id="hud" hidden><div id="alt2"><span id="canlar" aria-label="Can"></span><span id="silah"></span></div><p><span id="yer">Cumhuriyet Caddesi</span><span id="mesafe"></span></p><svg id="siluet" viewBox="0 0 280 26" aria-hidden="true"></svg><div class="cizgi"><i id="nefes"></i></div></div>
-<button id="kos" class="yuvar" hidden>Koş</button><button id="vur" class="yuvar" hidden>Vur</button><button id="degis" class="yuvar" hidden>Değiş</button><div id="fps" hidden></div>
+<button id="kos" class="yuvar" hidden>Koş</button><button id="vur" class="yuvar" hidden>Vur</button><button id="zipla" class="yuvar" hidden>Zıpla</button><button id="siyril" class="yuvar" hidden>Sıyrıl</button><button id="degis" class="yuvar" hidden>Değiş</button><div id="fps" hidden></div>
 <div id="perde"><div class="cini"></div><div id="ic">
-  <div><h1 id="baslik">Cumhuriyet Caddesi</h1><p id="alt">Bursa'nın tramvay caddesi zombilerle dolu. Silahını al, görevleri bitir, tramvaya yetiş. Yürü: W A S D. Koş: Shift. Vur: tık ya da boşluk. Silah değiştir: Q. Ses: M. Telefonda sol yarı yürütür, sağ yarı baktırır.</p><div id="roller" role="group" aria-label="Rolünü seç"></div><p id="rolozet"></p></div>
+  <div><h1 id="baslik">Cumhuriyet Caddesi</h1><p id="alt">Bursa'nın tramvay caddesi zombilerle dolu. Silahını al, görevleri bitir, tramvaya yetiş. Yürü: W A S D. Koş: Shift. Vur: tık ya da J. Zıpla: boşluk. Sıyrıl: C. Silah değiştir: Q. Ses: M. Telefonda sol yarı yürütür, sağ yarı baktırır.</p><div id="roller" role="group" aria-label="Rolünü seç"></div><p id="rolozet"></p></div>
   <div id="yukle"><p>Cadde kuruluyor</p><div class="cizgi"><i id="cubuk" style="transform:scaleX(0)"></i></div></div>
   <div class="dug" id="giris" hidden><button id="basla">Caddeye çık</button><button id="ac" class="sade">Neler kullandık</button></div>
 </div></div>

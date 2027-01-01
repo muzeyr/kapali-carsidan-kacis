@@ -50,4 +50,4 @@ export function zombiPoz(q: Zombi) {
   if (q.olu) return;
   const k = q.kovala > 0 ? .88 : .3; for (const [ad, s] of [['L', 1], ['R', -1]] as const) { const [u, f, h] = KOL(ad), e = Math.sin(q.sal * 1.7 + s) * .12, y = q.yon + s * .2 + e * .5; yon.set(Math.sin(y), -.12 + e + (s > 0 ? .1 : -.1), Math.cos(y)).normalize(); q.i.cevir(u, f, yon, k); yon.y += .16; yon.normalize(); q.i.cevir(f, h, yon, k * .85); }
 }
-export function itme(x: number, z: number, r: number, engel: Engel[]): [number, number] { for (const e of engel) { const dx = x - e.x, dz = z - e.z, d = Math.hypot(dx, dz), m = e.r + r; if (d < m && d > .001) { x = e.x + dx / d * m; z = e.z + dz / d * m; } } return [Math.max(KUZEY + .7, Math.min(GUNEY - .7, x)), z]; }
+export function itme(x: number, z: number, r: number, engel: Engel[], y = 0): [number, number] { for (const e of engel) { if (e.y && y > e.y - .12) continue; const dx = x - e.x, dz = z - e.z, d = Math.hypot(dx, dz), m = e.r + r; if (d < m && d > .001) { x = e.x + dx / d * m; z = e.z + dz / d * m; } } return [Math.max(KUZEY + .7, Math.min(GUNEY - .7, x)), z]; }

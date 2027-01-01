@@ -79,7 +79,7 @@ Sokak planı © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/cop
 
 Roller: Bıçakçı (hızlı vurur), İtfaiyeci (beş can), Doktor (canı dolar). Görevler: silahlan, kestaneciyi kurtar, Karagöz figürlerini topla, formalı grubu durdur, tramvaya yetiş. Her silah tek vuruşta düşürür.
 
-Tuşlar: W A S D yürür, Shift koşar, tık veya boşluk vurur, Q veya 1-4 silah değiştirir, M sesi kapatır.
+Tuşlar: W A S D yürür, Shift koşar, tık veya J vurur, boşluk zıplar (bank ve saksının üstünden geçilir), C sıyrılır, Q veya 1-4 silah değiştirir, M sesi kapatır.
 
 Kontrol: `npm run gercek:deneme`. Görüntü: `node tools/gercek.mjs` ve `node tools/gercek-ozellik.mjs`. Oyunda F kare hızını, G köşe gölgesini açıp kapatır.
 
