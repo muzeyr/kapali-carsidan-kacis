@@ -39,6 +39,14 @@ export function silahPoz(i: Insan, s: Silah, model: THREE.Object3D, yaw: number,
   const h = i.kemik.get(`Bip01_${T}_Hand`)!; h.updateWorldMatrix(true, false); el.setFromMatrixPosition(h.matrixWorld).addScaledVector(o, .085); Y.copy(w); on.set(0, 1, 0); if (Math.abs(Y.y) > .9) on.set(f, 0, c); X.crossVectors(Y, on).normalize(); Z.crossVectors(X, Y); if (s === 'tabanca') B.makeBasis(Z.clone().negate(), Y, X); else B.makeBasis(X, Y, Z); model.quaternion.setFromRotationMatrix(B); model.position.copy(el);
 }
 
+const sira3 = (x: number, y: number, z: number) => V(x, y, z), BACAK = { on: [sira3(.08, -.5, .85), sira3(.02, -1, -.3)], arka: [sira3(.1, -1, -.2), sira3(.04, -.5, -1)] };
+/** Havada bacakları toplar, sol kolu dengeler. k: 0 yerde, 1 havada. */
+export function ziplaPoz(i: Insan, yaw: number, k: number) {
+  const f = Math.sin(yaw), c = Math.cos(yaw), don = (v: THREE.Vector3, y: number) => new THREE.Vector3(-c * v.x * y + f * v.z, v.y, f * v.x * y + c * v.z);
+  for (const [T, y, b] of [['L', -1, BACAK.on], ['R', 1, BACAK.arka]] as const) { i.cevir(`Bip01_${T}_Thigh`, `Bip01_${T}_Calf`, don(b[0], y), k); i.cevir(`Bip01_${T}_Calf`, `Bip01_${T}_Foot`, don(b[1], y), k); }
+  i.cevir('Bip01_L_UpperArm', 'Bip01_L_Forearm', don(V(.85, -.25, .25), -1), k * .9); i.cevir('Bip01_L_Forearm', 'Bip01_L_Hand', don(V(.5, .1, .8), -1), k * .9);
+}
+
 /** Kan damlaları ve namlu alevi. */
 export class Efekt {
   private n = 220; private p: { v: THREE.Vector3; o: number }[]; private g = new THREE.BufferGeometry(); private sira = 0; private alev = new THREE.PointLight('#ffc46a', 0, 9, 1.8); private gol: { m: THREE.Mesh; t: number }[] = []; private gs = 0;

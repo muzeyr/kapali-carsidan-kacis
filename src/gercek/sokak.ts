@@ -11,7 +11,8 @@ export const KUZEY = -8, GUNEY = 7, BAS = 6, SON = 281;
 const GUNEY_YOL: [number, number, string][] = [[0, 6, 'Yorgancılar Çarşısı Sokak'], [73.7, 6.5, 'Borsa Sokak'], [182, 8, 'Çömlekçiler Caddesi'], [287.5, 7, '1. İsmail Hakkı Sokak']];
 const KUZEY_YOL: [number, number, string][] = [[22.2, 6, ''], [182, 8, 'Yeni Yiğit Sokak'], [287.5, 9, 'Ürün Caddesi']];
 export const YOLLAR = { GUNEY_YOL, KUZEY_YOL };
-export type Engel = { x: number; z: number; r: number };
+/** y: üstünden atlanabilen alçak engelin boyu. */
+export type Engel = { x: number; z: number; r: number; y?: number };
 
 const sag = (s1: number) => new THREE.Matrix4().makeRotationY(-Math.PI / 2).setPosition(GUNEY, 0, -s1), sol = (s0: number) => new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(KUZEY, 0, -s0);
 
@@ -52,11 +53,11 @@ export function sokak(scene: THREE.Scene, M: Record<string, THREE.Material>) {
   // ---- katener: yan askı telleri ve kontak teli
   for (let s = -30; s < 330; s += 24) { let p: V3 = [KUZEY + .1, 7.3, -s]; for (let q = 1; q <= 8; q++) { const t = q / 8, n: V3 = [KUZEY + .1 + 14.8 * t, 7.3 - Math.sin(t * Math.PI) * .75, -s]; k.boru('kumas', p, n, .012, '#151515', 4); p = n; } k.boru('kumas', [0, 6.55, -s], [0, 5.62, -s], .01, '#151515', 4); } k.boru('kumas', [0, 5.6, 40], [0, 5.6, -340], .012, '#151515', 4);
   // ---- sokak eşyası
-  const at = (ad: string, x: number, s: number, ry = 0, b = 1, rad = 0) => { (es[ad] ??= []).push(new THREE.Matrix4().compose(new THREE.Vector3(x, 0, -s), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry), new THREE.Vector3(b, b, b))); if (rad) engel.push({ x, z: -s, r: rad }); };
+  const at = (ad: string, x: number, s: number, ry = 0, b = 1, rad = 0) => { (es[ad] ??= []).push(new THREE.Matrix4().compose(new THREE.Vector3(x, 0, -s), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry), new THREE.Vector3(b, b, b))); if (rad) engel.push({ x, z: -s, r: rad, y: ad.startsWith('planter') ? .5 : undefined }); };
   // yaprak kartları küre yüzeyine dağılır, normaller dışa bakar
   const yap = (x: number, y: number, z: number, R: number, n: number, b: number, bas = .8) => { for (let i = 0; i < n; i++) { const a = r() * 6.28, h = r() * 2 - 1, q = Math.sqrt(1 - h * h), d = R * (.62 + .38 * r()), cx = x + Math.cos(a) * q * d, cy = y + h * d * bas, cz = z + Math.sin(a) * q * d, t = new THREE.Vector3(Math.cos(a) * q, h * .8 + .35, Math.sin(a) * q).normalize(), e = new THREE.Vector3(r() - .5, r() - .5, r() - .5).cross(t).normalize().multiplyScalar(b), f = e.clone().cross(t), P = (i1: number, j: number): V3 => [cx + e.x * i1 + f.x * j, cy + e.y * i1 + f.y * j, cz + e.z * i1 + f.z * j], k1 = .5 + .5 * (h * .5 + .5) + r() * .12; k.quad('yaprak', [P(-1, 1), P(1, 1), P(1, -1), P(-1, -1)], [0, 0, 1, 1], '#fff', [k1, k1]); } };
   const agac = (x: number, s: number, H: number, R: number) => { let p: V3 = [x, 0, -s]; for (let i = 1; i <= 5; i++) { const n: V3 = [x + Math.sin(i + s) * .12, H * .62 * i / 5, -s + Math.cos(i * 1.3 + s) * .1]; k.boru('tas', p, n, .26 - i * .025, '#a89c84', 9); p = n; } for (let i = 0; i < 6; i++) { const a = i * 1.05 + s, d = R * (.35 + r() * .35), u: V3 = [x + Math.cos(a) * d, H * (.72 + r() * .28), -s + Math.sin(a) * d]; k.boru('tas', p, u, .07, '#a89c84', 6); yap(...u, R * (.42 + r() * .16), 150, .42); } yap(x, H * .95, -s, R * .6, 190, .42); };
-  const bank = (x: number, s: number) => { for (const q of [-.7, .7]) k.kutu('tas', x, .21, -s + q, .44, .42, .14, '#cfc8ba', 3); for (const q of [-.16, 0, .16]) k.kutu('ahsap', x + q, .45, -s, .13, .05, 1.8, '#c9a27a'); engel.push({ x, z: -s, r: .55 }); };
+  const bank = (x: number, s: number) => { for (const q of [-.7, .7]) k.kutu('tas', x, .21, -s + q, .44, .42, .14, '#cfc8ba', 3); for (const q of [-.16, 0, .16]) k.kutu('ahsap', x + q, .45, -s, .13, .05, 1.8, '#c9a27a'); engel.push({ x, z: -s, r: .55, y: .5 }); };
   agac(11, 8.5, 9, 3.4); agac(9.2, 29, 7.5, 2.7); agac(-10.5, 161.3, 8.5, 3.1); agac(-10, 143.2, 6.5, 2.3); agac(-4.3, 236, 6.5, 2.1); agac(-4.3, 74, 6.5, 2.1); for (const s of [74, 236]) engel.push({ x: -4.3, z: -s, r: .35 });
   for (let s = 20; s < 290; s += 27) { yap(-4.4, .62, -s - 2.1, .36, 46, .15, .7); yap(-4.4, .6, -s - 2.45, .3, 30, .14, .7); yap(-4.4, .6, -s - 1.75, .3, 30, .14, .7); yap(3.6, .62, -s - 9, .36, 46, .15, .7); yap(3.6, .6, -s - 9.4, .28, 30, .14, .7); yap(3.6, .6, -s - 8.6, .28, 30, .14, .7); }
   for (let s = 12; s < 300; s += 27) { at('street_lamp_01', -4.3, s, 0, 1.15, .22); at('street_lamp_01', 3.5, s + 13, 0, 1.15, .22); }
