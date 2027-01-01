@@ -11,6 +11,9 @@ export const KUZEY = -8, GUNEY = 7, BAS = 6, SON = 281;
 const GUNEY_YOL: [number, number, string][] = [[0, 6, 'Yorgancılar Çarşısı Sokak'], [73.7, 6.5, 'Borsa Sokak'], [182, 8, 'Çömlekçiler Caddesi'], [287.5, 7, '1. İsmail Hakkı Sokak']];
 const KUZEY_YOL: [number, number, string][] = [[22.2, 6, ''], [182, 8, 'Yeni Yiğit Sokak'], [287.5, 9, 'Ürün Caddesi']];
 export const YOLLAR = { GUNEY_YOL, KUZEY_YOL };
+/** Lamba direkleri ve ağaçlar [x, s]: ışık ve yaprak için. */
+export const LAMBALAR: [number, number][] = [], AGACLAR: [number, number][] = [[6.2, 9], [6.2, 29], [-4.3, 236], [-4.3, 74], [-7, 160], [-7, 143]];
+for (let s = 12; s < 300; s += 27) LAMBALAR.push([-4.3, s], [3.5, s + 13]);
 /** y: üstünden atlanabilen alçak engelin boyu. */
 export type Engel = { x: number; z: number; r: number; y?: number };
 

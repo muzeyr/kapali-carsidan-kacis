@@ -59,15 +59,16 @@ export class Efekt {
   golet(x: number, z: number, r: () => number) { const q = this.gol[this.gs = (this.gs + 1) % this.gol.length]; q.m.visible = true; q.m.position.set(x, .016 + this.gs * .0004, z); q.m.rotation.y = r() * 6; q.t = 0; }
   ates(p: THREE.Vector3) { this.alev.position.copy(p); this.alev.intensity = 40; }
   adim(dt: number) { const a = this.g.attributes.position; for (let i = 0; i < this.n; i++) { const q = this.p[i]; if (q.o <= 0) continue; q.o -= dt; q.v.y -= 9.8 * dt; const y = a.getY(i) + q.v.y * dt; if (y < .02 || q.o <= 0) { a.setY(i, -50); q.o = 0; } else a.setXYZ(i, a.getX(i) + q.v.x * dt, y, a.getZ(i) + q.v.z * dt); } a.needsUpdate = true; this.alev.intensity *= Math.exp(-dt * 26); for (const q of this.gol) if (q.m.visible) { q.t = Math.min(1, q.t + dt * .5); q.m.scale.setScalar(.5 + 1.3 * Math.sqrt(q.t)); } }
+  kanda(x: number, z: number) { return this.gol.some(q => q.m.visible && Math.hypot(q.m.position.x - x, q.m.position.z - z) < .55 * q.m.scale.x); }
   sil() { this.gol.forEach(q => { q.m.visible = false; }); }
 }
 
 /** Yerde dönen, üstünden geçince alınan nesne. */
 export class Yerde {
   kok = new THREE.Group(); alindi = false; private t = 0;
-  constructor(public tur: Silah | 'figur', public x: number, public z: number, model: THREE.Object3D, scene: THREE.Scene) {
-    const m = model.clone(); if (tur !== 'figur') { m.rotation.z = tur === 'tabanca' ? -Math.PI / 2 : -.9; m.scale.setScalar(tur === 'tabanca' ? 1.9 : 1.25); } m.position.y = .95; this.kok.add(m); m.name = 'don';
-    const h = new THREE.Mesh(new THREE.RingGeometry(.42, .5, 6).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#dc1818', transparent: true, opacity: .95, side: THREE.DoubleSide })); h.position.y = .03; h.name = 'halka'; this.kok.add(h); this.kok.position.set(x, 0, z); scene.add(this.kok);
+  constructor(public tur: Silah | 'figur' | 'seker' | 'parca', public x: number, public z: number, model: THREE.Object3D, scene: THREE.Scene) {
+    const m = model.clone(); if (tur in SILAHLAR) { m.rotation.z = tur === 'tabanca' ? -Math.PI / 2 : -.9; m.scale.setScalar(tur === 'tabanca' ? 1.9 : 1.25); } m.position.y = .95; this.kok.add(m); m.name = 'don';
+    const h = new THREE.Mesh(new THREE.RingGeometry(.42, .5, 6).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: tur === 'parca' ? '#ffffff' : tur === 'seker' ? '#ffc24a' : '#dc1818', transparent: true, opacity: .95, side: THREE.DoubleSide })); h.position.y = .03; h.name = 'halka'; this.kok.add(h); this.kok.position.set(x, 0, z); scene.add(this.kok);
   }
   adim(dt: number, px: number, pz: number) { if (this.alindi) return false; this.t += dt; const m = this.kok.getObjectByName('don')!; m.position.y = .95 + Math.sin(this.t * 2.2) * .07; this.kok.children[0].rotation.y = this.t * 1.5; this.kok.getObjectByName('halka')!.scale.setScalar(1 + .12 * Math.sin(this.t * 4)); if (Math.hypot(px - this.x, pz - this.z) < 1.05) { this.alindi = true; this.kok.visible = false; return true; } return false; }
   sil(scene: THREE.Scene) { scene.remove(this.kok); }

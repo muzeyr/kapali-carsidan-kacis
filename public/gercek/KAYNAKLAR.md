@@ -2,8 +2,9 @@
 - Sokak planı, yan sokak yerleri, cami ve iş hanı konumları: © OpenStreetMap katkıcıları, ODbL 1.0
 - İnsanlar ve hareketler: Microsoft Rocketbox Avatar Library, © 2020 Microsoft, MIT. https://github.com/microsoft/Microsoft-Rocketbox
   Değişiklik: zombi makyajı, yeşil beyaz çubuklu uydurma forma, itfaiyeci sırtına Türkçe yazı, yüz kemikleri azaltıldı, dokular küçültüldü.
-- Dokular, gökyüzü (Kloofendal 48d Partly Cloudy Pure Sky), sokak ve dükkân eşyaları, silahlar (Machete, Hatchet, Baseball Bat, Service Pistol): Poly Haven, CC0. https://polyhaven.com
+- Dokular, gökyüzü (Belfast Sunset Pure Sky), sokak ve dükkân eşyaları, silahlar (Machete, Hatchet, Baseball Bat, Service Pistol): Poly Haven, CC0. https://polyhaven.com
 - Köşe gölgesi: n8ao, CC0. https://github.com/N8python/n8ao
+- Görüntü ve oynanış fikirleri: @ooogez ve @kodumunvibei'nin X'te paylaştığı taktik listeleri. Kod ve çizimler bize ait.
 - Sesler kodla üretilir, ses dosyası yoktur.
 - Formalı grup hiçbir kulübü temsil etmez; arma, sponsor ve takım adı yoktur.
 - Dükkân adları uydurmadır. Bina cepheleri gerçek cephelerin kopyası değildir.

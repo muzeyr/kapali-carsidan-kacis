@@ -74,10 +74,14 @@ Sokak planı © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/cop
 | `src/gercek/insanlar.ts` | Kahraman ve zombi davranışı |
 | `src/gercek/silah.ts` | Silahlar, vuruş hareketi, yerden toplama, kan |
 | `src/gercek/gorev.ts` | Roller ve görev listesi; yeni görev buraya bir madde olarak eklenir |
+| `src/gercek/hava.ts` | Islak zemin, yansıma, yaprak, ayak izi, lamba ışığı, son görüntü etkisi |
+| `src/gercek/odul.ts` | Kombo, güçler, kestane şekeri, koleksiyon, rekor |
 | `src/gercek/main.ts` | Işık, kamera, girdi, kurallar |
 | `models/gercek_*.py`, `gercek_kucult.sh` | 3D içerikleri indiren ve hazırlayan betikler |
 
 Roller: Bıçakçı (hızlı vurur), İtfaiyeci (beş can), Doktor (canı dolar). Görevler: silahlan, kestaneciyi kurtar, Karagöz figürlerini topla, formalı grubu durdur, tramvaya yetiş. Her silah tek vuruşta düşürür.
+
+Üst üste üç zombi kombo başlatır ve puanı ikiye katlar. Üç görevin sonunda üç güçten biri seçilir. Kestane şekeri dokuz saniye dokunulmaz yapar. Caddeye altı Bursa parçası saklıdır. Kaybedince kaldığın görevden devam edersin. Rekor ve koleksiyon tarayıcıda saklanır, hiçbir yere gönderilmez.
 
 Tuşlar: W A S D yürür, Shift koşar, tık veya J vurur, boşluk zıplar (bank ve saksının üstünden geçilir), C sıyrılır, Q veya 1-4 silah değiştirir, M sesi kapatır.
 
