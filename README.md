@@ -77,6 +77,9 @@ Sokak planı © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/cop
 
 Kontrol: `npm run gercek:deneme`. Görüntü: `node tools/gercek.mjs`. Oyunda F kare hızını, G köşe gölgesini açıp kapatır.
 
+## Yayın
+Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dalına her merge, `.github/workflows/yayin.yml` ile siteyi derler ve FTP ile yükler. Gereken GitHub Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. FTP hesabının dizini `bursa.uzeyrozcan.online` klasörü olmalı.
+
 ## Neler kullandık
 ### Kütüphaneler
 | Ne | Sürüm | Ne için | Lisans |
