@@ -1,6 +1,7 @@
 // Gerçekçi malzemeler: Poly Haven dokuları (CC0), tuvalde çizilen tabela, perde ve leke atlasları.
 import * as THREE from 'three';
 import { zar } from './kit';
+import { doku as doku2 } from './yukle';
 
 const KOK = './gercek/';
 export const TABELA = ['Koza Tuhafiye', 'Yeşil Havlu', 'Tophane Saatçisi', 'Son Durak Çay Ocağı', 'Kestane Şekeri Sarayı', 'Setbaşı Kitabevi', 'Emir Halı', 'Pideci Hayri Usta', 'Muradiye Müzik', 'Bakırcı Dede', 'Nazlı Gelinlik', 'Ördekli Kundura', 'Heykel Optik', 'İpek Yolu Kumaş', 'Cumalı Ev Yemekleri', 'Kardeşler Baharat', 'Gölge Kıraathanesi', 'Ayna Kuaför', 'İnegöl Mobilya', 'Karagöz Kukla', 'Cumalıkızık Köy Pazarı', 'Yıldırım Spor', 'Bıçakçı Remzi', 'Lale Çeyiz', 'Dönerci Kadir', 'Kuyumcu Altınel', 'Süt Helvacısı', 'Koza Han İpekçisi', 'Tahinli Pide Fırını', 'Terzi Nuri', 'Uludağ Kayak Evi', 'Ulu Çınar Otel'];
@@ -92,7 +93,7 @@ function pencereIsigi() {
 
 export async function malzemeler(r: THREE.WebGLRenderer, yon: THREE.LoadingManager) {
   const L = new THREE.TextureLoader(yon), an = Math.min(8, r.capabilities.getMaxAnisotropy());
-  const al = async (y: string, renk: boolean) => { const t = await L.loadAsync(KOK + y); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = an; if (renk) t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const al = async (y: string, renk: boolean) => { const t = await doku2(L, KOK + y); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = an; if (renk) t.colorSpace = THREE.SRGBColorSpace; return t; };
   const M: Record<string, THREE.Material> = {};
   const pbr = async (ad: string, dosya: string, ek: THREE.MeshStandardMaterialParameters = {}) => { const [map, normalMap, arm] = await Promise.all([al(`doku/${dosya}_renk.webp`, true), al(`doku/${dosya}_normal.webp`, false), al(`doku/${dosya}_arm.webp`, false)]); M[ad] = new THREE.MeshStandardMaterial({ map, normalMap, aoMap: arm, roughnessMap: arm, metalnessMap: arm, metalness: 0, vertexColors: true, ...ek }); };
   await Promise.all([pbr('doseme', 'large_grey_tiles'), pbr('parke', 'square_cobblestone'), pbr('siva', 'painted_plaster_wall'), pbr('eskisiva', 'white_plaster_02'), pbr('mermer', 'marble_01', { envMapIntensity: .8 }), pbr('btb', 'rectangular_facade_tiles'), pbr('kepenk', 'painted_metal_shutter', { metalness: .5 }), pbr('paslikepenk', 'rusted_shutter', { metalness: .6 }), pbr('kiremit', 'clay_roof_tiles_02'), pbr('tugla', 'red_brick_03'), pbr('ahsap', 'wood_shutter'), pbr('tas', 'sandstone_blocks_08')]);

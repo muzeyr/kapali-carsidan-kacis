@@ -1,4 +1,5 @@
 // Gerçekçi Cumhuriyet Caddesi denemesi. Asıl oyundan bağımsızdır: gercek.html
+import { doku } from './yukle';
 import * as THREE from 'three';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -33,7 +34,7 @@ const lm = new THREE.LoadingManager((): void => {}, (_u, n, t) => { ($('cubuk') 
 const GUNES = new THREE.Vector3(.2, .3, -.93).normalize();
 { const hdr = await new HDRLoader(lm).loadAsync('./gercek/gok-aksam.hdr'), d = hdr.image.data as Uint16Array, tav = THREE.DataUtils.toHalfFloat(5); for (let i = 0; i < d.length; i++) if (d[i] > tav) d[i] = tav; // güneş diskini kırp, onu yönlü ışık veriyor
   hdr.mapping = THREE.EquirectangularReflectionMapping; const p = new THREE.PMREMGenerator(r); scene.environment = p.fromEquirectangular(hdr).texture; const don = Math.atan2(GUNES.z, GUNES.x) - (.637 - .5) * Math.PI * 2; scene.environmentRotation.y = -don; scene.environmentIntensity = 1.05; hdr.dispose(); p.dispose();
-  const t = await new THREE.TextureLoader(lm).loadAsync('./gercek/gok-aksam.webp'); t.colorSpace = THREE.SRGBColorSpace; const g = new THREE.Mesh(new THREE.SphereGeometry(1200, 48, 24, 0, Math.PI * 2, 0, Math.PI * 1100 / 2048), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, toneMapped: false, depthWrite: false })); g.rotation.y = Math.PI - don; g.renderOrder = -1; g.name = 'gok'; scene.add(g); }
+  const t = await doku(new THREE.TextureLoader(lm), './gercek/gok-aksam.webp'); t.colorSpace = THREE.SRGBColorSpace; const g = new THREE.Mesh(new THREE.SphereGeometry(1200, 48, 24, 0, Math.PI * 2, 0, Math.PI * 1100 / 2048), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, toneMapped: false, depthWrite: false })); g.rotation.y = Math.PI - don; g.renderOrder = -1; g.name = 'gok'; scene.add(g); }
 const gunes = new THREE.DirectionalLight('#ff8f45', 3.5); gunes.castShadow = true; gunes.shadow.mapSize.set(dokunmatik ? 2048 : 4096, 2048); gunes.shadow.bias = -.0004; gunes.shadow.normalBias = .04; Object.assign(gunes.shadow.camera, { left: -62, right: 62, top: 30, bottom: -30, near: 1, far: 170 }); scene.add(gunes, gunes.target);
 
 const M = await malzemeler(r, lm), { es, engel } = sokak(scene, M); await esyalar(scene, es, lm);

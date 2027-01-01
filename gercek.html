@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="tr">
 <head>
+<script>/* Kod dosyası inmezse birkaç kez yeniden dener, olmazsa söyler. */
+(function(){var k='bursa-yenile',n=0;try{n=+sessionStorage.getItem(k)||0}catch(e){}function son(){var y=document.getElementById('yukle');if(y&&!y.hidden)y.innerHTML='<p>Sunucu şu an yoğun.</p><button onclick="location.reload()">Yeniden dene</button>'}
+addEventListener('error',function(e){var t=e.target;if(t===window&&/responded with|Failed to fetch|\b50\d\b/.test(e.message+''))return son();if(!t||(t.tagName!=='SCRIPT'&&t.tagName!=='LINK'))return;if(n<5){try{sessionStorage.setItem(k,n+1)}catch(x){}setTimeout(function(){location.reload()},1200+n*900)}else son()},true);addEventListener('unhandledrejection',function(e){if(/responded with|Failed to fetch|gercek\//.test(String(e.reason)))son()});addEventListener('load',function(){setTimeout(function(){try{if(window.gercek)sessionStorage.removeItem(k)}catch(x){}},20000)})})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cumhuriyet Caddesi, gerçekçi deneme</title>
