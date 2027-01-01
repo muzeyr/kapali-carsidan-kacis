@@ -3,10 +3,10 @@ import * as THREE from 'three';
 import { zar } from './kit';
 
 const KOK = './gercek/';
-export const TABELA = ['Koza Tuhafiye', 'Yeşil Havlu', 'Tophane Saatçisi', 'Son Durak Çay Ocağı', 'Kestane Şekeri Sarayı', 'Setbaşı Kitabevi', 'Emir Halı', 'Pideci Hayri Usta', 'Muradiye Müzik', 'Bakırcı Dede', 'Nazlı Gelinlik', 'Ördekli Kundura', 'Heykel Optik', 'İpek Yolu Kumaş', 'Cumalı Ev Yemekleri', 'Kardeşler Baharat', 'Gölge Kıraathanesi', 'Ayna Kuaför', 'Zafer Elektrik', 'Mavi Boncuk Oyuncak', 'Şifa Eczanesi', 'Yıldırım Spor', 'Bıçakçı Remzi', 'Lale Çeyiz', 'Dönerci Kadir', 'Kuyumcu Altınel', 'Süt Helvacısı', 'Eski Plak', 'Taş Fırın', 'Terzi Nuri', 'Umut Emlak', 'Ulu Çınar Otel'];
-const ALT = ['düğme · fermuar · iplik', 'toptan perakende', 'tamir ve kordon', 'demli çay · tost', 'kutuda hediyelik', 'yeni ve ikinci el', 'el dokuma', 'cantık · pide · lahmacun', 'saz · gitar · tel', '1954', 'kına · nişan · nikâh', 'hakiki deri', 'gözlük · lens', 'ipek · keten · pamuk', 'günlük çıkar', 'aktar', 'okey · tavla', 'bay bayan', 'avize · kablo', 'kırtasiye', 'nöbetçi', 'forma · krampon', 'el yapımı', 'nevresim · havlu', 'odun ateşinde', 'altın · gümüş', 'kaymaklı', 'alım satım', 'sıcak ekmek', 'paça · fermuar', 'satılık kiralık', '24 saat'];
-const ZEMIN = ['#14532d', '#f4f1e8', '#1d2b4f', '#a3201d', '#5b2a12', '#f2d24b', '#7a1f2b', '#c62a1b', '#171717', '#6b3b17', '#f7e3e6', '#2b2320', '#0d4f8b', '#efe6d2', '#e8772e', '#40551f', '#20382f', '#121212', '#f5c518', '#1c86c7', '#ffffff', '#0b5d3b', '#8f1414', '#f6efe4', '#d5281e', '#15120c', '#f8f4ea', '#3a2140', '#f0b43c', '#26303a', '#0a6a5f', '#12284a'];
-const YAZI = ['#f6e7b0', '#14634a', '#e9d9a6', '#fff', '#f3cf7a', '#1b1b1b', '#f0dcae', '#fff', '#ffcf3f', '#f4c27a', '#b43c5a', '#e6c088', '#fff', '#7a2430', '#fff', '#f5e6b8', '#f0e6cf', '#e8c9d2', '#b3130f', '#fff', '#c8161d', '#fff', '#fff', '#8a3b5e', '#fff', '#e5b94e', '#6b3a1c', '#f08bc0', '#6a260b', '#f0f0ea', '#fff', '#e8d9b0'];
+export const TABELA = ['Koza Tuhafiye', 'Yeşil Havlu', 'Tophane Saatçisi', 'Son Durak Çay Ocağı', 'Kestane Şekeri Sarayı', 'Setbaşı Kitabevi', 'Emir Halı', 'Pideci Hayri Usta', 'Muradiye Müzik', 'Bakırcı Dede', 'Nazlı Gelinlik', 'Ördekli Kundura', 'Heykel Optik', 'İpek Yolu Kumaş', 'Cumalı Ev Yemekleri', 'Kardeşler Baharat', 'Gölge Kıraathanesi', 'Ayna Kuaför', 'İnegöl Mobilya', 'Karagöz Kukla', 'Cumalıkızık Köy Pazarı', 'Yıldırım Spor', 'Bıçakçı Remzi', 'Lale Çeyiz', 'Dönerci Kadir', 'Kuyumcu Altınel', 'Süt Helvacısı', 'Koza Han İpekçisi', 'Tahinli Pide Fırını', 'Terzi Nuri', 'Uludağ Kayak Evi', 'Ulu Çınar Otel'];
+const ALT = ['düğme · fermuar · iplik', 'toptan perakende', 'tamir ve kordon', 'demli çay · tost', 'kutuda hediyelik', 'yeni ve ikinci el', 'el dokuma', 'cantık · pide · lahmacun', 'saz · gitar · tel', '1954', 'kına · nişan · nikâh', 'hakiki deri', 'gözlük · lens', 'ipek · keten · pamuk', 'günlük çıkar', 'aktar', 'okey · tavla', 'bay bayan', 'yatak odası · salon', 'gölge oyunu · hediyelik', 'reçel · erişte · tarhana', 'forma · krampon', 'el yapımı', 'nevresim · havlu', 'odun ateşinde', 'altın · gümüş', 'kaymaklı', 'eşarp · kravat', 'sabah taze', 'paça · fermuar', 'kiralık takım', '24 saat'];
+const ZEMIN = ['#161616', '#f4f2ee', '#c4161c', '#161616', '#c4161c', '#f4f2ee', '#14532d', '#c4161c', '#161616', '#6b3b17', '#f4f2ee', '#161616', '#c4161c', '#f4f2ee', '#c4161c', '#40551f', '#161616', '#f4f2ee', '#c4161c', '#161616', '#f4f2ee', '#c4161c', '#161616', '#f4f2ee', '#c4161c', '#161616', '#f4f2ee', '#161616', '#f0b43c', '#161616', '#c4161c', '#161616'];
+const YAZI = ['#f4f2ee', '#c4161c', '#f4f2ee', '#ff5a4f', '#f4f2ee', '#161616', '#f6e7b0', '#f4f2ee', '#f4f2ee', '#f4c27a', '#c4161c', '#e6c088', '#f4f2ee', '#161616', '#f4f2ee', '#f5e6b8', '#f4f2ee', '#161616', '#f4f2ee', '#ffcf3f', '#c4161c', '#f4f2ee', '#f4f2ee', '#8f1414', '#f4f2ee', '#e5b94e', '#c4161c', '#f4f2ee', '#3a1206', '#f4f2ee', '#f4f2ee', '#f4f2ee'];
 const FONT = ['700 74px Georgia', '800 76px Arial', 'italic 700 74px Georgia', '900 66px Arial', 'italic 700 66px Georgia', '700 74px "Trebuchet MS"', '700 84px Georgia', '900 72px Arial', '800 76px Verdana', '700 80px Georgia', 'italic 400 84px "Snell Roundhand", "URW Chancery L", Georgia', '700 74px Georgia', '800 78px Arial', 'italic 700 74px Georgia', '800 68px Arial', '700 74px "Trebuchet MS"'];
 
 const tuval = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')!] as const; };
@@ -50,6 +50,35 @@ function yapraklar() {
   return doku(c);
 }
 
+/** Yeşil Türbe'den esinlenen altıgen çini: firuze zemin, lacivert ve beyaz bezeme. Kendi çizimimiz. */
+function cini() {
+  const [c, x] = tuval(512, 512), r = zar(12), R = 64, h = R * Math.sqrt(3) / 2; x.fillStyle = '#e9efe9'; x.fillRect(0, 0, 512, 512);
+  for (let j = -1; j < 6; j++) for (let i = -1; i < 7; i++) { const X = i * R * 1.5, Y = j * h * 2 + (i & 1 ? h : 0), k = .85 + r() * .3; x.fillStyle = `rgb(${14 * k | 0},${122 * k | 0},${120 * k | 0})`; x.beginPath(); for (let q = 0; q < 6; q++) x.lineTo(X + Math.cos(q * Math.PI / 3) * (R - 3), Y + Math.sin(q * Math.PI / 3) * (R - 3)); x.fill(); for (let q = 0; q < 6; q++) { x.save(); x.translate(X, Y); x.rotate(q * Math.PI / 3 + Math.PI / 6); x.fillStyle = '#122f6b'; x.beginPath(); x.ellipse(0, -25, 8, 19, 0, 0, 7); x.fill(); x.fillStyle = '#eef3ee'; x.beginPath(); x.ellipse(0, -24, 3, 11, 0, 0, 7); x.fill(); x.restore(); } x.fillStyle = '#d9a63a'; x.beginPath(); x.arc(X, Y, 7, 0, 7); x.fill(); }
+  return doku(c, true);
+}
+/** Lamba direklerindeki flamalar: 4 Bursa simgesi. Sıra: Ulu Cami, Uludağ, koza, Karagöz. */
+function flamalar() {
+  const [c, x] = tuval(1024, 512), ad = ['ULU CAMİ', 'ULUDAĞ', 'İPEK', 'KARAGÖZ']; for (let i = 0; i < 4; i++) {
+    const X = i * 256; x.save(); x.translate(X, 0); x.fillStyle = i % 2 ? '#161616' : '#dc1818'; x.fillRect(0, 0, 256, 512); x.fillStyle = i % 2 ? '#dc1818' : '#161616'; x.fillRect(0, 0, 256, 26); x.fillRect(0, 486, 256, 26); x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineWidth = 7; x.lineJoin = 'round';
+    if (i === 0) { for (const [a, b, q] of [[60, 250, 26], [128, 236, 40], [196, 250, 26]]) { x.beginPath(); x.arc(a, b, q, Math.PI, 0); x.fill(); } x.fillRect(30, 256, 196, 54); for (const a of [22, 222]) { x.fillRect(a, 130, 12, 180); x.beginPath(); x.moveTo(a - 2, 132); x.lineTo(a + 6, 92); x.lineTo(a + 14, 132); x.fill(); } }
+    else if (i === 1) { x.beginPath(); x.moveTo(14, 306); x.lineTo(84, 190); x.lineTo(118, 236); x.lineTo(158, 132); x.lineTo(242, 306); x.fill(); x.fillStyle = '#dc1818'; x.beginPath(); x.moveTo(158, 132); x.lineTo(184, 186); x.lineTo(166, 176); x.lineTo(152, 196); x.lineTo(137, 186); x.fill(); }
+    else if (i === 2) { x.save(); x.translate(128, 210); x.rotate(.5); for (let q = 0; q < 6; q++) { x.beginPath(); x.ellipse(0, 0, 46 - q * 7, 84 - q * 3, 0, 0, 7); x.stroke(); } x.restore(); x.beginPath(); x.moveTo(168, 276); x.bezierCurveTo(220, 320, 60, 300, 90, 336); x.stroke(); }
+    else karagoz(x, 128, 306, 1, 1);
+    x.fillStyle = '#fff'; x.font = '800 40px Rubik, Arial'; x.textAlign = 'center'; x.fillText(ad[i], 128, 400, 224); x.font = '600 24px Rubik, Arial'; x.fillText('BURSA', 128, 440); x.restore();
+  }
+  return doku(c);
+}
+/** Gölge oyunu figürü; yön 1 sağa, -1 sola bakar. Ayakları (X, Y) noktasındadır. */
+function karagoz(x: CanvasRenderingContext2D, X: number, Y: number, b: number, yon: number, hacivat = false) {
+  x.save(); x.translate(X, Y); x.scale(b * yon, b); x.beginPath(); x.ellipse(0, -128, 23, 25, 0, 0, 7); x.fill(); // baş
+  x.beginPath(); if (hacivat) { x.moveTo(-20, -142); x.lineTo(2, -206); x.lineTo(22, -142); } else { x.arc(-2, -146, 31, Math.PI, 0); x.lineTo(26, -138); x.lineTo(-32, -138); } x.fill(); x.beginPath(); if (hacivat) { x.moveTo(8, -118); x.lineTo(40, -92); x.lineTo(4, -102); } else { x.moveTo(0, -112); x.quadraticCurveTo(34, -112, 24, -90); x.quadraticCurveTo(0, -84, -8, -104); } x.fill(); x.beginPath(); x.moveTo(18, -134); x.lineTo(32, -124); x.lineTo(18, -118); x.fill();
+  x.beginPath(); x.moveTo(-26, -104); x.lineTo(18, -104); x.lineTo(32, -42); x.lineTo(-36, -42); x.fill(); x.lineWidth = 13; x.lineCap = 'round'; x.beginPath(); x.moveTo(8, -90); x.lineTo(44, -74); x.lineTo(66, -100); x.stroke(); x.beginPath(); x.moveTo(-14, -42); x.lineTo(-20, -6); x.lineTo(0, -4); x.moveTo(16, -42); x.lineTo(20, -6); x.lineTo(40, -4); x.stroke(); x.restore();
+}
+function perde() {
+  const [c, x] = tuval(1024, 640), g = x.createRadialGradient(512, 360, 60, 512, 340, 620); g.addColorStop(0, '#fff1c9'); g.addColorStop(.6, '#f2c67c'); g.addColorStop(1, '#a4602a'); x.fillStyle = g; x.fillRect(0, 0, 1024, 640);
+  x.fillStyle = x.strokeStyle = '#1b1210'; karagoz(x, 350, 560, 1.9, 1); karagoz(x, 690, 560, 1.9, -1, true); x.fillStyle = '#7a1410'; x.fillRect(0, 568, 1024, 72); for (let i = 0; i < 17; i++) { x.beginPath(); x.arc(i * 64, 0, 40, 0, Math.PI); x.fill(); } x.fillStyle = '#ffe9b8'; x.font = '800 44px Rubik, Arial'; x.textAlign = 'center'; x.fillText('KARAGÖZ İLE HACİVAT', 512, 619); return doku(c);
+}
+
 export async function malzemeler(r: THREE.WebGLRenderer, yon: THREE.LoadingManager) {
   const L = new THREE.TextureLoader(yon), an = Math.min(8, r.capabilities.getMaxAnisotropy());
   const al = async (y: string, renk: boolean) => { const t = await L.loadAsync(KOK + y); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = an; if (renk) t.colorSpace = THREE.SRGBColorSpace; return t; };
@@ -60,6 +89,6 @@ export async function malzemeler(r: THREE.WebGLRenderer, yon: THREE.LoadingManag
   duz('pvc', { roughness: .42 }); duz('beton', { roughness: .92, map: (M.eskisiva as THREE.MeshStandardMaterial).map, normalMap: (M.eskisiva as THREE.MeshStandardMaterial).normalMap }); duz('demir', { roughness: .5, metalness: .65 }); duz('celik', { roughness: .38, metalness: .85, envMapIntensity: .8 }); duz('kursun', { roughness: .62, metalness: .12, envMapIntensity: .8 });
   duz('kumas', { roughness: .95, side: THREE.DoubleSide }); duz('tabela', { map: tabelalar(), roughness: .38 }); duz('cam', { map: pencereler(), roughness: .07, envMapIntensity: 1.5 });
   for (const q of ['cay', 'bakkal', 'antika', 'havlu']) { const t = await al(`dukkan/${q}.webp`, true); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; duz('ic_' + q, { color: '#000', emissiveMap: t, emissive: '#fff', emissiveIntensity: .62, roughness: .05, envMapIntensity: 1.2 }); }
-  duz('leke', { map: lekeler(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: .8 }); duz('yaprak', { map: yapraklar(), alphaTest: .45, side: THREE.DoubleSide, roughness: .75 }); duz('kagit', { roughness: .9, side: THREE.DoubleSide });
+  duz('cini', { map: cini(), roughness: .18, envMapIntensity: 1.3 }); duz('flama', { map: flamalar(), roughness: .85, side: THREE.DoubleSide }); duz('perde', { color: '#000', emissive: '#fff', emissiveMap: perde(), emissiveIntensity: 1, roughness: .6 }); duz('leke', { map: lekeler(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: .8 }); duz('yaprak', { map: yapraklar(), alphaTest: .45, side: THREE.DoubleSide, roughness: .75 }); duz('kagit', { roughness: .9, side: THREE.DoubleSide });
   return M;
 }
