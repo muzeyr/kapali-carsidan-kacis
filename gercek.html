@@ -20,11 +20,13 @@ canvas{display:block;touch-action:none;outline:0}
 button{font:inherit;font-weight:700;min-height:50px;padding:10px 28px;border:0;border-radius:4px;background:#b81d17;color:#fff;cursor:pointer}
 button:hover{background:#d32a22}:focus-visible{outline:3px solid #fff;outline-offset:3px}
 small{display:block;margin-top:22px;font-size:13px;color:#dfe5e9;max-width:80ch}small a{color:inherit}
+#fps{position:fixed;right:20px;top:18px;padding:6px 12px;background:#0b1116cc;border-radius:4px;font-size:15px;z-index:2}
 #kos{position:fixed;right:22px;bottom:30px;width:88px;height:88px;border-radius:50%;padding:0;background:#b81d17cc}
 </style>
 </head>
 <body>
 <div id="hud" hidden><div class="levha" id="yer">Cumhuriyet Caddesi</div><div id="mesafe"></div><div class="ray"><i id="nefes"></i></div></div>
+<div id="fps" hidden></div>
 <button id="kos" hidden>Koş</button>
 <div id="perde">
   <h1 class="levha" id="baslik">Cumhuriyet Caddesi</h1>
