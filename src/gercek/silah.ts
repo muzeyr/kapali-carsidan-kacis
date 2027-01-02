@@ -39,7 +39,7 @@ const yuk = new THREE.Vector3(0, 1, 0), AV = new THREE.Vector3(.088, .027, 0), d
 const dunyaDon = (i: Insan, o: THREE.Object3D, q: THREE.Quaternion) => { i.sakla(o); o.parent!.updateWorldMatrix(true, false); o.quaternion.copy(o.parent!.getWorldQuaternion(dq()).invert().multiply(q)); o.updateWorldMatrix(false, true); };
 const yer = (o: THREE.Object3D) => { o.updateWorldMatrix(true, false); return dv().setFromMatrixPosition(o.matrixWorld); };
 /** Kol iki parçalı: bilek hedefe gider, dirsek aşağı ve dışa bakar. Önkol yönünü döndürür. */
-function uzan(i: Insan, T: 'L' | 'R', hedef: THREE.Vector3, dirsek: THREE.Vector3) {
+export function uzan(i: Insan, T: 'L' | 'R', hedef: THREE.Vector3, dirsek: THREE.Vector3) {
   const [u, f, h] = ['UpperArm', 'Forearm', 'Hand'].map(a => i.kemik.get(`Bip01_${T}_${a}`)!), S = yer(u), a = S.distanceTo(yer(f)), b = yer(f).distanceTo(yer(h)), y = hedef.clone().sub(S), d = Math.min(y.length(), (a + b) * .985); y.normalize(); const c = (a * a + d * d - b * b) / (2 * a * d), x = dirsek.clone().addScaledVector(y, -dirsek.dot(y)).normalize(), E = S.clone().addScaledVector(y, a * c).addScaledVector(x, a * Math.sqrt(Math.max(0, 1 - c * c))), W = S.clone().addScaledVector(y, d);
   i.cevir(`Bip01_${T}_UpperArm`, `Bip01_${T}_Forearm`, E.clone().sub(S).normalize(), 1); const o = W.sub(E).normalize(); i.cevir(`Bip01_${T}_Forearm`, `Bip01_${T}_Hand`, o, 1); return o;
 }
@@ -67,6 +67,8 @@ export function silahPoz(i: Insan, s: Silah, model: THREE.Object3D, yaw: number,
   for (let n = 0; n < 2; n++) { const A2 = dik(A, F2, yuk), yan = O === 'R' ? 1 : -1, Q = dq().setFromRotationMatrix(new THREE.Matrix4().makeBasis(F2, dv().crossVectors(A2.clone().multiplyScalar(yan), F2), A2.clone().multiplyScalar(yan))); o2 = uzan(i, O, H.clone().sub(AV.clone().applyQuaternion(Q)), ds); if (!tab) F2 = dik(o2, A, ileri); }
   el(i, O, dik(A, F2, yuk), F2, o2); kavra(i, O, false);
 }
+/** Sabit bir sapı tutar: kol ters kinematikle uzanır, parmaklar sarar. H sapın yeri, A başparmak yönü, F parmakların sardığı yön. */
+export function sapTut(i: Insan, T: 'L' | 'R', H: THREE.Vector3, A: THREE.Vector3, F: THREE.Vector3, dirsek: THREE.Vector3) { const yan = T === 'R' ? 1 : -1, Z = A.clone().multiplyScalar(yan), Q = dq().setFromRotationMatrix(new THREE.Matrix4().makeBasis(F, dv().crossVectors(Z, F), Z)), o = uzan(i, T, H.clone().sub(AV.clone().applyQuaternion(Q)), dirsek); el(i, T, A, F, o); kavra(i, T, false); }
 /** Namlunun ucu. */
 export const namlu = (m: THREE.Object3D) => new THREE.Vector3(0, .05, .2).applyQuaternion(m.quaternion).add(m.position);
 
@@ -94,7 +96,7 @@ export class Efekt {
   sil() { this.gol.forEach(q => { q.m.visible = false; }); }
 }
 
-export type Esya = 'figur' | 'seker' | 'ilac' | 'disli' | 'sigorta';
+export type Esya = 'figur' | 'seker' | 'ilac' | 'disli' | 'sigorta' | 'erzak';
 /** Yerde dönen, üstünden geçince alınan nesne. */
 export class Yerde {
   kok = new THREE.Group(); alindi = false; private t = 0;

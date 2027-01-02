@@ -12,9 +12,12 @@ function gurultu() {
   const t = new THREE.DataTexture(d, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return { t, d };
 }
 
+/** Zemin gürültüsü; yağmur ve sis de okur. */
+export const GURULTU = gurultu();
 export class Hava {
-  private g = gurultu(); private rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }); private sanal = new THREE.PerspectiveCamera(); private gizle: THREE.Object3D[] = [];
-  private u = { uGur: { value: this.g.t as THREE.Texture }, uYan: { value: null as THREE.Texture | null }, uMat: { value: new THREE.Matrix4() }, uGuc: { value: 1 } };
+  private g = GURULTU; private rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }); private sanal = new THREE.PerspectiveCamera(); private gizle: THREE.Object3D[] = [];
+  private u = { uGur: { value: this.g.t as THREE.Texture }, uYan: { value: null as THREE.Texture | null }, uMat: { value: new THREE.Matrix4() }, uGuc: { value: 1 }, uIs: { value: 0 } };
+  /** 0 kuruyan yer, 1 yağmur altında. */ islaklik(y: number) { this.u.uIs.value = y; }
   acik = true; /** Tepede su düzlemi yoktur, yansıma kapanır. */ tepe = 0; private iz: THREE.InstancedMesh; private izN = 0; private izT: number[] = []; private ucan: THREE.InstancedMesh; private uc: { p: THREE.Vector3; f: number; h: number }[] = []; private t = 0; private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private e = new THREE.Euler(); private o = new THREE.Vector3();
   constructor(private scene: THREE.Scene, private M: Record<string, THREE.Material>, lambalar: [number, number][], agaclar: [number, number][], az: boolean) {
     for (const ad of ['doseme', 'parke']) this.islat(M[ad] as THREE.MeshStandardMaterial, ad === 'parke'); this.islat(M.zemin as THREE.MeshStandardMaterial, true, M.zemin.userData.u as Record<string, THREE.IUniform>); this.isik(M.yaprak as THREE.MeshStandardMaterial); this.u.uYan.value = this.rt.texture;
@@ -32,13 +35,13 @@ export class Hava {
   private islat(m: THREE.MeshStandardMaterial, parke: boolean, yer?: Record<string, THREE.IUniform>) {
     m.onBeforeCompile = s => { Object.assign(s.uniforms, this.u, yer ?? {}); if (yer) s.fragmentShader = KARISIM(s.fragmentShader);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vD; varying vec4 vY; uniform mat4 uMat;').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 dP = modelMatrix * vec4(transformed, 1.); vD = dP.xyz; vY = uMat * dP;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vD; varying vec4 vY; uniform sampler2D uGur, uYan; uniform float uGuc; float dBir; vec3 dG;`)
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vD; varying vec4 vY; uniform sampler2D uGur, uYan; uniform float uGuc, uIs; float dBir; vec3 dG;`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           dG = texture2D(uGur, vD.xz / ${BOY}.).rgb; float dIn = texture2D(uGur, vD.xz / 5.1).b; { vec3 yN = texture2D(uGur, vD.xz / 11.).rgb; float yM = smoothstep(.5, .62, yN.r * .6 + yN.g * .3 + (dIn - .5) * .5 + .05); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.085, .115, .035) * (.6 + dIn), yM * ${yer ? '.35' : '.75'}); } float ust = step(abs(normalize(cross(dFdx(vD), dFdy(vD))).y), 2.) * smoothstep(-.03, -.012, vD.y);
-          dBir = smoothstep(${ESIK.toFixed(3)}, ${(ESIK + .035).toFixed(3)}, dG.r + (dIn - .5) * .05) * ust; diffuseColor.rgb *= mix(.5 + .5 * dG.g, .3, dBir) * (.86 + .28 * dIn); roughnessFactor = mix(clamp(roughnessFactor * ${yer ? '.95' : '.68'} + (dIn - .5) * .18, .2, 1.), ${yer ? '.42' : '.3'}, dBir);`)
+          dBir = smoothstep(${ESIK.toFixed(3)}, ${(ESIK + .035).toFixed(3)}, dG.r + uIs * .09 + (dIn - .5) * .05) * ust; diffuseColor.rgb *= mix(.5 + .5 * dG.g, .3, dBir) * (.86 + .28 * dIn); roughnessFactor = mix(clamp(roughnessFactor * ${yer ? '.95' : '.68'} + (dIn - .5) * .18, .2, 1.), ${yer ? '.42' : '.3'}, dBir); roughnessFactor *= 1. - .18 * uIs; diffuseColor.rgb *= 1. - .25 * uIs;`)
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = normalize(mix(normal, normalize(vNormal), dBir * .97));')
         .replace('#include <opaque_fragment>', `outgoingLight = outgoingLight / (1. + max(0., max(outgoingLight.r, outgoingLight.b) - .9) * .9); { vec3 V = normalize(cameraPosition - vD); float F = .025 + .975 * pow(1. - clamp(V.y, 0., 1.), 5.); vec2 y = vY.xy / vY.w; vec2 k = (texture2D(uGur, vD.xz / 2.3).rb - .5); vec3 c = vec3(0.);
-          if (uGuc > 0. && vD.y < .06 && y.x > 0. && y.x < 1.) { float a = mix(${parke ? '.035' : '.05'}, .0012, dBir), d = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); y += k * mix(.02, .0025, dBir); for (int i = 0; i < 6; i++) c += min(texture2D(uYan, vec2(y.x + (d - .5) * a * .12, clamp(y.y + (float(i) + d - 3.) * a * .5, .002, .998))).rgb, vec3(2.5)); outgoingLight += c / 6. * F * mix(${yer ? '.16' : parke ? '.34' : '.42'}, ${yer ? '.72' : '1.'}, dBir) * uGuc; } }
+          if (uGuc > 0. && vD.y < .06 && y.x > 0. && y.x < 1.) { float a = mix(${parke ? '.035' : '.05'}, .0012, dBir), d = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); y += k * mix(.02, .0025, dBir); for (int i = 0; i < 6; i++) c += min(texture2D(uYan, vec2(y.x + (d - .5) * a * .12, clamp(y.y + (float(i) + d - 3.) * a * .5, .002, .998))).rgb, vec3(2.5)); outgoingLight *= 1. - .4 * uIs * dBir; outgoingLight += c / 6. * (1. - .6 * uIs) * F * mix(${yer ? '.16' : parke ? '.34' : '.42'}, ${yer ? '.72' : '1.'}, dBir) * uGuc; } }
           #include <opaque_fragment>`); };
     m.customProgramCacheKey = () => 'islak' + parke + !!yer; m.needsUpdate = true;
   }
@@ -74,6 +77,8 @@ function isikDoku() { const [c, x] = tuval(128, 128), g = x.createRadialGradient
 
 /** Koşu bulanıklığı, hafif kenar karartma ve sıcak soğuk renk ayrımı. */
 export const SonEtki = {
-  name: 'SonEtki', uniforms: { tDiffuse: { value: null }, uHiz: { value: 0 }, uGuc: { value: 0 } }, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uHiz, uGuc; varying vec2 vUv; void main() { vec2 o = vUv - vec2(.5, .46); float d = length(o * vec2(1.25, 1.)); vec4 c = texture2D(tDiffuse, vUv); float k = uHiz * smoothstep(.3, .75, d) * .055; if (k > .0005) { for (int i = 1; i < 7; i++) c += texture2D(tDiffuse, vUv - o * k * float(i) * .34); c /= 7.; }
+  name: 'SonEtki', uniforms: { tDiffuse: { value: null }, uHiz: { value: 0 }, uGuc: { value: 0 }, uIsin: { value: 1 }, uGun: { value: new THREE.Vector3() }, uPx: { value: new THREE.Vector2(1 / 1280, 1 / 720) } }, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uHiz, uGuc; uniform vec3 uGun; uniform vec2 uPx; varying vec2 vUv; void main() { vec2 o = vUv - vec2(.5, .46); float d = length(o * vec2(1.25, 1.)); vec4 c = texture2D(tDiffuse, vUv); { vec3 k = texture2D(tDiffuse, vUv + vec2(uPx.x, 0.)).rgb + texture2D(tDiffuse, vUv - vec2(uPx.x, 0.)).rgb + texture2D(tDiffuse, vUv + vec2(0., uPx.y)).rgb + texture2D(tDiffuse, vUv - vec2(0., uPx.y)).rgb; c.rgb = clamp(c.rgb + clamp((c.rgb - k * .25) * .42, -.06, .06), 0., 1.); }
+    if (uGun.z > .02) { vec2 a = (uGun.xy - vUv) * .7 / 14.; float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), g = 1.; vec3 h = vec3(0.); vec2 q = vUv + a * n; for (int i = 0; i < 14; i++) { q += a; vec3 s = texture2D(tDiffuse, clamp(q, .002, .998)).rgb; h += s * smoothstep(.62, .98, dot(s, vec3(.3, .59, .11))) * g; g *= .93; } c.rgb += h / 14. * vec3(1., .72, .42) * uGun.z * .55 * (1. - c.rgb * .6); }
+    float k = uHiz * smoothstep(.3, .75, d) * .055; if (k > .0005) { for (int i = 1; i < 7; i++) c += texture2D(tDiffuse, vUv - o * k * float(i) * .34); c /= 7.; }
     float L = dot(c.rgb, vec3(.3, .59, .11)); c.rgb = mix(c.rgb, c.rgb * mix(vec3(.93, .98, 1.1), vec3(1.05, 1., .93), smoothstep(.1, .7, L)), .8); c.rgb *= 1. - .3 * smoothstep(.45, .95, d); c.rgb += (vec3(1., .62, .16) * .55 - c.rgb * .25) * smoothstep(.34, .8, d) * uGuc; gl_FragColor = c; }` };

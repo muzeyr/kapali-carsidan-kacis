@@ -1,0 +1,1 @@
+declare module 'three/addons/libs/meshopt_simplifier.module.js' { export const MeshoptSimplifier: { ready: Promise<void>; simplify: (i: Uint32Array, p: Float32Array, adim: number, hedef: number, hata: number, bayrak?: string[]) => [Uint32Array, number] }; }

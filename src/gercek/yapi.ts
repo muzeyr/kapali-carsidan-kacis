@@ -8,7 +8,7 @@ export type Yer = { m: THREE.Matrix4 };
 export type Liste = Record<string, THREE.Matrix4[]>;
 const SIVA = ['#f2dcae', '#e9e1cf', '#dfb893', '#c9d2c6', '#e6c9b4', '#d8d4cc', '#efd08f', '#c4cfd8', '#e3b9a4', '#f0e9dc', '#b9c4ae'];
 const CERCEVE = ['#eceae4', '#eceae4', '#eceae4', '#4a3222', '#2a2c2e'];
-let tabNo = 0;
+let tabNo = 0; /** Tabela sırasını sabitler: yeniden kurulan dükkân aynı adı taşır. */ export const tabelaSira = (n: number) => { tabNo = n; };
 
 const M4 = (x: number, y: number, z: number, ry = 0, s = 1) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry), new THREE.Vector3(s, s, s));
 

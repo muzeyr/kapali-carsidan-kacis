@@ -39,13 +39,16 @@ export class Kit {
     let g = this.sil.get(kenar); if (!g) this.sil.set(kenar, g = new THREE.CylinderGeometry(1, 1, 1, kenar, 1, true)); const p = new THREE.Vector3(...a), q = new THREE.Vector3(...b), d = q.clone().sub(p), l = d.length();
     this.geo(m, g, new THREE.Matrix4().compose(p.add(q).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(r, l, r)), col);
   }
+  get bos() { return !this.top.size; }
+  /** Dilimlemeden, malzeme malzeme kurar; akışta her adımı ayrı karede çalışır. */
+  *akit(hedef: THREE.Object3D, mal: Record<string, THREE.Material>, golgesiz: string[]) { for (const [ad, t] of this.top) { if (!mal[ad]) throw new Error('malzeme yok: ' + ad); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(t.p), 3)); g.setAttribute('normal', new THREE.BufferAttribute(Int8Array.from(t.n, v => v * 127), 3, true)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(t.u), 2)); g.setAttribute('color', new THREE.BufferAttribute(Uint16Array.from(t.c, v => Math.min(65535, v * 65535)), 3, true)); g.setIndex(new THREE.BufferAttribute(t.p.length > 196605 ? new Uint32Array(t.i) : new Uint16Array(t.i), 1)); const o = new THREE.Mesh(g, mal[ad]); o.name = ad; o.castShadow = !golgesiz.includes(ad); o.receiveShadow = true; o.matrixAutoUpdate = false; hedef.add(o); yield; } this.top.clear(); }
   /** Parçaları 45 metrelik dilimlere böler, ekranda olmayan dilim çizilmez. */
-  kur(hedef: THREE.Object3D, mal: Record<string, THREE.Material>, golgesiz: string[] = [], dilim = 45) {
+  kur(hedef: THREE.Object3D, mal: Record<string, THREE.Material>, golgesiz: string[] = [], dilim = 45, kareli = false) {
     for (const [ad, t] of this.top) {
-      if (!mal[ad]) throw new Error('malzeme yok: ' + ad); const grup = new Map<number, number[]>(); for (let i = 0; i < t.i.length; i += 3) { const d = Math.round((t.p[t.i[i] * 3 + 2] + t.p[t.i[i + 1] * 3 + 2] + t.p[t.i[i + 2] * 3 + 2]) / 3 / dilim); let g = grup.get(d); if (!g) grup.set(d, g = []); g.push(t.i[i], t.i[i + 1], t.i[i + 2]); }
+      if (!mal[ad]) throw new Error('malzeme yok: ' + ad); const grup = new Map<number, number[]>(); for (let i = 0; i < t.i.length; i += 3) { const d = Math.round((t.p[t.i[i] * 3 + 2] + t.p[t.i[i + 1] * 3 + 2] + t.p[t.i[i + 2] * 3 + 2]) / 3 / dilim) + (kareli ? 1e4 * Math.round((t.p[t.i[i] * 3] + t.p[t.i[i + 1] * 3] + t.p[t.i[i + 2] * 3]) / 3 / dilim) : 0); let g = grup.get(d); if (!g) grup.set(d, g = []); g.push(t.i[i], t.i[i + 1], t.i[i + 2]); }
       for (const ix of grup.values()) {
         const es = new Map<number, number>(), yeni = ix.map(i => { let j = es.get(i); if (j === undefined) es.set(i, j = es.size); return j; }), al = (d: number[], n: number) => { const o = new Float32Array(es.size * n); for (const [e, j] of es) for (let q = 0; q < n; q++) o[j * n + q] = d[e * n + q]; return new THREE.BufferAttribute(o, n); };
-        const g = new THREE.BufferGeometry(); g.setAttribute('position', al(t.p, 3)); g.setAttribute('normal', al(t.n, 3)); g.setAttribute('uv', al(t.u, 2)); g.setAttribute('color', al(t.c, 3)); g.setIndex(yeni); const o = new THREE.Mesh(g, mal[ad]); o.name = ad; o.castShadow = !golgesiz.includes(ad); o.receiveShadow = true; o.matrixAutoUpdate = false; hedef.add(o);
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', al(t.p, 3)); g.setAttribute('normal', al(t.n, 3)); g.setAttribute('uv', al(t.u, 2)); g.setAttribute('color', al(t.c, 3)); g.setIndex(yeni); const o = new THREE.Mesh(g, mal[ad]); o.name = ad; o.castShadow = !golgesiz.includes(ad); o.receiveShadow = true; o.matrixAutoUpdate = false; if (kareli) o.userData.uzak = 1; hedef.add(o);
       }
     }
   }
