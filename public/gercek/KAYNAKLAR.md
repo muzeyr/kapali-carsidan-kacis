@@ -31,3 +31,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Bursa merkezi genişlemesi (2 Ocak 2027)
+- ambientCG (CC0): LeafSet029 sarmaşık, LeafSet027 çınar, Foliage001 ve Foliage006 ot. `models/bursa_bitki.py` ile kartlara dizildi.
+- Poly Haven (CC0): asphalt_02, mossy_cobblestone, leafy_grass, rusty_metal_02, tree_bark_03 dokuları; fern_02, old_tyre, rusted_wheel_rim_01 modelleri.
+- OpenStreetMap (ODbL): sokak, bina tabanı, park ve merdivenler. `models/bursa_merkez.py`, `src/gercek/merkez.json`. Haritada olmayan binalar yol kenarına üretildi.
+- Kendi modellerimiz: sedan, hatchback, minibüs, otobüs (`models/bursa_araba.py`, markasız), atlı anıt (`models/bursa_anit.py`, binici gövdesi Rocketbox MIT, yüz benzerliği yok).

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Kit, zar, type V3 } from './kit';
 import { TABELA, tabelaUV } from './malzeme';
+import { CEPHE } from './bitki';
 
 export type Yer = { m: THREE.Matrix4 };
 export type Liste = Record<string, THREE.Matrix4[]>;
@@ -31,7 +32,7 @@ function korkuluk(k: Kit, r: () => number, x0: number, x1: number, y: number, z:
   for (let i = 1; i < 7; i++) for (const q of [x0, x1]) k.boru('demir', [q, y + .05, ic + d * i / 7], [q, y + h, ic + d * i / 7], .009, '#22282b', 4); void r;
 }
 
-function dukkan(k: Kit, r: () => number, x0: number, x1: number, h: number, es: Liste) {
+export function dukkan(k: Kit, r: () => number, x0: number, x1: number, h: number, es: Liste) {
   const w = x1 - x0, ust = h - .95, z = -.28, i = tabNo++ % TABELA.length, kap = r(), cer = r() < .5 ? '#2b2e31' : '#c9ccce';
   k.quad('mermer', [[x0, 0, 0], [x0, 0, z - .2], [x0, h, z - .2], [x0, h, 0]], 1.5, '#9c968a', [.6, .4]); k.quad('mermer', [[x1, 0, z - .2], [x1, 0, 0], [x1, h, 0], [x1, h, z - .2]], 1.5, '#9c968a', [.6, .4]); k.quad('mermer', [[x0, .1, .02], [x1, .1, .02], [x1, .1, z], [x0, .1, z]], 1.5, '#bdb7aa', [.9, .6]); k.duvar('mermer', x0, x1, 0, .1, .02, 1.5, '#a9a397', [.6, .9]);
   // tabela kutusu
@@ -58,6 +59,7 @@ export function bina(k: Kit, es: Liste, kok: THREE.Matrix4, w: number, o: { tip:
   const r = zar(o.tohum * 7919 + 11), D = o.derin ?? 13, cu = o.tip === 'cumba', G = cu ? 3.55 : o.tip === 'eski' ? 3.9 : 4.15, K = cu ? 2.95 : o.tip === 'eski' ? 3.35 : 3.05, H = G + o.kat * K, ren = cu ? ['#7fa3cf', '#e8b548', '#c98ab0', '#d9674a', '#8fb08a', '#f1e9da'][(o.tohum * 5 + Math.floor(o.tohum / 3)) % 6] : o.tip === 'btb' ? ['#d9c9a2', '#b8cdd0', '#c9a58c', '#d9d6cc'][Math.floor(r() * 4)] : o.tip === 'tugla' ? '#e9d8cc' : o.tip === 'ishani' ? '#cfcac0' : SIVA[Math.floor(r() * SIVA.length)];
   const duv = o.tip === 'btb' ? 'btb' : o.tip === 'tugla' ? 'tugla' : o.tip === 'ishani' ? 'beton' : cu ? 'siva' : r() < .45 ? 'eskisiva' : 'siva', uv = duv === 'btb' ? 1.6 : duv === 'tugla' ? 1.1 : duv === 'siva' ? 2 : 3.2, cer = cu ? '#5a3820' : o.tip === 'ishani' ? '#8d9296' : CERCEVE[Math.floor(r() * CERCEVE.length)];
   k.frame.copy(kok); const cik = cu ? .75 : o.tip === 'ishani' ? .35 : o.tip === 'eski' ? .7 : r() < .7 ? .55 + r() * .5 : 0;
+  { const e = kok.elements, f = (y: number, h: number, z: number) => CEPHE.push({ x: e[12] + e[8] * z, z: e[14] + e[10] * z, tx: e[0], tz: e[2], nx: e[8], nz: e[10], L: w, y, H: h }); f(0, G, 0); f(G, H - G, cik); if (o.dukkan === false) CEPHE.pop(), CEPHE.pop(), f(0, H, cik); }
   // zemin kat
   const giris = o.dukkan !== false && w > 7 ? 1.5 : 0, n = Math.max(1, Math.round((w - giris) / 4.6)), dw = (w - giris) / n, gx = giris ? Math.floor(r() * (n + 1)) * dw : -9;
   for (let i = 0, x = 0; i < n + (giris ? 1 : 0); i++) {
@@ -109,7 +111,7 @@ export function cami(k: Kit, kok: THREE.Matrix4, w: number, d: number, h = 6.2) 
     k.kutu('tas', L / 2, h + .12, .05, L + .3, .26, .4, '#f2ead9', 3);
   };
   const R = (ry: number, x: number, z: number) => new THREE.Matrix4().makeRotationY(ry).setPosition(x, 0, z);
-  yuz(R(0, 0, 0), w); yuz(R(Math.PI / 2, w, 0), d); yuz(R(Math.PI, w, -d), w); yuz(R(-Math.PI / 2, 0, -d), d); k.frame.copy(kok);
+  for (const [m, l] of [[R(0, 0, 0), w], [R(Math.PI / 2, w, 0), d], [R(Math.PI, w, -d), w], [R(-Math.PI / 2, 0, -d), d]] as const) { const e = new THREE.Matrix4().multiplyMatrices(kok, m).elements; CEPHE.push({ x: e[12], z: e[14], tx: e[0], tz: e[2], nx: e[8], nz: e[10], L: l, y: 0, H: h, az: true }); } yuz(R(0, 0, 0), w); yuz(R(Math.PI / 2, w, 0), d); yuz(R(Math.PI, w, -d), w); yuz(R(-Math.PI / 2, 0, -d), d); k.frame.copy(kok);
   const s = Math.min(w, d), ku = (x: number, z: number, q: number) => { k.geo('tas', new THREE.CylinderGeometry(q * 1.02, q * 1.02, 1.3, 8), new THREE.Matrix4().makeRotationY(Math.PI / 8).setPosition(x, h + .8, z), '#f0e6d2', [5, .6]); k.geo('kursun', new THREE.SphereGeometry(q, 32, 14, 0, 7, 0, Math.PI / 2), M4(x, h + 1.45, z), '#565e63'); k.geo('demir', new THREE.SphereGeometry(.14, 8, 6), M4(x, h + 1.5 + q, z), '#c9a04a'); k.boru('demir', [x, h + 1.4 + q, z], [x, h + 2.3 + q, z], .03, '#c9a04a'); };
   k.quad('kursun', [[0, h + .25, 0], [w, h + .25, 0], [w, h + .25, -d], [0, h + .25, -d]], 3, '#565e63'); if (d > w * 1.3) { ku(w / 2, -s / 2 - .2, s * .43); ku(w / 2, -d + (d - s) / 2 + .2, (d - s) * .46); } else ku(w / 2, -d / 2, s * .44);
   const mx = w - 1, mz = -1.1, hm = 19; k.kutu('tas', mx, 4, mz, 1.5, 8, 1.5, '#f0e6d2', 3); k.geo('tas', new THREE.CylinderGeometry(.6, .68, hm - 8, 16), M4(mx, 8 + (hm - 8) / 2, mz), '#f0e6d2', [1.4, 3.6]); for (const y of [8.1, 10.4, 12.7, 15, 18.9]) k.geo('tas', new THREE.CylinderGeometry(y > 16 ? .7 : .72, y > 16 ? .7 : .72, .16, 16), M4(mx, y, mz), '#f6efe0'); for (const [y, q, e] of [[13.6, 1.15, .22], [13.3, .98, .3], [13, .86, .3]] as const) k.geo('tas', new THREE.CylinderGeometry(q, q * .9, e, 16), M4(mx, y, mz), '#f2ead9'); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, b = a + Math.PI / 8; k.quad('tas', [[mx + Math.sin(a) * 1.1, 13.7, mz + Math.cos(a) * 1.1], [mx + Math.sin(b) * 1.1, 13.7, mz + Math.cos(b) * 1.1], [mx + Math.sin(b) * 1.1, 14.6, mz + Math.cos(b) * 1.1], [mx + Math.sin(a) * 1.1, 14.6, mz + Math.cos(a) * 1.1]], 3, '#f2ead9'); }

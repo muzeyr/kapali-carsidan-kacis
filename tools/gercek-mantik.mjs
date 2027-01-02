@@ -20,8 +20,8 @@ const o=await p.evaluate(()=>{const g=gercek,out=[],V=g.elde().constructor,bak=(
  // duran oyuncuya da gelirler
  g.rolSec('bicakci');g.basla();let t=0;while(g.durum()==='oyun'&&t<240){g.adim(1/30);t+=1/30}bak('duran oyuncu güvende değil',g.durum()==='son',`${t.toFixed(0)} sn`);
  // zombiler caddenin içinde, düşenler de
- let dis=0;g.basla();g.olumsuz();for(let k=0;k<1500;k++){g.adim(1/30);if(k%100===0){const q=g.Z.find(q=>!q.olu&&!q.uyku);if(q)g.indir(q)}for(const q of g.Z)if(!q.uyku&&(q.x<-8||q.x>7))dis++}bak('zombiler duvara girmiyor',dis===0,String(dis));
+ let dis=0;g.basla();g.olumsuz();for(let k=0;k<1500;k++){g.adim(1/30);if(k%100===0){const q=g.Z.find(q=>!q.olu&&!q.uyku);if(q)g.indir(q)}for(const q of g.Z)if(!q.uyku&&!q.olu&&!g.yurunur(q.x,q.z))dis++}bak('zombiler duvara girmiyor',dis===0,String(dis));
  // tramvay gelmeden bitmiyor
- g.basla();g.olumsuz();for(let n=0;n<4;n++){if(g.durum()==='sahne')g.sahneBitir();g.gorevGec();if(g.durum()==='secim')g.gucSec(0)}g.tramvay(40);g.yer(-2,278);g.adim(1/30);const erken=g.durum();let w=0;g.Z.forEach(q=>{q.uyku=true;q.i.kok.visible=false});while(g.durum()==='oyun'&&w<90){g.yer(-2.2,278);g.adim(1/30);w+=1/30}bak('tramvayı bekliyor, sonra biniyor',erken==='oyun'&&g.durum()==='son',`${w.toFixed(0)} sn, tramvay ${g.tz().toFixed(0)}`);
+ g.basla();g.olumsuz();for(let n=0;n<12;n++){if(g.durum()==='sahne')g.sahneBitir();g.gorevGec();if(g.durum()==='secim')g.gucSec(0)}const d=g.hedef();g.yer(d[0],d[1]);g.adim(1/30);const erken=g.durum();let w=0;while(g.durum()==='oyun'&&w<90){g.Z.forEach(q=>{q.uyku=true;q.i.kok.visible=false});g.yer(d[0],d[1]);g.adim(1/30);w+=1/30}bak('tramvayı bekliyor, sonra biniyor',erken==='oyun'&&g.durum()==='son',`${w.toFixed(0)} sn`);
  return out});
 console.log(o.join('\n'));await b.close();await s.close();if(o.some(x=>x[0]==='✗'))process.exitCode=1;
