@@ -1,0 +1,12 @@
+# Gazete büfesi: sekizgen, geniş saçaklı, tezgâhlı
+_a = polygon(8,1.2,1.0) | move(0,0,.55) | rot(0,0,22.5)
+taban = _a | add(polygon(8,1.28,.12)|move(0,0,.06)|rot(0,0,22.5)) | mat("painted_metal",color="#8c1f1a",roughness=.55)
+_p = [(1.12*cos(pi/4*i+pi/8),1.12*sin(pi/4*i+pi/8)) for i in range(8)]
+dikme = join([box(.07,.07,1.3,z0=1.0,at=(p[0],p[1],0)) for p in _p]) | mat("painted_metal",color="#d4ccb9",roughness=.55)
+ic = polygon(8,1.02,1.28) | move(0,0,1.66) | rot(0,0,22.5) | mat("dark",color="#15130f",roughness=.9)
+tezgah = box(1.25,.45,.05,z0=1.04,at=(0,-1.2,0)) | bevel(all,.01) | mat("wood",color="#8a6a45")
+cati = revolve([(0,2.3),(1.62,2.3),(1.66,2.36),(1.6,2.42),(1.1,2.62),(.6,3.0),(.2,3.16),(0,3.2)],segs=8) | rot(0,0,22.5) | mat("painted_metal",color="#3d4a45",roughness=.6)
+alem = sphere(.1,at=(0,0,3.24)) | add(cyl(.018,.3,z0=3.25)) | mat("brass",color="#a98238",metallic=.7)
+_g = box(.3,.012,.4) 
+gazete = join(inst(_g,join=true,name="g",at=[(-.36+.36*i,-1.13,1.95) for i in range(3)],rot=[(-4,rand(i)*8,rand(i+4)*9) for i in range(3)])) | mat("paper",color="#c8c0a8",roughness=.95)
+camera((4,-5.4,2.6),(0,0,1.5),fov=38)

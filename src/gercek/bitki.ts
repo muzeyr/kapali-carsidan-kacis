@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { doku } from './yukle';
+import { bobYukle } from './bob';
 import { zar } from './kit';
 import { HT, binada, disi, duvar, KULE, MERKEZ, nokta, NS, NX, oyna, Q, S0, X0, yukseklik, yurunur, zeminTuru } from './alan';
 
@@ -64,11 +65,13 @@ const sarkanGeo = () => { const g = bos(); for (let i = 0; i < 2; i++) { const a
 
 export async function bitkiHazirla(lm: THREE.LoadingManager, M: Record<string, THREE.Material>, an: number) {
   const L = new THREE.TextureLoader(lm), al = async (y: string, renk: boolean, tek = true) => { const t = await doku(L, `./gercek/doku/${y}.webp`); if (renk) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = an; if (tek) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }, cift = async (y: string, tek = true) => Promise.all([al(y + '_renk', true, tek), al(y + '_normal', false, tek)]);
-  const [dv, kr, sk, cn, ot, kb, eg] = await Promise.all([cift('sarmasik_duvar'), cift('sarmasik_kart', false), cift('sarkan', false), cift('cinar', false), cift('ot', false), cift('tree_bark_03'), new GLTFLoader(lm).loadAsync('./gercek/esya/egrelti.glb')]); YAP = { map: dv[0], nor: dv[1] };
+  const [dv, kr, sk, cn, ot, kb, eg, ig, cg, bp] = await Promise.all([cift('sarmasik_duvar'), cift('sarmasik_kart', false), cift('sarkan', false), cift('cinar', false), cift('ot', false), cift('tree_bark_03'), new GLTFLoader(lm).loadAsync('./gercek/esya/egrelti.glb'), al('igne_renk', true, false), new GLTFLoader(lm).loadAsync('./gercek/esya/igne.glb'), bobYukle(lm)]); YAP = { map: dv[0], nor: dv[1] };
   M.ivykart = yaprakMat(kr[0], kr[1], .02); M.sarkan = yaprakMat(sk[0], sk[1], .07); M.cinar = yaprakMat(cn[0], cn[1], .12); M.otu = yaprakMat(ot[0], ot[1], .16, true); M.kabuk = new THREE.MeshStandardMaterial({ map: kb[0], normalMap: kb[1], roughness: .9 });
+  { const d = new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); d.needsUpdate = true; M.igne = yaprakMat(ig, d, .05); cg.scene.traverse(o => { if (o instanceof THREE.Mesh) CAM.y = o.geometry; }); const g = CAM.g = bp.get('camgovde')!, p = g.attributes.position, u = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { u[i * 2] = (p.getX(i) + p.getZ(i)) * 2; u[i * 2 + 1] = p.getY(i) / 2; } g.setAttribute('uv', new THREE.BufferAttribute(u, 2)); for (const a of ['color', 'mr']) g.deleteAttribute(a); }
   const e: THREE.BufferGeometry[] = []; let em: THREE.MeshStandardMaterial | null = null; eg.scene.updateMatrixWorld(true); eg.scene.traverse(o => { if (o instanceof THREE.Mesh) { const g = (o.geometry as THREE.BufferGeometry).clone().applyMatrix4(new THREE.Matrix4().makeScale(o.matrixWorld.elements[0], o.matrixWorld.elements[5], o.matrixWorld.elements[10])); g.computeBoundingBox(); e.push(g); em = o.material as THREE.MeshStandardMaterial; } }); M.egrelti = Object.assign(em!, { alphaTest: .4, transparent: false, side: THREE.DoubleSide, depthWrite: true }); return e;
 }
 
+/** Uludağ göknarı: Bob'un ağacı, iğneleri kart. */ const CAM = {} as { g: THREE.BufferGeometry; y: THREE.BufferGeometry };
 type Parca = { g: THREE.BufferGeometry; m: THREE.Material; golge: boolean; uzak: number; yansi: boolean };
 /** Bitkileri 64 metrelik karelere böler; uzak kare çizilmez. */
 export class Bitkiler {
@@ -76,11 +79,12 @@ export class Bitkiler {
   constructor(private M: Record<string, THREE.Material>, egrelti: THREE.BufferGeometry[], private az: boolean) {
     const ek = (ad: string, g: THREE.BufferGeometry, m: string, golge: boolean, uzak: number, yansi = false) => { this.T[ad] = { g, m: M[m], golge, uzak: az ? uzak * .6 : uzak, yansi }; };
     for (let i = 0; i < 3; i++) { const [a, b] = cinar(i, 11 + i * 2, az ? 9 : 15); ek('agac' + i, a, 'kabuk', true, 230, true); ek('agac' + i + 'y', b, 'cinar', true, 230, true); } { const [a, b] = cinar(9, 4.6, 8); ek('fidan', a, 'kabuk', true, 90); ek('fidany', b, 'cinar', true, 90); }
+    ek('agac3', CAM.g, 'kabuk', true, 230, true); ek('agac3y', CAM.y, 'igne', true, 230, true);
     ek('cali0', cali(1), 'ivykart', true, 130, true); ek('cali1', cali(2), 'ivykart', true, 130, true); ek('ot', otGeo(), 'otu', false, 62); ek('sarkan', sarkanGeo(), 'sarkan', true, 120, true); const kg = bos(); kart(kg, V(0, 0, 0), V(.5, 0, 0), V(0, .5, 0), V(0, 0, 1), [0, 0, 1, 1]); for (let i = 0; i < 4; i++) { const g = bos(); kart(g, V(0, 0, .0), V(.5, 0, 0), V(0, .5, 0), V(0, .25, .97), dort(i)); ek('kart' + i, geo(g), 'ivykart', true, 85); } egrelti.slice(0, 3).forEach((g, i) => ek('egrelti' + i, g, 'egrelti', false, 60));
   }
   koy(ad: string, m: THREE.Matrix4, c?: THREE.Color) { const a = `${ad}|${Math.floor(m.elements[12] / 64)}|${Math.floor(m.elements[14] / 64)}`; let k = this.k.get(a); if (!k) this.k.set(a, k = { M: [], c: [] }); k.M.push(m); k.c.push(c ?? BEYAZ); }
   /** Ağaç dikilmeyecek yerler [x, s, yarıçap]. */ bosalt: [number, number, number][] = [[-296, -6, 8], [-1052, -640, 8], [-990, -872, 32], [-1104, -399, 10]];
-  agac(i: number, x: number, z: number, b: number, a: number, c: THREE.Color) { if (Math.hypot(x - 325, z + 394) < 17 || Math.hypot(x - KULE[0], z + KULE[1]) < 13 || Math.hypot(x - 312, z + 380) < 9 || x < -236 && rayda(x, -z) || this.bosalt.some(b => Math.hypot(b[0] - x, b[1] + z) < b[2])) return; const m = yerM(x, yukseklik(x, z), z, a, b); this.koy('agac' + i, m); this.koy('agac' + i + 'y', m, c); if (yurunur(x, z)) this.govde.push({ x, z, r: .34 * b }); }
+  agac(i: number, x: number, z: number, b: number, a: number, c: THREE.Color) { if (Math.hypot(x - 325, z + 394) < 17 || Math.hypot(x - KULE[0], z + KULE[1]) < 13 || Math.hypot(x - 312, z + 380) < 9 || x < -236 && rayda(x, -z) || this.bosalt.some(b => Math.hypot(b[0] - x, b[1] + z) < b[2])) return; const Y = yukseklik(x, z), se = Math.abs(Math.sin(x * 12.9 + z * 78.2) * 43758.5) % 1; if (se < (Y > 3 ? .5 : .13)) { i = 3; c = new THREE.Color().setHSL(.31, .45, .1 + (se * 7 % 1) * .07); } const m = yerM(x, Y, z, a, b); this.koy('agac' + i, m); this.koy('agac' + i + 'y', m, c); if (yurunur(x, z)) this.govde.push({ x, z, r: .34 * b }); }
   kur(scene: THREE.Scene) { for (const [a, k] of this.k) scene.add(this.kurTek(a.slice(0, a.indexOf('|')), k).o); this.k.clear(); }
   /** Bir kareye ait bitkiler: önce toplanır, sonra kareyle birlikte kurulur ve silinir. */
   *kareKur(g: THREE.Object3D) { const T = new Map<string, { M: THREE.Matrix4[]; c: THREE.Color[] }>(); for (const [a, k] of this.k) { const ad = a.slice(0, a.indexOf('|')), t = T.get(ad); if (t) { for (const m of k.M) t.M.push(m); for (const c of k.c) t.c.push(c); } else T.set(ad, k); } this.k.clear(); yield; for (const [ad, k] of T) { const q = this.kurTek(ad, k); g.add(q.o); q.g = g; yield; } }

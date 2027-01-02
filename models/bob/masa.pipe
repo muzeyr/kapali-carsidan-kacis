@@ -1,0 +1,9 @@
+# Dağılmış çay bahçesi: devrilmiş masa, iskemleler; fizikle yere oturur
+_tab = cyl(.36,.03,z0=.7,segs=28) | add(cyl(.03,.7,z0=.02,segs=12)) | add(cyl(.2,.03,z0=0,segs=20))
+_isk = box(.36,.36,.03,z0=.42) | add(box(.035,.035,.43,z0=0),at=[(x,y,0) for x in (-.155,.155) for y in (-.155,.155)]) | add(box(.03,.3,.025,z0=.18,at=[(-.155,0,0),(.155,0,0)])) | add(box(.3,.03,.025,z0=.12,at=[(0,-.155,0),(0,.155,0)]))
+masa = _tab | rot(62,0,30) | move(0,.2,.45) | mat("painted_metal",color="#9a8f7c",roughness=.5)
+isk1 = _isk | rot(80,10,40) | move(-.95,-.2,.5) | mat("wood",color="#8a5a34")
+isk2 = _isk | move(.95,.1,.02) | mat("wood",color="#94643c")
+isk3 = _isk | rot(20,95,10) | move(.35,-.85,.5) | mat("wood",color="#7c4f2c")
+drop([masa,isk1,isk2,isk3],friction=.7)
+camera((2.6,-3,1.8),(0,-.2,.3),fov=38)

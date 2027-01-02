@@ -1,0 +1,8 @@
+# Dökme demir ayaklı park bankı
+def ayak(x) = tube(spline([(x,-.3,0),(x,-.22,.2),(x,-.27,.42),(x,.16,.42),(x,.3,.9)],6),r=.022) | add(tube(spline([(x,.34,0),(x,.2,.18),(x,.14,.42)],6),r=.022)) | add(tube(spline([(x,-.26,.42),(x,-.3,.62),(x,-.1,.66),(x,.2,.62)],6),r=.018))
+demir = ayak(-.78) | add(ayak(.78)) | mat("steel",color="#23302a",roughness=.6)
+_l = box(1.8,.085,.032) | bevel(all,.008)
+def y(i) = -.23+i*.1
+oturma = join(inst(_l,join=true,name="l",at=[(0,y(i),.455) for i in range(4)])) | mat("wood",color="#7a5636")
+arka = join(inst(_l,join=true,name="m",at=[(0,.185+i*.045,.56+i*.14) for i in range(3)],rot=(72,0,0))) | mat("wood",color="#6b4a2e")
+camera((1.9,-2.4,1.4),(0,0,.4),fov=36)
