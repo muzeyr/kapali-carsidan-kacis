@@ -1,0 +1,11 @@
+# Eğilmiş trafik ışığı
+_d = cyl(.06,3.6,z0=0,segs=14) | add(cyl(.14,.12,z0=0,segs=14)) | deform(bend,axis=z,angle=16)
+_kutu = box(.3,.2,.92) | bevel(all,.03,segs=2)
+_sip = [pipe(.115,.1,.14,axis=y,at=(0,-.16,z)) for z in (-.28,0,.28)]
+direk = _d | add(tube([(.26,0,3.5),(.36,0,3.3),(.42,0,3.3)],r=.04)) | add(box(.2,.05,.05,at=(.33,0,3.52))) | mat("steel",color="#6f6a5e",roughness=.6)
+def yer(a) = a | rot(0,14,0) | move(.52,0,3.45)
+kutu = _kutu | add(_sip[0]) | add(_sip[1]) | add(_sip[2]) | mat("plastic",color="#1d1f1e") | yer()
+kir = cyl(.1,.03,axis=y,at=(0,-.1,.28)) | mat("lens",color="#5e1310",roughness=.3) | yer()
+sar = cyl(.1,.03,axis=y,at=(0,-.1,0)) | mat("lens",color="#70540f",roughness=.3) | yer()
+yes = cyl(.1,.03,axis=y,at=(0,-.1,-.28)) | mat("lens",color="#0f4a2c",roughness=.3) | yer()
+camera((3,-6,2.4),(.2,0,2),fov=40)

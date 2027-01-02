@@ -1,0 +1,14 @@
+# Mahalle çeşmesi: sivri kemerli mermer ayna taşı, yalak, saçak
+_ust = [(-.62,.35),(.62,.35),(.62,1.5),(.5,1.82),(.28,2.02),(0,2.2),(-.28,2.02),(-.5,1.82),(-.62,1.5)]
+_govde = box(2.1,.62,2.75,z0=0) | cut(extrude2d(_ust,.5) | rot(90,0,0) | move(0,.02,0))
+tas = _govde | mat("limestone",color="#c9bb9c")
+_sac = box(2.4,.95,.12,z0=2.75) | bevel(all,.02) | add(box(2.24,.78,.1,z0=2.65))
+sacak = _sac | add(extrude2d([(-.48,0),(.48,0),(0,.42)],2.4) | rot(90,0,90) | move(-1.2,0,2.87)) | mat("lead",color="#6d7479",roughness=.6)
+_ay = box(1.1,.05,1.15,z0=.6,at=(0,-.0,0)) | bevel(all,.01) | add(box(.8,.03,.75,z0=.8,at=(0,-.03,0))) | add(torus(.16,.022,at=(0,-.05,1.38),rot=(90,0,0))) | add(cyl(.05,.05,axis=y,at=(0,-.05,1.38)))
+ayna = _ay | mat("marble",color="#ddd6c6")
+yalak = box(1.5,.62,.48,z0=0,at=(0,-.5,0)) | bevel(vertical,.06,segs=3) | cut(box(1.26,.4,.4,z0=.14,at=(0,-.5,0))) | mat("marble",color="#cfc7b6")
+su = box(1.26,.4,.02,z0=.33,at=(0,-.5,0)) | mat("water_dark",color="#2c3a33",roughness=.12)
+musluk = tube([(0,-.03,.98),(0,-.16,.98),(0,-.19,.92)],r=.022) | add(box(.1,.02,.02,at=(0,-.12,1.03))) | mat("brass",color="#8a6a35",metallic=.8,roughness=.4)
+_sut = [(0,0),(.1,0),(.1,.06),(.075,.1),(.07,2.35),(.1,2.45),(.11,2.55),(0,2.55)]
+sutun = revolve(_sut,segs=16) | move(-.9,-.34,.05) | add(revolve(_sut,segs=16)|move(.9,-.34,.05)) | mat("marble",color="#d8d0bf")
+camera((3.2,-4.6,2.4),(0,0,1.4),fov=38)

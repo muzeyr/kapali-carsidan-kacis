@@ -84,6 +84,8 @@ Sokak planı © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/cop
 | `src/gercek/ik.ts` | Ters kinematik: ayak yokuşa ve pedala basar |
 | `src/gercek/kalabalik.ts` | Tek çizimde yüzden fazla zombilik sürü |
 | `src/gercek/guvercin.ts`, `parcacik.ts`, `muzik.ts`, `sis.ts` | Güvercinler, yağmur ve toz, uyarlanan müzik, güneşe göre sis |
+| `src/gercek/bob.ts`, `models/bob/*.pipe` | Sokak eşyası, yıkılan barikat duvarı; modelleri Bob üretir |
+| `src/gercek/oda.ts` | Pencerelerin arkasındaki odalar |
 | `src/gercek/main.ts` | Işık, kamera, girdi, kurallar |
 | `models/gercek_*.py`, `gercek_kucult.sh` | 3D içerikleri indiren ve hazırlayan betikler |
 
@@ -124,6 +126,7 @@ Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dal�
 | Ne | Sürüm | Ne için | Lisans |
 |---|---|---|---|
 | [Blender (bpy)](https://www.blender.org) | 5.3.1 | İnsanların dönüştürülmesi, dükkân içi çekimleri | GPL |
+| [Bob](https://github.com/Bndrwe/bob) | 2.0 | Sokak eşyası, göknar, yıkılan duvarın fiziği. `BOB=/yol/bob python3 models/bob/paketle.py` | MIT |
 | [glTF-Transform](https://gltf-transform.dev) | 4.5.1 | Modelleri küçültme | MIT |
 | [scikit-image](https://scikit-image.org) |  | Araç modellerinde marching cubes | BSD |
 | [Python: Pillow, NumPy](https://python-pillow.org) |  | Zombi makyajı ve doku işleme | açık kaynak |

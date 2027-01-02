@@ -1,0 +1,10 @@
+# Kum torbası siperi: torbalar iki sıra şaşırtmalı
+def t(i,k) = rand(i*5+k,seed=9)-.5
+_s = box(.56,.35,.185) | bevel(all,.085,segs=3) | smooth(60)
+_d1 = inst(_s,join=true,name="a",at=[(.5*(i-2),.05*(i-2)**2*.9+t(i,1)*.05,.1) for i in range(5)],rot=[(t(i,2)*8,t(i,3)*8,(i-2)*11+t(i,4)*9) for i in range(5)])
+_d2 = inst(_s,join=true,name="b",at=[(.5*(i-1.5),.05*(i-1.5)**2*.9+t(i,5)*.06,.245) for i in range(4)],rot=[(t(i,6)*9,t(i,7)*9,(i-1.5)*11+t(i,8)*12) for i in range(4)])
+_d3 = inst(_s,join=true,name="c",at=[(.5*(i-2),.05*(i-2)**2*.9+t(i,9)*.05,.39) for i in range(4)],rot=[(t(i,11)*9,t(i,12)*9,(i-2)*11+t(i,13)*12) for i in range(4)])
+_d4 = inst(_s,join=true,name="d",at=[(-.62,.1,.53),(-.1,.03,.53)],rot=[(3,5,-22),(-4,2,10)])
+torba = join(_d1+_d2) | mat("fabric",color="#a08a62")
+torba2 = join(_d3+_d4) | mat("fabric",color="#8e7a56")
+camera((2,-3,1.6),(0,0,.3),fov=36)

@@ -42,3 +42,6 @@ SOFTWARE.
 - OpenStreetMap (ODbL): Altıparmak, Çarşamba, Kent Meydanı, Fomara, Doğanbey, Şehreküstü sokakları, bina tabanları ve T1 hattı.
 - Kendi modellerimiz: motosiklet, bisiklet, elektrikli skuter (`models/binek.py`, markasız). Yapı cepheleri gerçek cephelerin kopyası değildir, logo yoktur.
 - three.quarks (MIT): toz, kıvılcım, polen. Tone.js (MIT): müzik; beste ve sesler bize ait. meshoptimizer (MIT): model sadeleştirme.
+
+## Sokak eşyası
+- Kendi modellerimiz, Bob 2.0 (MIT, github.com/Bndrwe/bob) ile üretildi: simit arabası, mahalle çeşmesi, büfe, fener, trafik ışığı, bank, bariyer, kum torbası, varil, çöp konteyneri, moloz, brandalı tezgâh, devrik masa, göknar. Betikler `models/bob/`. Moloz, masa, branda ve yıkılan duvar Bob'un fiziğinden çıktı.

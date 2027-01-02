@@ -1,0 +1,7 @@
+# Üstüne branda serilmiş tezgâh: kumaş Bob'da serbest düşüp örter.
+_ayak = box(.06,.06,.8,z0=0)
+tezgah = box(1.9,.9,.05,z0=.8) | add(_ayak,at=[(x,y,0) for x in (-.88,.88) for y in (-.4,.4)]) | mat("wood",color="#6d5138")
+kasa = box(.5,.38,.3,z0=.85,at=[(-.55,.1,0),(.42,-.12,0)]) | bevel(all,.01) | mat("wood",color="#8a6a45")
+yuvar = sphere(.2,at=(0,.12,1.05)) | mat("leaf",color="#54602f")
+branda = plane(2.7,1.9,t=0,z0=1.5) | cloth(stiffness=.25,every=.07) | mat("fabric",color="#8a2b25")
+camera((2.6,-3,2),(0,0,.6),fov=38)

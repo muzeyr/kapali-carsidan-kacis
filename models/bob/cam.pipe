@@ -1,0 +1,3 @@
+# Uludağ göknarı: gövde ve iğne kartları.
+govde = tree("spruce",10,seed=8,leaves=1100,size=1.05,trunk=.22,hue=.35)
+camera((0,-17,6),(0,0,5),fov=42)

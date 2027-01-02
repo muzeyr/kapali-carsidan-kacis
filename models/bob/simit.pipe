@@ -1,0 +1,18 @@
+# Simit arabası: camlı dolap, kırmızı gövde, iki büyük teker
+_gov = box(1.35,.7,.42,z0=.55) | bevel(all,.02,segs=2)
+govde = _gov | mat("painted_metal",color="#a32019",roughness=.5)
+serit = box(1.37,.72,.05,z0=[0][0]+.62) | add(box(1.37,.72,.03,z0=.9)) | mat("brass",color="#b58a3c",roughness=.45)
+_d = [(x,y) for x in (-.64,.64) for y in (-.31,.31)]
+cerceve = join([box(.035,.035,.62,z0=.96,at=(p[0],p[1],0)) for p in _d] + [box(1.32,.035,.035,z0=1.25,at=(0,s*.31,0)) for s in (-1,1)]) | mat("wood",color="#6a4426")
+cati = box(1.55,.9,.03,z0=1.57) | add(extrude2d([(-.45,0),(.45,0),(.3,.12),(-.3,.12)],1.5) | rot(90,0,90) | move(-.75,0,1.6)) | bevel(all,.008) | mat("painted_metal",color="#c9c2b0",roughness=.6)
+raf = box(1.26,.6,.02,z0=1.25) | mat("wood",color="#8a623c")
+_s = torus(.072,.02,segs=12,rings=6)
+simit = join(inst(_s,join=true,name="s",at=[(-.5+.17*(i%7),-.2+.19*(i//7%3),.99+.0*i) for i in range(21)] + [(-.5+.17*i,-.1,1.29) for i in range(5)],rot=[(rand(i)*16,rand(i+9)*16,0) for i in range(26)])) | mat("bread",color="#9a5a22")
+def teker(x) = torus(.33,.024,axis=x) | add(cyl(.05,.08,axis=x)) | add(cyl(.011,.64,axis=z),at=[(0,0,0)]) | add(cyl(.011,.64,axis=y)) | add(cyl(.011,.64)|rot(45,0,0)) | add(cyl(.011,.64)|rot(-45,0,0)) | move(x,0,.355)
+tekerler = (torus(.33,.024,segs=28)|rot(0,90,0)|add(cyl(.05,.09,axis=x))|add(box(.02,.02,.64))|add(box(.02,.64,.02))|add(box(.02,.02,.64)|rot(45,0,0))|add(box(.02,.02,.64)|rot(-45,0,0))) 
+t1 = tekerler | move(-.74,.05,.355) | mat("wood",color="#3c2a1e")
+t2 = tekerler | move(.74,.05,.355) | mat("wood",color="#3c2a1e")
+del("tekerler")
+ayak = box(.05,.05,.55,z0=0,at=[(-.5,-.3,0),(.5,-.3,0)]) | mat("wood",color="#5a3d26")
+kol = tube([(-.45,.3,.85),(-.45,.85,.95)],r=.02) | add(tube([(.45,.3,.85),(.45,.85,.95)],r=.02)) | add(tube([(-.5,.85,.95),(.5,.85,.95)],r=.022)) | mat("wood",color="#6a4426")
+camera((2.4,-3.2,1.9),(0,0,.8),fov=36)

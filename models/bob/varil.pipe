@@ -1,0 +1,7 @@
+# Pas tutmuş variller: ikisi ayakta, biri devrilmiş
+_v = revolve([(0,0),(.285,0),(.295,.012),(.285,.03),(.285,.28),(.3,.295),(.285,.31),(.285,.57),(.3,.585),(.285,.6),(.285,.85),(.295,.868),(.285,.88),(.27,.86),(0,.86)],segs=28)
+mavi = _v | mat("painted_metal",color="#2f5870",roughness=.55)
+turuncu = _v | move(.66,.12,0) | mat("painted_metal",color="#a5501f",roughness=.55)
+yesil = _v | rot(90,0,0) | move(.25,-.35,.3) | rot(0,0,-18) | mat("painted_metal",color="#566043",roughness=.6)
+kapak = cyl(.035,.02,segs=12,at=[(.15,0,.87),(.81,.12,.87)]) | mat("steel",color="#6b5c4c")
+camera((2.4,-3,1.8),(.3,-.3,.4),fov=36)

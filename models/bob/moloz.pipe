@@ -1,0 +1,10 @@
+# Yıkılmış duvar: tuğlalar ve beton parçaları Bob'un fiziğiyle düşüp yığılır.
+n = 54
+_t = box(0.22,0.105,0.07) | bevel(all,0.007) | mat("brick",color="#9a5038")
+def q(i,k) = rand(i*7+k,seed=5)
+inst(_t, name="tugla", at=[((q(i,1)-.5)*1.0, (q(i,2)-.5)*.7, 0.1+i*.06) for i in range(n)], rot=[(q(i,3)*180,q(i,4)*90,q(i,5)*180) for i in range(n)]) 
+_b = box(0.62,0.42,0.14) | cut(box(.5,.5,.5,at=(.42,.3,0),rot=(0,0,32))) | bevel(all,0.012) | mat("concrete",color="#a39c8f")
+inst(_b, name="beton", at=[(-.55,.1,1.1),(.5,-.2,1.9),(.1,.35,2.8),(-.2,-.45,3.4)], rot=[(20,30,10),(70,10,60),(15,60,120),(40,20,200)])
+drop("tugla",density=1800)
+drop("beton",density=2300)
+camera((2.4,-2.6,1.6),(0,0,.2),fov=38)

@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { zar } from './kit';
 import { doku as doku2 } from './yukle';
 import { bitkiHazirla, sarmasik } from './bitki';
+import { bobMalzeme } from './bob';
+import { odaCizimi } from './oda';
 
 const KOK = './gercek/';
 export const TABELA = ['Koza Tuhafiye', 'Yeşil Havlu', 'Tophane Saatçisi', 'Son Durak Çay Ocağı', 'Kestane Şekeri Sarayı', 'Setbaşı Kitabevi', 'Emir Halı', 'Pideci Hayri Usta', 'Muradiye Müzik', 'Bakırcı Dede', 'Nazlı Gelinlik', 'Ördekli Kundura', 'Heykel Optik', 'İpek Yolu Kumaş', 'Cumalı Ev Yemekleri', 'Kardeşler Baharat', 'Gölge Kıraathanesi', 'Ayna Kuaför', 'İnegöl Mobilya', 'Karagöz Kukla', 'Cumalıkızık Köy Pazarı', 'Yıldırım Spor', 'Bıçakçı Remzi', 'Lale Çeyiz', 'Dönerci Kadir', 'Kuyumcu Altınel', 'Süt Helvacısı', 'Koza Han İpekçisi', 'Tahinli Pide Fırını', 'Terzi Nuri', 'Uludağ Kayak Evi', 'Ulu Çınar Otel'];
@@ -107,7 +109,7 @@ export async function malzemeler(r: THREE.WebGLRenderer, yon: THREE.LoadingManag
   const egrelti = await bitkiHazirla(yon, M, an), C = M.cinar as THREE.MeshStandardMaterial; Object.assign(M.yaprak, { map: C.map, normalMap: C.normalMap });
   M.bordur = (M.mermer as THREE.MeshStandardMaterial).clone();
   for (const q of ['tas', 'tugla', 'mermer', 'kursun', 'siva'] as const) { const k = (M[q] as THREE.MeshStandardMaterial).clone(); M['s_' + q] = sarmasik(k, .075); }
-  for (const q of ['siva', 'eskisiva', 'btb', 'tugla', 'tas', 'mermer', 'beton', 'kepenk', 'paslikepenk', 'kiremit', 'ahsap', 'kursun', 'tabela']) sarmasik(M[q] as THREE.MeshStandardMaterial, q === 'tabela' ? .07 : q === 'mermer' ? .04 : 0); sarmasik(M.cam as THREE.MeshStandardMaterial, .05);
+  for (const q of ['siva', 'eskisiva', 'btb', 'tugla', 'tas', 'mermer', 'beton', 'kepenk', 'paslikepenk', 'kiremit', 'ahsap', 'kursun', 'tabela']) sarmasik(M[q] as THREE.MeshStandardMaterial, q === 'tabela' ? .07 : q === 'mermer' ? .04 : 0); M.oda = (M.cam as THREE.MeshStandardMaterial).clone(); Object.assign(M.oda, { roughness: .95, envMapIntensity: .25, emissiveMap: null, emissive: new THREE.Color('#000') }); sarmasik(M.cam as THREE.MeshStandardMaterial, .05, odaCizimi(true)).customProgramCacheKey = () => 'sarmasikcam'; sarmasik(M.oda as THREE.MeshStandardMaterial, .05, odaCizimi(false)).customProgramCacheKey = () => 'sarmasikoda'; M.bob = bobMalzeme();
   duz('karanlik', { roughness: .9, color: '#0d0f0c' }); duz('camlik', { roughness: .12, metalness: .2, transparent: true, opacity: .55, side: THREE.DoubleSide, envMapIntensity: 1.3 }); duz('kadran', { map: kadran(), roughness: .5 }); duz('bosluk', {}); M.bosluk.visible = false;
   duz('uzak', { map: uzakCephe(), roughness: .9 }); sarmasik(M.uzak as THREE.MeshStandardMaterial); M.uzakcati = (M.kiremit as THREE.MeshStandardMaterial).clone(); (M.uzakcati as THREE.MeshStandardMaterial).normalMap = null; sarmasik(M.uzakcati as THREE.MeshStandardMaterial, -.03);
   const [aR, aN, cR, cN, pR, pN] = await Promise.all([al('doku/asphalt_02_renk.webp', true), al('doku/asphalt_02_normal.webp', false), al('doku/leafy_grass_renk.webp', true), al('doku/leafy_grass_normal.webp', false), al('doku/mossy_cobblestone_renk.webp', true), al('doku/mossy_cobblestone_normal.webp', false)]), D = M.doseme as THREE.MeshStandardMaterial;

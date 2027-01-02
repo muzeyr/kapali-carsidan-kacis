@@ -1,0 +1,12 @@
+# Devrilmiş çöp konteyneri ve saçılan poşetler
+_dis = box(1.3,.95,1.0,z0=.16) | bevel(vertical,.07,segs=4)
+_ic = box(1.2,.85,1.2,z0=.23) | bevel(vertical,.05,segs=3)
+_agiz = box(1.44,1.09,.07,z0=1.1) | bevel(vertical,.08,segs=3)
+_kab = [box(.05,1.0,.05,z0=z,at=(x,0,0)) for x in (-.66,.66) for z in (.45,.8)]
+def dev(a) = a | rot(0,84,0) | move(-.55,0,.72) | rot(0,0,24)
+govde = (_dis | add(_agiz) | add(_kab[0]) | add(_kab[1]) | add(_kab[2]) | add(_kab[3]) | cut(_ic)) | mat("painted_metal",color="#3f6a4c",roughness=.6) | dev()
+teker = cyl(.1,.07,axis=x,segs=18,at=[(x,y,.08) for x in (-.5,.5) for y in (-.36,.36)]) | mat("rubber",color="#1c1b1a") | dev()
+_p = icosphere(.3,1) | subsurf(1) | sculpt([("dig",(.2,-.2,.15),.16,.05),("dig",(-.2,-.1,.1),.15,.05),("pull",(0,0,.3),.1,(0,0,.12))]) | scale(1.05,.9,.75)
+_poset = inst(_p,name="poset",join=true,at=[(.95,.25,.2),(1.35,-.25,.2),(.72,-.42,.2)],rot=[(0,0,20),(10,0,130),(0,15,260)])
+p1 = join(_poset) | mat("plastic",color="#22242a",roughness=.35)
+camera((3,-3.2,1.8),(.3,0,.4),fov=36)

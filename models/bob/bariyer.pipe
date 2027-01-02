@@ -1,0 +1,9 @@
+# Beton yol bariyeri, kırmızı beyaz kuşaklı
+_k = [(-.3,0),(.3,0),(.3,.1),(.14,.32),(.09,.82),(-.09,.82),(-.14,.32),(-.3,.1)]
+_u = extrude2d(_k,1.9) | rot(90,0,90) | move(-.95,0,0)
+beton = _u | bevel(all,.014) | cut(box(.5,1,.1,z0=-.001,at=[(-.5,0,0),(.5,0,0)])) | cut(box(.045,.05,.05,at=[(-.93,0,.6),(.93,0,.6)])) | mat("concrete",color="#a7a196")
+_kb = [(-.126,.5),(.126,.5),(.107,.7),(-.107,.7)]
+def bant(x) = extrude2d(_kb,.24) | rot(90,0,90) | move(x-.12,0,0)
+kirmizi = bant(-.62) | add(bant(0)) | add(bant(.62)) | mat("paint",color="#a82620",roughness=.6)
+demir = torus(.06,.011,at=[(-.45,0,.85),(.45,0,.85)],rot=(90,0,0)) | mat("steel",color="#5b4a3c")
+camera((2.2,-2.6,1.5),(0,0,.4),fov=36)

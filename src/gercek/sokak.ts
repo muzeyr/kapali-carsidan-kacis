@@ -92,8 +92,8 @@ export async function esyalar(scene: THREE.Scene, es: Liste, yon: THREE.LoadingM
 }
 
 /** Akışla gelen karelerin eşyası: modeller bir kez iner, her kare kendi kopyasını alır. */
-export async function esyaHazirla(yon: THREE.LoadingManager, adlar: string[]) {
+export async function esyaHazirla(yon: THREE.LoadingManager, adlar: string[], hazir?: { g: Map<string, THREE.BufferGeometry>; m: THREE.Material }) {
   const L = new GLTFLoader(yon), P = new Map<string, { g: THREE.BufferGeometry; m: THREE.Material; b: THREE.Matrix4 }[]>();
-  await Promise.all(adlar.map(async ad => { const g = (await L.loadAsync(`./gercek/esya/${ad}.glb`)).scene; g.updateMatrixWorld(true); const k = new THREE.Box3().setFromObject(g), c = k.getCenter(new THREE.Vector3()), duz = new THREE.Matrix4().makeTranslation(-c.x, -k.min.y, -c.z), l: { g: THREE.BufferGeometry; m: THREE.Material; b: THREE.Matrix4 }[] = []; g.traverse(o => { if (o instanceof THREE.Mesh) l.push({ g: o.geometry, m: o.material as THREE.Material, b: new THREE.Matrix4().multiplyMatrices(duz, o.matrixWorld) }); }); P.set(ad, l); }));
+  await Promise.all(adlar.map(async ad => { const g = (await L.loadAsync(`./gercek/esya/${ad}.glb`)).scene; g.updateMatrixWorld(true); const k = new THREE.Box3().setFromObject(g), c = k.getCenter(new THREE.Vector3()), duz = new THREE.Matrix4().makeTranslation(-c.x, -k.min.y, -c.z), l: { g: THREE.BufferGeometry; m: THREE.Material; b: THREE.Matrix4 }[] = []; g.traverse(o => { if (o instanceof THREE.Mesh) l.push({ g: o.geometry, m: o.material as THREE.Material, b: new THREE.Matrix4().multiplyMatrices(duz, o.matrixWorld) }); }); P.set(ad, l); })); if (hazir) for (const [ad, g] of hazir.g) P.set('b_' + ad, [{ g, m: hazir.m, b: new THREE.Matrix4() }]);
   return (es: Liste, hedef: THREE.Object3D) => { for (const [ad, Y] of Object.entries(es)) for (const p of P.get(ad) ?? []) { const m = new THREE.InstancedMesh(p.g, p.m, Y.length); Y.forEach((y, i) => m.setMatrixAt(i, new THREE.Matrix4().multiplyMatrices(y, p.b))); m.castShadow = m.receiveShadow = true; m.computeBoundingSphere(); m.layers.set(1); hedef.add(m); } };
 }
