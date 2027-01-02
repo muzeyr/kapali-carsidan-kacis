@@ -1,19 +1,18 @@
-// Wan 2.2 ile yazıdan üretilen kısa videolar: bölüm başındaki ara sahne ve Kent Meydanı'ndaki çalışan ekran. Video açılmazsa oyun beklemeden sürer.
+// Wan 2.2 ile Bursa fotoğraflarından canlandırılan kısa videolar: bölüm başındaki ara sahne ve Kent Meydanı'ndaki çalışan ekran. Video açılmazsa oyun beklemeden sürer.
 import * as THREE from 'three';
 const YOL = './gercek/film/';
-/** Ara sahne: [yatay dosya, dikey dosya]. Telefon dik tutulunca varsa dikey olan açılır. */
-export const FILM = { acilis: ['acilis', ''], meydan: ['meydan', ''], baskin: ['baskin', 'suru'] } as const;
-export type FilmAd = keyof typeof FILM;
+/** Her sahnenin bir de dikeyi vardır (<ad>-dik.mp4); telefon dik tutulunca o açılır. */
+export type FilmAd = 'acilis' | 'meydan' | 'baskin';
 const gorulen = new Set<FilmAd>(); let bitir: (() => void) | null = null;
 /** Aynı ara sahne sayfa açıkken bir kez gösterilir. */
 export const filmVar = (ad: FilmAd) => !gorulen.has(ad);
 export const filmGec = () => bitir?.();
 export function filmOynat(ad: FilmAd, baslik: string) {
-  gorulen.add(ad); const kutu = document.getElementById('film')!, v = kutu.querySelector('video')!, [yatay, dik] = FILM[ad]; kutu.querySelector('b')!.textContent = baslik;
+  gorulen.add(ad); const kutu = document.getElementById('film')!, v = kutu.querySelector('video')!; kutu.querySelector('b')!.textContent = baslik;
   return new Promise<void>(son => {
     let acildi = false; const sure = setTimeout(() => { if (!acildi) bitir?.(); }, 4000);
     bitir = () => { bitir = null; clearTimeout(sure); v.onended = v.onerror = v.onplaying = null; v.pause(); v.removeAttribute('src'); v.load(); kutu.hidden = true; kutu.classList.remove('on'); son(); };
-    v.onplaying = () => { acildi = true; kutu.classList.add('on'); }; v.onended = v.onerror = () => bitir?.(); kutu.hidden = false; v.src = YOL + (dik && innerHeight > innerWidth ? dik : yatay) + '.mp4'; v.play().catch(() => bitir?.());
+    v.onplaying = () => { acildi = true; kutu.classList.add('on'); }; v.onended = v.onerror = () => bitir?.(); kutu.hidden = false; v.src = YOL + ad + (innerHeight > innerWidth ? '-dik' : '') + '.mp4'; v.play().catch(() => bitir?.());
   });
 }
 function halka() { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d')!, g = x.createRadialGradient(32, 26, 2, 32, 32, 31); g.addColorStop(0, '#fff'); g.addColorStop(.5, '#555'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }

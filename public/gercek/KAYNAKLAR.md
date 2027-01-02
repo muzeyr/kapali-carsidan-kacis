@@ -44,5 +44,11 @@ SOFTWARE.
 - three.quarks (MIT): toz, kıvılcım, polen. Tone.js (MIT): müzik; beste ve sesler bize ait. meshoptimizer (MIT): model sadeleştirme.
 
 ## Sokak eşyası
-- Ara sahneler ve meydan ekranı (film/*.mp4): Wan 2.2 TI2V-5B'nin FastMetal-5B sürümüyle yazıdan üretildi (Apache 2.0). Gerçek yer ve kişi göstermez; oyunda "Yapay zekâ ile üretilen sahne" yazar.
+- Ara sahneler ve meydan ekranı (film/*.mp4): aşağıdaki fotoğraflar renklendirilip Wan 2.2 TI2V-5B'nin FastMetal-5B sürümüyle (Apache 2.0) canlandırıldı; hareket ve eklenen ayrıntılar yapay zekâ ürünüdür, gerçek olay göstermez. Kalabalık ve itfaiyeci görüntüsü yalnız yazıdan üretildi.
+  - Cumhuriyet Caddesi: [Cumhuriyet cd.Bursa (3)](https://commons.wikimedia.org/wiki/File:Cumhuriyet_cd.Bursa_-_panoramio_(3).jpg), Haluk Comertel, CC BY 3.0
+  - Altıparmak: [Altıparmak, bursa](https://commons.wikimedia.org/wiki/File:Alt%C4%B1parmak,bursa_-_panoramio.jpg), Haluk Comertel, CC BY 3.0
+  - Tophane: [Tophane Saat Kulesi](https://commons.wikimedia.org/wiki/File:TOPHANE_SAAT_KULES%C4%B0_BURSA_OSMANGAZ%C4%B0_-_panoramio.jpg), Mustafa Duman, CC BY 3.0
+  - Kent Meydanı: [Silkworm near Kent Meydanı T1](https://commons.wikimedia.org/wiki/File:Silkworm_near_Kent_Meydan%C4%B1_T1,_January_2026.jpg), Zach1055, CC BY-SA 4.0
+  - Timurtaşpaşa: [BurTram T1 near Timurtaşpaşa](https://commons.wikimedia.org/wiki/File:BurTram_T1_near_Timurta%C5%9Fpa%C5%9Fa,_January_2026.jpg), Zach1055, CC BY-SA 4.0
+  - meydan.mp4 ve meydan-dik.mp4, son iki fotoğraf yüzünden CC BY-SA 4.0 ile dağıtılır.
 - Kendi modellerimiz, Bob 2.0 (MIT, github.com/Bndrwe/bob) ile üretildi: simit arabası, mahalle çeşmesi, büfe, fener, trafik ışığı, bank, bariyer, kum torbası, varil, çöp konteyneri, moloz, brandalı tezgâh, devrik masa, göknar. Betikler `models/bob/`. Moloz, masa, branda ve yıkılan duvar Bob'un fiziğinden çıktı.
