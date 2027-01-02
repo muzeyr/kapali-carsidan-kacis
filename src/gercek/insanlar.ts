@@ -25,7 +25,7 @@ export class Insan {
   cevir(ad: string, uc: string, yon: THREE.Vector3, k: number) { const o = this.kemik.get(ad), u = this.kemik.get(uc); if (!o || !u) return; this.sakla(o); o.updateWorldMatrix(true, false); u.updateWorldMatrix(true, false); a.setFromMatrixPosition(o.matrixWorld); b.setFromMatrixPosition(u.matrixWorld).sub(a).normalize(); q1.setFromUnitVectors(b, yon); q1.slerp(q2.identity(), 1 - k); const p = o.parent!.getWorldQuaternion(new THREE.Quaternion()), w = o.getWorldQuaternion(new THREE.Quaternion()); o.quaternion.copy(p.invert().multiply(q1.multiply(w))); }
 }
 
-export type Zombi = { i: Insan; x: number; z: number; yon: number; hedef: number; hizi: number; kovala: number; yuru: string; r: () => number; bekle: number; sal: number; taraftar?: boolean; /** Oyuncunun kokusunu aldı, uzaktan da gelir. */ koku?: boolean; uyku: boolean; olu: number; dx: number; dz: number; vurus: number; model?: THREE.Object3D; dus?: Dusus; /** Bina arkasındaysa gidilecek ara nokta. */ ara?: [number, number] | null; yolT?: number };
+export type Zombi = { i: Insan; x: number; z: number; yon: number; hedef: number; hizi: number; kovala: number; yuru: string; r: () => number; bekle: number; sal: number; taraftar?: boolean; /** Oyuncunun kokusunu aldı, uzaktan da gelir. */ koku?: boolean; uyku: boolean; olu: number; dx: number; dz: number; vurus: number; model?: THREE.Object3D; dus?: Dusus; golge?: boolean; /** Bina arkasındaysa gidilecek ara nokta. */ ara?: [number, number] | null; yolT?: number };
 const KOL = (ad: string) => ['Bip01_' + ad + '_UpperArm', 'Bip01_' + ad + '_Forearm', 'Bip01_' + ad + '_Hand'] as const, yon = new THREE.Vector3();
 
 export async function insanlar(scene: THREE.Scene, lm: THREE.LoadingManager, adet: number, taraftar: number) {
