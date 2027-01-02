@@ -15,6 +15,7 @@ src/harita.ts plan ve yol bulma | src/carsi.ts mimari | src/isik.ts ışık | sr
 - Mantık sabit 1/60 sn adımla step() içinde ilerler, çizim draw() içindedir. Oyun mantığında Date veya tohumsuz rastgelelik yok.
 - window.game.advance(sn) ve state() korunur; otomatik kontrol bunlara dayanır.
 - Zombiler ve oyuncu: python3 models/figurler.py -> public/models/figurler.glb (Blender gerekmez; pip paketleri dosyanın başında). Kemik sırası src/karakter.ts ile aynı kalmalı.
+- Ara sahneler: public/gercek/film/*.mp4 (Wan 2.2, sessiz, 5 sn, 24 kare/sn, en çok 2 MB). Liste src/gercek/film.ts içindeki FILM; `?test` açıkken gösterilmez.
 - Sokak eşyası: models/bob/<ad>.pipe (Bob dili) -> python3 models/bob/paketle.py -> public/gercek/esya/sokak.glb. Yeni eşya src/gercek/bob.ts içindeki TUR listesine de yazılır.
 - Diğer modeller: models/<ad>.py -> public/models/<ad>.glb. Ölçü metre, ayaklar 0 yüksekliğinde, 5 MB altı, hareketli parçalar ayrı ve eksenleri eklemde.
 - Önce durağan görüntü, onay, sonra hareket. Kullanıcı onaylamadan sonraki aşamaya geçme.

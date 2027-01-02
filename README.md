@@ -84,6 +84,7 @@ Sokak planı © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/cop
 | `src/gercek/ik.ts` | Ters kinematik: ayak yokuşa ve pedala basar |
 | `src/gercek/kalabalik.ts` | Tek çizimde yüzden fazla zombilik sürü |
 | `src/gercek/guvercin.ts`, `parcacik.ts`, `muzik.ts`, `sis.ts` | Güvercinler, yağmur ve toz, uyarlanan müzik, güneşe göre sis |
+| `src/gercek/film.ts`, `public/gercek/film/*.mp4` | Bölüm başı ara sahneleri ve Kent Meydanı'ndaki çalışan ekran; videoları Wan 2.2 üretir |
 | `src/gercek/bob.ts`, `models/bob/*.pipe` | Sokak eşyası, yıkılan barikat duvarı; modelleri Bob üretir |
 | `src/gercek/oda.ts` | Pencerelerin arkasındaki odalar |
 | `src/gercek/main.ts` | Işık, kamera, girdi, kurallar |
@@ -126,6 +127,7 @@ Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dal�
 | Ne | Sürüm | Ne için | Lisans |
 |---|---|---|---|
 | [Blender (bpy)](https://www.blender.org) | 5.3.1 | İnsanların dönüştürülmesi, dükkân içi çekimleri | GPL |
+| [Wan 2.2](https://github.com/Wan-Video/Wan2.2) ([FastVideo](https://github.com/hao-ai-lab/FastVideo) ile) | FastMetal-5B | Ara sahne videoları, yazıdan üretildi. Oyun çalışırken kullanılmaz | Apache 2.0 |
 | [Bob](https://github.com/Bndrwe/bob) | 2.0 | Sokak eşyası, göknar, yıkılan duvarın fiziği. `BOB=/yol/bob python3 models/bob/paketle.py` | MIT |
 | [glTF-Transform](https://gltf-transform.dev) | 4.5.1 | Modelleri küçültme | MIT |
 | [scikit-image](https://scikit-image.org) |  | Araç modellerinde marching cubes | BSD |

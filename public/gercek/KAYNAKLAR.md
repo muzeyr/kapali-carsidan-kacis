@@ -44,4 +44,5 @@ SOFTWARE.
 - three.quarks (MIT): toz, kıvılcım, polen. Tone.js (MIT): müzik; beste ve sesler bize ait. meshoptimizer (MIT): model sadeleştirme.
 
 ## Sokak eşyası
+- Ara sahneler ve meydan ekranı (film/*.mp4): Wan 2.2 TI2V-5B'nin FastMetal-5B sürümüyle yazıdan üretildi (Apache 2.0). Gerçek yer ve kişi göstermez; oyunda "Yapay zekâ ile üretilen sahne" yazar.
 - Kendi modellerimiz, Bob 2.0 (MIT, github.com/Bndrwe/bob) ile üretildi: simit arabası, mahalle çeşmesi, büfe, fener, trafik ışığı, bank, bariyer, kum torbası, varil, çöp konteyneri, moloz, brandalı tezgâh, devrik masa, göknar. Betikler `models/bob/`. Moloz, masa, branda ve yıkılan duvar Bob'un fiziğinden çıktı.
