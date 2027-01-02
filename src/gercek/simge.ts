@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import type { Kit, V3 } from './kit';
 import { CEPHE } from './bitki';
 import { yukseklik, type P2 } from './alan';
+import { avm, fomara, osmangazi } from './kuzey';
 
 const TM = (x: number, y: number, z: number) => new THREE.Matrix4().makeTranslation(x, y, z), V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 /** Bir kenarın çerçevesi: x kenar boyu, y yukarı, z dışarı. Yerel başlangıç kenarın soludur. */
@@ -29,7 +30,7 @@ function minare(k: Kit, x: number, z: number, H: number, R: number, tug = false)
   for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10, b = a + Math.PI / 10, q = R * 1.8; k.quad('s_mermer', [[x + Math.sin(a) * q, sy, z + Math.cos(a) * q], [x + Math.sin(b) * q, sy, z + Math.cos(b) * q], [x + Math.sin(b) * q, sy + 1, z + Math.cos(b) * q], [x + Math.sin(a) * q, sy + 1, z + Math.cos(a) * q]], 1.5, i % 2 ? '#e7ddca' : '#f4ecda'); k.quad('s_mermer', [[x + Math.sin(b) * q * .95, sy, z + Math.cos(b) * q * .95], [x + Math.sin(a) * q * .95, sy, z + Math.cos(a) * q * .95], [x + Math.sin(a) * q * .95, sy + 1, z + Math.cos(a) * q * .95], [x + Math.sin(b) * q * .95, sy + 1, z + Math.cos(b) * q * .95]], 1.5, '#cfc4ae'); }
   k.geo('s_kursun', new THREE.ConeGeometry(R * 1.02, H * .15, 20), TM(x, H * .92, z), '#7c878c', [4, 2]); k.boru('demir', [x, H * .99, z], [x, H * 1.045, z], .05, '#c9a04a', 6); for (const y of [.998, 1.012]) k.geo('demir', new THREE.SphereGeometry(.13, 8, 6), TM(x, H * y, z), '#c9a04a');
 }
-const cepheKoy = (m: THREE.Matrix4, L: number, H: number, az = true) => { const e = m.elements; CEPHE.push({ x: e[12], z: e[14], tx: e[0], tz: e[2], nx: e[8], nz: e[10], L, y: e[13], H, az }); };
+export const cepheKoy = (m: THREE.Matrix4, L: number, H: number, az = true) => { const e = m.elements; CEPHE.push({ x: e[12], z: e[14], tx: e[0], tz: e[2], nx: e[8], nz: e[10], L, y: e[13], H, az }); };
 /** Dört yüzü gezer: f(yüz numarası, uzunluk). Çerçeve hazırdır. */
 function dort(k: Kit, kok: THREE.Matrix4, w: number, d: number, H: number, f: (i: number, L: number) => void) { const R = (ry: number, x: number, z: number) => new THREE.Matrix4().makeRotationY(ry).setPosition(x, 0, z); ([[R(0, 0, 0), w], [R(Math.PI / 2, w, 0), d], [R(Math.PI, w, -d), w], [R(-Math.PI / 2, 0, -d), d]] as const).forEach(([m, L], i) => { k.frame.multiplyMatrices(kok, m); cepheKoy(k.frame, L, H); f(i, L); }); k.frame.copy(kok); }
 
@@ -79,5 +80,5 @@ export function cati(k: Kit, p: P2[], y: number, h: number, duz = false) {
     const yuz = (a: V3, b: V3, c2: V3, d2: V3) => { const n = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).cross(new THREE.Vector3(d2[0] - a[0], d2[1] - a[1], d2[2] - a[2])); n.y > 0 ? k.quad('kiremit', [a, b, c2, d2], 2.5) : k.quad('kiremit', [b, a, d2, c2], 2.5); }; yuz(g[0], g[1], T[1], T[0]); yuz(g[2], g[3], T[0], T[1]); const uc = (a: V3, b: V3, t2: V3) => yuz(a, b, t2, t2.map((v, i) => v + (i === 1 ? 0 : .001)) as V3); uc(g[3], g[0], T[0]); uc(g[1], g[2], T[1]); return; }
   const v = p.map(q => new THREE.Vector2(q[0], -q[1])), f = THREE.ShapeUtils.triangulateShape(v, []), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v.flatMap(q => [q.x, y, q.y]), 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(v.flatMap(() => [0, 1, 0]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(v.flatMap(q => [q.x / 3, q.y / 3]), 2)); g.setIndex(f.flatMap(t => { const [a, b, c] = t.map(i => v[i]); return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) > 0 ? [t[0], t[2], t[1]] : t; })); k.geo('beton', g, new THREE.Matrix4(), '#8f8a80');
 }
-export function simge(k: Kit, ad: string, p: P2[], y0: number): boolean { if (ad === 'ulucami') ulucami(k, p); else if (ad === 'orhan') orhan(k, p); else if (ad === 'kozahan') kozahan(k, p); else if (ad === 'turbe') turbe(k, p); else if (ad === 'belediye') belediye(k, p); else if (ad === 'saat') saat(k, p[0]); else return false; void y0; return true; }
+export function simge(k: Kit, ad: string, p: P2[], y0: number): boolean { if (ad === 'ulucami') ulucami(k, p); else if (ad === 'orhan') orhan(k, p); else if (ad === 'kozahan') kozahan(k, p); else if (ad === 'turbe') turbe(k, p); else if (ad === 'belediye') belediye(k, p); else if (ad === 'saat') saat(k, p[0]); else if (ad === 'avm') avm(k, p, y0); else if (ad === 'fomara') fomara(k, p, y0); else if (ad === 'osmangazi') osmangazi(k, p, y0); else return false; void y0; return true; }
 export { zafer };

@@ -76,16 +76,24 @@ Sokak planı © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/cop
 | `src/gercek/gorev.ts` | Roller ve görev listesi; yeni görev buraya bir madde olarak eklenir |
 | `src/gercek/hava.ts` | Islak zemin, yansıma, yaprak, ayak izi, lamba ışığı, son görüntü etkisi |
 | `src/gercek/odul.ts` | Kombo, güçler, kestane şekeri, koleksiyon, rekor |
+| `src/gercek/alan.ts`, `merkez.json` | Yürünür alan, çarpışma, yol bulma; veriyi `models/bursa_merkez.py` OpenStreetMap'ten çıkarır |
+| `src/gercek/sehir.ts` | Çevredeki sokakları kurup uzaklaşınca silen akış, binalar, zemin |
+| `src/gercek/kuzey.ts` | Kent Meydanı, Fomara, Çarşamba Pazarı, metro, 15 Temmuz Meydanı |
+| `src/gercek/binek.ts`, `models/binek.py` | Motosiklet, bisiklet, skuter: sürüş, sürücü duruşu, SDF ile model |
+| `src/gercek/halat.ts` | Tophane'den zipline ve halatla iniş |
+| `src/gercek/ik.ts` | Ters kinematik: ayak yokuşa ve pedala basar |
+| `src/gercek/kalabalik.ts` | Tek çizimde yüzden fazla zombilik sürü |
+| `src/gercek/guvercin.ts`, `parcacik.ts`, `muzik.ts`, `sis.ts` | Güvercinler, yağmur ve toz, uyarlanan müzik, güneşe göre sis |
 | `src/gercek/main.ts` | Işık, kamera, girdi, kurallar |
 | `models/gercek_*.py`, `gercek_kucult.sh` | 3D içerikleri indiren ve hazırlayan betikler |
 
-Roller: Bıçakçı (hızlı vurur), İtfaiyeci (beş can), Doktor (canı dolar). Görevler: silahlan, kestaneciyi kurtar, Karagöz figürlerini topla, formalı grubu durdur, tramvaya yetiş. Her silah tek vuruşta düşürür.
+Roller: Bıçakçı (hızlı vurur), İtfaiyeci (beş can), Doktor (canı dolar). Birinci bölüm Cumhuriyet Caddesi'nden Altıparmak'taki tramvaya, ikinci bölüm Çarşamba, Kent Meydanı, Fomara ve Doğanbey'den Şehreküstü metrosuna gider; toplam 23 görev. Menüde ayrıca Tophane baskını ve serbest gezi vardır. Her silah tek vuruşta düşürür.
 
 Üst üste üç zombi kombo başlatır ve puanı ikiye katlar. Üç görevin sonunda üç güçten biri seçilir. Kestane şekeri dokuz saniye dokunulmaz yapar. Caddeye altı Bursa parçası saklıdır. Kaybedince kaldığın görevden devam edersin. Rekor ve koleksiyon tarayıcıda saklanır, hiçbir yere gönderilmez.
 
-Tuşlar: W A S D yürür, Shift koşar, tık veya J vurur, boşluk zıplar (bank ve saksının üstünden geçilir), C sıyrılır, Q veya 1-4 silah değiştirir, M sesi kapatır.
+Tuşlar: W A S D yürür, Shift koşar, tık veya J vurur, boşluk zıplar (bank ve saksının üstünden geçilir), C sıyrılır, Q veya 1-4 silah değiştirir, E araca, zipline'a ve halata biner, araçta W A S D sürer, serbest gezide H yağmuru açar, M sesi kapatır.
 
-Kontrol: `npm run gercek:deneme` ve `node tools/gercek-mantik.mjs` (silah elde mi, eşyaya ulaşılıyor mu, tramvay gelmeden bitiyor mu). Görüntü: `node tools/gercek.mjs` ve `node tools/gercek-ozellik.mjs`. Oyunda F kare hızını, G köşe gölgesini açıp kapatır.
+Kontrol: `npm run gercek:deneme`, `node tools/gercek-rota.mjs` (yollar, araçlar, halatlar), `node tools/gercek-kuzey.mjs` (ikinci bölüm ve baskın) ve `node tools/gercek-mantik.mjs` (silah elde mi, eşyaya ulaşılıyor mu, tramvay gelmeden bitiyor mu). Görüntü: `node tools/gercek.mjs` ve `node tools/gercek-ozellik.mjs`. Oyunda F kare hızını, G köşe gölgesini açıp kapatır.
 
 ## Yayın
 Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dalına her merge, `.github/workflows/yayin.yml` ile siteyi derler ve FTP ile yükler. Gereken GitHub Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`. FTP hesabının dizini `bursa.uzeyrozcan.online` klasörü olmalı.
@@ -96,6 +104,9 @@ Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dal�
 |---|---|---|---|
 | [three.js](https://threejs.org) | 0.188.0 | 3D çizim, ışık, gölge, canlandırma | MIT |
 | [n8ao](https://github.com/N8python/n8ao) | 2.1.2 | Köşe gölgesi | CC0 |
+| [three.quarks](https://github.com/Alchemist0823/three.quarks) | 0.18.0 | Toz, kıvılcım, polen | MIT |
+| [Tone.js](https://tonejs.github.io) | 15.1.22 | Tehlikeye göre değişen müzik | MIT |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer) | three ile | Sürü modellerini sadeleştirme | MIT |
 | [Rubik](https://fonts.google.com/specimen/Rubik) | 6.0.1 | Yazı tipi | OFL 1.1 |
 | [TypeScript](https://www.typescriptlang.org) | 7.1.2 | Kod dili | Apache 2.0 |
 | [Vite](https://vite.dev) | 8.4.6 | Geliştirme sunucusu ve derleme | MIT |
@@ -114,6 +125,7 @@ Canlı adres: https://bursa.uzeyrozcan.online (eski oyun: `/carsi`). `main` dal�
 |---|---|---|---|
 | [Blender (bpy)](https://www.blender.org) | 5.3.1 | İnsanların dönüştürülmesi, dükkân içi çekimleri | GPL |
 | [glTF-Transform](https://gltf-transform.dev) | 4.5.1 | Modelleri küçültme | MIT |
+| [scikit-image](https://scikit-image.org) |  | Araç modellerinde marching cubes | BSD |
 | [Python: Pillow, NumPy](https://python-pillow.org) |  | Zombi makyajı ve doku işleme | açık kaynak |
 | [Claude Opus 5.6](https://claude.ai) |  | Kodu ve betikleri yazdı |  |
 

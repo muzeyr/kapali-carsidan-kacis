@@ -29,7 +29,15 @@ function note(type: OscillatorType, from: number, to: number, len: number, gain:
 let motorO: OscillatorNode | null = null, motorG: GainNode;
 /** Motor sesi. hiz null ise susar. */
 export function motor(hiz: number | null) { if (!ctx || ctx.state !== 'running') return; if (!motorO) { motorO = ctx.createOscillator(); motorG = ctx.createGain(); const f = ctx.createBiquadFilter(); f.frequency.value = 420; motorO.type = 'sawtooth'; motorG.gain.value = 0; motorO.connect(f).connect(motorG).connect(out); motorO.start(); } motorG.gain.setTargetAtTime(hiz === null ? 0 : .16, ctx.currentTime, .08); if (hiz !== null) motorO.frequency.setTargetAtTime(42 + Math.abs(hiz) * 5.5, ctx.currentTime, .06); }
+let yagS: GainNode | null = null, kabS: { g: GainNode; f: BiquadFilterNode } | null = null;
+const surekli = (tur: BiquadFilterType, fr: number, q: number) => { const s = ctx!.createBufferSource(), f = ctx!.createBiquadFilter(), g = ctx!.createGain(); s.buffer = noise; s.loop = true; f.type = tur; f.frequency.value = fr; f.Q.value = q; g.gain.value = 0; s.connect(f).connect(g).connect(out); s.start(); return { g, f }; };
 export const sfx = {
+  /** Sürekli sesler: 0 susturur. */
+  yagmur: (y: number) => { if (!ctx || ctx.state !== 'running' || (!yagS && y < .02)) return; yagS ??= surekli('highpass', 1700, .3).g; yagS.gain.setTargetAtTime(y * .1, ctx.currentTime, .4); },
+  kablo: (v: number) => { if (!ctx || ctx.state !== 'running' || (!kabS && !v)) return; kabS ??= surekli('bandpass', 900, 6); kabS.g.gain.setTargetAtTime(v * .5, ctx.currentTime, .08); kabS.f.frequency.setTargetAtTime(500 + v * 1500, ctx.currentTime, .1); },
+  gok: (gecikme: number) => { setTimeout(() => { burst(90, .5, 2.6, 1.5); burst(210, .4, 1.3, .7); note('sine', 62, 26, 2.2, .8); }, gecikme * 1000); },
+  zil: () => { for (const d of [0, .16]) { note('sine', 2350, 2340, .5, .22, 0, d, 9000); note('sine', 3530, 3520, .35, .1, 0, d, 9000); } },
+  kanat: () => { for (let i = 0; i < 7; i++) setTimeout(() => burst(1100 + i * 90, .9, .07, .3), i * 62); },
   crash: () => { burst(700, .6, .3, 1.3); burst(2600, 2, .18, .6); note('sine', 110, 38, .3, 1); },
   horn: () => { note('square', 392, 390, .5, .16, 0, 0, 1400); note('square', 494, 492, .5, .14, 0, 0, 1400); },
   radio: () => { burst(2300, 5, .1, .22); burst(1500, 4, .07, .18); note('square', 980, 980, .05, .06, 0, .1); },

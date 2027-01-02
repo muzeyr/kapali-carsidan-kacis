@@ -15,6 +15,9 @@ export class Insan {
   kok: THREE.Object3D; mik: THREE.AnimationMixer; private ey = new Map<string, THREE.AnimationAction>(); private su = ''; kemik = new Map<string, THREE.Object3D>(); /** Hareketsiz kemik dönüşleri. */ bag = new Map<string, THREE.Quaternion>();
   constructor(model: THREE.Object3D, klip: THREE.AnimationClip[], faz: number) { this.kok = SU.clone(model); this.mik = new THREE.AnimationMixer(this.kok); for (const c of klip) { const e = this.mik.clipAction(c); e.time = faz * c.duration; this.ey.set(c.name, e); } this.kok.traverse(o => { if ((o as THREE.Bone).isBone) { this.kemik.set(o.name, o); this.bag.set(o.name, o.quaternion.clone()); } }); }
   oyna(ad: string, hiz: number, gecis = .25) { const e = this.ey.get(ad)!; e.timeScale = HIZ[ad] ? hiz / HIZ[ad] : 1; if (ad === this.su) return; const o = this.ey.get(this.su); e.enabled = true; e.play(); e.setEffectiveWeight(1); if (o) { e.crossFadeFrom(o, gecis, false); } this.su = ad; }
+  sure(ad: string) { return this.ey.get(ad)!.getClip().duration; }
+  /** Canlandırmayı tek bir ana getirir; sürü dokusu böyle pişer. */
+  zaman(ad: string, t: number) { this.mik.stopAllAction(); const e = this.ey.get(ad)!; e.reset().play(); e.timeScale = 1; e.time = t; e.setEffectiveWeight(1); this.mik.update(0); }
   private ilk = new Map<THREE.Object3D, THREE.Quaternion>();
   /** Elle çevrilecek kemiğin animasyondaki hâlini saklar, yoksa dönüşler her karede üst üste biner. */
   sakla(o: THREE.Object3D) { if (!this.ilk.has(o)) this.ilk.set(o, o.quaternion.clone()); }
@@ -35,7 +38,8 @@ export async function insanlar(scene: THREE.Scene, lm: THREE.LoadingManager, ade
   const roller = { bicakci, itfaiyeci, doktor }, oyuncular = Object.fromEntries(Object.entries(roller).map(([ad, g]) => { const i = new Insan(g.scene, klip, 0); i.oyna('dur', 1); i.kok.visible = false; scene.add(i.kok); return [ad, i]; })) as Record<keyof typeof roller, Insan>; const r = zar(4242);
   const Z: Zombi[] = Array.from({ length: adet }, (_, i) => { const g = z[i % 3 === 2 ? 9 + (i % 2) : i % 9], n = new Insan(g.scene, klip, r()), s = .96 + r() * .09; n.kok.scale.setScalar(s); scene.add(n.kok); const q = { i: n, x: 0, z: 0, yon: 0, hedef: 0, hizi: .6, kovala: 0, yuru: ['z_sarhos', 'z_ezik', 'z_yarali'][i % 3], r: zar(i * 31 + 7), bekle: 0, sal: r() * 9, uyku: false, olu: 0, dx: 0, dz: 0, vurus: 0 }; n.oyna(q.yuru, .6); return q; });
   const T: Zombi[] = Array.from({ length: taraftar }, (_, i) => { const g = z[9 + i % 2], n = new Insan(g.scene, klip, r()), s = .98 + r() * .07; n.kok.scale.setScalar(s); n.kok.visible = false; scene.add(n.kok); const q: Zombi = { i: n, x: 0, z: 0, yon: 0, hedef: 0, hizi: 1.2, kovala: 0, yuru: i % 3 ? 'z_yarali' : 'z_kos', r: zar(i * 17 + 501), bekle: 0, sal: r() * 9, taraftar: true, uyku: true, olu: 0, dx: 0, dz: 0, vurus: 0 }; n.oyna(q.yuru, 1.2); return q; });
-  return { oyuncular, Z, T, diz: () => { Z.forEach((q, i) => diril(q, KUZEY + 1.6 + q.r() * 12, -(38 + (i + q.r() * .7) * (232 / adet)))); T.forEach(q => { q.uyku = true; q.olu = 0; q.i.kok.visible = false; }); } };
+  const suruIcin = [z[0], z[3], z[4], z[9]].map((g, i) => new Insan(g.scene, klip, i * .2));
+  return { suruIcin, oyuncular, Z, T, diz: () => { Z.forEach((q, i) => diril(q, KUZEY + 1.6 + q.r() * 12, -(38 + (i + q.r() * .7) * (232 / adet)))); T.forEach(q => { q.uyku = true; q.olu = 0; q.i.kok.visible = false; }); } };
 }
 /** Zombiyi ayağa kaldırıp verilen yere koyar. */
 export function diril(q: Zombi, x: number, z: number) { q.x = x; q.z = z; q.yon = q.hedef = q.r() * 6.28; q.kovala = 0; q.bekle = q.r() * 4; q.olu = 0; q.uyku = false; q.koku = false; q.vurus = 0; q.dus = undefined; q.i.kok.visible = true; q.i.kok.quaternion.identity(); q.i.kok.position.set(x, yukseklik(x, z), z); }

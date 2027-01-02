@@ -37,3 +37,8 @@ SOFTWARE.
 - Poly Haven (CC0): asphalt_02, mossy_cobblestone, leafy_grass, rusty_metal_02, tree_bark_03 dokuları; fern_02, old_tyre, rusted_wheel_rim_01 modelleri.
 - OpenStreetMap (ODbL): sokak, bina tabanı, park ve merdivenler. `models/bursa_merkez.py`, `src/gercek/merkez.json`. Haritada olmayan binalar yol kenarına üretildi.
 - Kendi modellerimiz: sedan, hatchback, minibüs, otobüs (`models/bursa_araba.py`, markasız), atlı anıt (`models/bursa_anit.py`, binici gövdesi Rocketbox MIT, yüz benzerliği yok).
+
+## Kuzey semtleri, araçlar ve baskın
+- OpenStreetMap (ODbL): Altıparmak, Çarşamba, Kent Meydanı, Fomara, Doğanbey, Şehreküstü sokakları, bina tabanları ve T1 hattı.
+- Kendi modellerimiz: motosiklet, bisiklet, elektrikli skuter (`models/binek.py`, markasız). Yapı cepheleri gerçek cephelerin kopyası değildir, logo yoktur.
+- three.quarks (MIT): toz, kıvılcım, polen. Tone.js (MIT): müzik; beste ve sesler bize ait. meshoptimizer (MIT): model sadeleştirme.

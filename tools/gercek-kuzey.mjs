@@ -1,0 +1,16 @@
+// İkinci bölümü ve Tophane baskınını çizim yapmadan oynar: araca binen, dövüşen oyuncu. Kullanım: node tools/gercek-kuzey.mjs
+import { chromium } from 'playwright'; import { createServer } from 'vite'; import { existsSync } from 'node:fs';
+const s=await createServer({server:{port:5198,open:false},logLevel:'error'});await s.listen();
+const b=await chromium.launch({...(existsSync('/usr/bin/google-chrome')?{executablePath:'/usr/bin/google-chrome'}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const p=await b.newPage({viewport:{width:390,height:780},hasTouch:true});p.setDefaultTimeout(900000);p.on('pageerror',e=>console.log('HATA',e.stack));
+await p.goto('http://localhost:5198/gercek.html?test');await p.waitForFunction('window.gercek');
+for(const [ad,rol,olmez] of [['kuzey','bicakci',1],['kuzey','itfaiyeci',0],['kuzey','doktor',0],['baskin','itfaiyeci',0],['baskin','bicakci',0],['baskin','doktor',0]])console.log(await p.evaluate(([ad,rol,olmez])=>{const g=gercek;g.rolSec(rol);if(ad==='kuzey')g.kuzeyBasla();else g.baskinBasla();if(olmez)g.olumsuz();let t=0,iz=[],son=-1,tak=0,sx=0,sz=0,araT=0,geri=0,bekle=0;
+ while(g.durum()!=='son'&&t<1200){if(g.durum()==='yol')g.yolBitir();if(g.gorev()!==son){son=g.gorev();iz.push(son+':'+Math.round(t)+'/'+Math.min(9,g.can()))}if(g.durum()==='secim')g.gucSec(0);
+  const [x,z]=g.konum(),h=g.yonlen(),H=g.hedef(),uz=H?Math.hypot(H[0]-x,-H[1]-z):0;g.tus.clear();let yak=null,d0=99;for(const q of g.Z){if(q.olu||q.uyku)continue;const d=Math.hypot(q.x-x,q.z-z);if(d<d0){d0=d;yak=q}}
+  const k=Math.round(t*60),B=g.binek();if(g.surus()){}
+  else if(B){araT+=1/60;if(uz<9||!H||tak>5){g.etkiles();tak=0;bekle=6}else{let f=Math.atan2(h[0]-x,-h[1]-z)-B.yon;f=Math.atan2(Math.sin(f),Math.cos(f));if(k%60===0){if(Math.hypot(x-sx,z-sz)<1){tak++;geri=1.2}else tak=Math.max(0,tak-1);sx=x;sz=z}if(geri>0){geri-=1/60;g.tus.add('KeyS');g.tus.add(f>0?'KeyD':'KeyA')}else{if(Math.abs(f)<.7||B.hiz<4)g.tus.add('KeyW');else if(B.hiz>6)g.tus.add('KeyS');if(f>.06)g.tus.add('KeyA');if(f<-.06)g.tus.add('KeyD')}}}
+  else{bekle-=1/60;const arac=g.B.filter(b=>Math.hypot(b.x-x,b.z-z)<(g.gorev()===13?60:uz>90?22:0)).sort((a,c)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(c.x-x,c.z-z))[0];let hx=h?h[0]:x,hz=h?-h[1]:z+(d0<8?8:-4);if(arac&&bekle<0&&g.dik.duzYol(x,z,arac.x,arac.z)){hx=arac.x;hz=arac.z;if(Math.hypot(hx-x,hz-z)<2){g.etkiles();sx=x;sz=z}}if(g.gorev()===24&&uz<2.4)g.etkiles();
+   if(yak&&d0<([19,21].includes(g.gorev())?16:[17,23].includes(g.gorev())?6:3.4)&&g.dik.duzYol(x,z,yak.x,yak.z)){hx=yak.x;hz=yak.z}g.bakis(Math.atan2(hx-x,hz-z));if(d0>7||uz>20)g.tus.add('ShiftLeft');if(d0<2.3&&k%4<1)g.vur();if(d0<1.25)g.tus.add('KeyS');else if(Math.hypot(hx-x,hz-z)>.5)g.tus.add('KeyW');if(k%200<25&&d0>3)g.tus.add('KeyD');if(k%90===0){tak=Math.hypot(x-sx,z-sz)<.8?tak+1:0;sx=x;sz=z}if(tak&&d0>3){g.tus.add(tak%2?'KeyD':'KeyA');if(k%40===0)g.zipla()}}
+  g.adim(1/60);t+=1/60}
+ return `${ad} ${rol}${olmez?' (ölmez)':''}: ${document.getElementById('baslik').textContent} | ${Math.round(t)} sn, araçta ${Math.round(araT)} | can ${g.can()} | zombi ${g.oldurulen()} | görev:sn/can ${iz.join(' ')} | konum ${g.konum().map(Math.round)}`},[ad,rol,olmez]));
+await b.close();await s.close();
